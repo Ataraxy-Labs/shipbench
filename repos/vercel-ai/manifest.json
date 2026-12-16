@@ -1,0 +1,312 @@
+{
+  "name": "vercel-ai",
+  "display_name": "vercel/ai",
+  "upstream_url": "https://github.com/vercel/ai.git",
+  "default_branch": "main",
+  "ecosystem": "TypeScript / Vitest pnpm monorepo (AI SDK core + ~85 provider/framework packages)",
+  "upstream_ci_file": ".github/workflows/ci.yml",
+  "scope_note": "Runs every Vitest config wired into each packages/* `test` script (node + edge-runtime environments for core and providers; jsdom UI suites for react, vue, angular, svelte, rsc) plus tools/verifiers node --test, 1,258 test files in 157 lines, after one topological `pnpm -r` tsdown build of packages/* (packages resolve each other via dist/). Excludes code-mode (Bubblewrap/user-namespace sandbox job), tools/integration-tests (live provider APIs), Playwright e2e for rsc/devtools, *.test-d.ts typecheck suites, Windows, bundler/load-time/tarball checks, lint and type-check. Upstream ci.yml covers only Windows + Code Mode; the main Linux suite runs on Vercel CI via turbo `ci` tags (turbo.json), so the line count understates upstream config. inworld and meta packages are added mid-window, so their lines match nothing on earlier commits.",
+  "base_sha": "5d87b5fc",
+  "commits": [
+    {
+      "index": 1,
+      "sha": "7889526a",
+      "full_sha": "7889526a9f223e0eac13424ddccee2a4e270151b",
+      "subject": "fix(otel): map `ai.harness` operationId to `invoke_agent` for `gen_ai.operation.name` (#26027)"
+    },
+    {
+      "index": 2,
+      "sha": "7a4e9e4e",
+      "full_sha": "7a4e9e4ed402eda5b0578917c033f3e00387db7a",
+      "subject": "chore: stop disabling Ultracite's type-aware lint rules that have no findings (#25917)"
+    },
+    {
+      "index": 3,
+      "sha": "2d7c64fc",
+      "full_sha": "2d7c64fcf657357af70aa5a3cf6ed0f4044dc636",
+      "subject": "fix(harness-opencode): enforce skill and todo approvals in restricted sessions (#26037)"
+    },
+    {
+      "index": 4,
+      "sha": "95a4aadc",
+      "full_sha": "95a4aadc083df8ea87325dc5c29d4d44bb5d4d09",
+      "subject": "docs: add AI Gateway migrations, Token Pass docs, and GitHub Tools registry entry (#26038)"
+    },
+    {
+      "index": 5,
+      "sha": "6864f546",
+      "full_sha": "6864f546fd47e10ea4ab3235f70678e22f7ed81e",
+      "subject": "fix(langchain): deduplicate reasoning and skip historical values in toUIMessageStream (#25916)"
+    },
+    {
+      "index": 6,
+      "sha": "acc14909",
+      "full_sha": "acc149093037982d33e3a3778d899b68e02532e4",
+      "subject": "chore: enable lint rules that ultracite enables and have no findings (#26041)"
+    },
+    {
+      "index": 7,
+      "sha": "6df3f0b5",
+      "full_sha": "6df3f0b5f6c07a763d813a2b4fa6b8e45724f447",
+      "subject": "chore: remove unnecessary template expressions (#26042)"
+    },
+    {
+      "index": 8,
+      "sha": "c1656f8d",
+      "full_sha": "c1656f8dfb7b93596bd54e27466fbaa3f1b3028c",
+      "subject": "fix(harness-pi): compare deniedRoots by filesystem identity on case-insensitive filesystems (#26039)"
+    },
+    {
+      "index": 9,
+      "sha": "f8c7da41",
+      "full_sha": "f8c7da41b65fd473397384dec47013fad0afbdcd",
+      "subject": "chore: bump Node.js 26 test runtime to 26.15.0 (#26023)"
+    },
+    {
+      "index": 10,
+      "sha": "92d5878f",
+      "full_sha": "92d5878fd74f2f236e1710398b41b6439227ce9c",
+      "subject": "feat(mcp): support incoming notifications and request cancellation (#25992)"
+    },
+    {
+      "index": 11,
+      "sha": "92d16a9b",
+      "full_sha": "92d16a9b38b09858686ff15c8db375aa8921bed3",
+      "subject": "feat(mcp): support progress notifications and timeout reset (#25994)"
+    },
+    {
+      "index": 12,
+      "sha": "5a21b583",
+      "full_sha": "5a21b583684150034ef4b8c649cab2ecce1433ee",
+      "subject": "feat(mcp): support subscriptions/listen and change notifications (#25995)"
+    },
+    {
+      "index": 13,
+      "sha": "65632b34",
+      "full_sha": "65632b34e8b04b6ffa82bd4e85f46de882af8783",
+      "subject": "ci: ignore Vercel CI fork-approval statuses in Slack failure notifier (#26079)"
+    },
+    {
+      "index": 14,
+      "sha": "8bb09aa0",
+      "full_sha": "8bb09aa0a224c5a2c90faed384cace4b8024e139",
+      "subject": "fix(harness-codex): forward deferLoading on host tools so Codex can load them through tool search (#25935)"
+    },
+    {
+      "index": 15,
+      "sha": "653886cf",
+      "full_sha": "653886cf8a44362bb18c454aae8f36437df11049",
+      "subject": "feat(alibaba): add HappyWan video models with audio references, editing, and extension (#26049)"
+    },
+    {
+      "index": 16,
+      "sha": "8d8902bb",
+      "full_sha": "8d8902bb309438187ef81eacc8b9fbe9c46fc46c",
+      "subject": "fix(rsc): avoid quadratic array diffing and OOM in createAI done() (#26083)"
+    },
+    {
+      "index": 17,
+      "sha": "738d87e7",
+      "full_sha": "738d87e77c19aa822e591dcbff5f1cd8dc3ed4a6",
+      "subject": "perf(provider): make zod imports tree-shakeable in 9 provider packages (#26089)"
+    },
+    {
+      "index": 18,
+      "sha": "c04b7542",
+      "full_sha": "c04b75428e70193be8b3da0c1ead5b3d7ac0a941",
+      "subject": "fix(google): replay built-in tool steps and preserve metadata in Interactions API (#26090)"
+    },
+    {
+      "index": 19,
+      "sha": "b38389cd",
+      "full_sha": "b38389cdb190ea8091e1dde1e4c578f86409dd3d",
+      "subject": "fix(harness-pi): deliver host tool results submitted before Pi executes the tool call (#25940)"
+    },
+    {
+      "index": 20,
+      "sha": "458ada91",
+      "full_sha": "458ada916682dacb8ffe8b7f31efa3cc73683b2a",
+      "subject": "fix(harness-acp): give the first prompt of a session more time to load the host tool catalog (#25944)"
+    },
+    {
+      "index": 21,
+      "sha": "d367b8cf",
+      "full_sha": "d367b8cf407a93857f003cd4ec048e6720c71233",
+      "subject": "fix(otel): serialize binary file data in content tool results as base64 (#25941)"
+    },
+    {
+      "index": 22,
+      "sha": "436cef96",
+      "full_sha": "436cef9694f8b95283225370528698c71a81f3c7",
+      "subject": "feat(inworld): add Inworld provider with speech and transcription models (#26026)"
+    },
+    {
+      "index": 23,
+      "sha": "05b402fa",
+      "full_sha": "05b402faca9ba7b1184a29b325c7783952f6ea61",
+      "subject": "feat(cohere): return billed units in provider metadata (#26108)"
+    },
+    {
+      "index": 24,
+      "sha": "ab967c7f",
+      "full_sha": "ab967c7f0d9248b872f776bb369fe93b25749109",
+      "subject": "fix(harness-pi): prevent quadratic CPU usage in grep deniedRoots filter (#26107)"
+    },
+    {
+      "index": 25,
+      "sha": "73405df9",
+      "full_sha": "73405df977e2a02f363eaec9b004ceff44f49728",
+      "subject": "Version Packages (#26030)"
+    },
+    {
+      "index": 26,
+      "sha": "2bb95267",
+      "full_sha": "2bb952675fb79e7ce97576296f54a4a2236bdf6a",
+      "subject": "feat(deepgram): add redactUsage, keyterm lists and streaming entity detection (#26044)"
+    },
+    {
+      "index": 27,
+      "sha": "35d69c3f",
+      "full_sha": "35d69c3f6a886c011fc21baf4b654f60d58edeb8",
+      "subject": "refactor(harness): centralize isRecord type guard across harness packages (#26115)"
+    },
+    {
+      "index": 28,
+      "sha": "768a05e8",
+      "full_sha": "768a05e8a68fb3b11aea9a2295614e34664180dd",
+      "subject": "docs(ai): reframe README, package metadata, and agent skill as default TypeScript AI library (#26118)"
+    },
+    {
+      "index": 29,
+      "sha": "a0284d4b",
+      "full_sha": "a0284d4b2846db67b5388eccad50ef0250dd1881",
+      "subject": "feat(deepgram): return audio intelligence, entities and speaker labels as provider metadata (#26046)"
+    },
+    {
+      "index": 30,
+      "sha": "409f5d40",
+      "full_sha": "409f5d409b25265594b1a56e0947e2d380dc0efd",
+      "subject": "feat(deepgram): entity rawValue, a streaming metadata type, and catalog and docs corrections (#26086)"
+    },
+    {
+      "index": 31,
+      "sha": "79c87ff7",
+      "full_sha": "79c87ff7263c3d067cadb7c569d3c21dd70bb15f",
+      "subject": "Version Packages (#26117)"
+    },
+    {
+      "index": 32,
+      "sha": "29f62c43",
+      "full_sha": "29f62c4306226da970b6a1d0f40bc73a2e300c0d",
+      "subject": "chore(provider/gateway): update gateway model settings files (#26131)"
+    },
+    {
+      "index": 33,
+      "sha": "958a7bf1",
+      "full_sha": "958a7bf14c54414dcb2cd813c0e56b1829b4ba3e",
+      "subject": "refactor: consolidate duplicate isRecord type guards (#26136)"
+    },
+    {
+      "index": 34,
+      "sha": "d18fcc94",
+      "full_sha": "d18fcc946a91bcaed76ff549b0fe72f2e7e44d5d",
+      "subject": "chore(lint): disallow duplicate local isRecord helpers via oxlint rule (#26139)"
+    },
+    {
+      "index": 35,
+      "sha": "9ac87568",
+      "full_sha": "9ac8756875024da84b000df0cec623c3da44d235",
+      "subject": "chore(lint): enable oxc/no-accumulating-spread and clean up existing hits (#26144)"
+    },
+    {
+      "index": 36,
+      "sha": "12d343e8",
+      "full_sha": "12d343e82e831d715cedeb94a0b52bae89cbdd28",
+      "subject": "chore(load-time): raise import time limits for Vercel CI variance (#26145)"
+    },
+    {
+      "index": 37,
+      "sha": "6cba7649",
+      "full_sha": "6cba764941c8bf80ed7a8c4b4978bec1027c054f",
+      "subject": "feat(openai): add GPT-6.3 Astra model support (#26146)"
+    },
+    {
+      "index": 38,
+      "sha": "2a7964ac",
+      "full_sha": "2a7964ac7e2c0965a2ed4650c17fc71f2d97446a",
+      "subject": "refactor(ai): validate WebSocket chat transport frames with Zod schemas (#26149)"
+    },
+    {
+      "index": 39,
+      "sha": "8f41d40f",
+      "full_sha": "8f41d40f2be8e3c7ed0471dd7b712d4cc676d419",
+      "subject": "fix(ai): retry retryable provider stream errors that arrive before any output (#26099)"
+    },
+    {
+      "index": 40,
+      "sha": "d3ac4a7a",
+      "full_sha": "d3ac4a7ada6e3f30ba7f3305a05507e2b12914c1",
+      "subject": "feat(meta): add Meta provider with language and image models (#26036)"
+    },
+    {
+      "index": 41,
+      "sha": "ade7497b",
+      "full_sha": "ade7497b94c1f96e33d9afe42d00a11db437575a",
+      "subject": "Add playground app where users sign in with Vercel (#25929)"
+    },
+    {
+      "index": 42,
+      "sha": "bf24f769",
+      "full_sha": "bf24f7692b6b458e84ff295cf9dfd8940411e91c",
+      "subject": "fix(otel): record Anthropic compaction summaries as marked text parts (#26094)"
+    },
+    {
+      "index": 43,
+      "sha": "bf976714",
+      "full_sha": "bf9767143ce98600bffb549a9e1e1f5d1d0cfe74",
+      "subject": "refactor(gateway): validate Live provider options with Zod schemas (#26150)"
+    },
+    {
+      "index": 44,
+      "sha": "82a9358f",
+      "full_sha": "82a9358f9107c90cea07cc80e1a26089de741ad6",
+      "subject": "docs(contributing): add glossary with AI SDK relevant terminology (#25567)"
+    },
+    {
+      "index": 45,
+      "sha": "90191020",
+      "full_sha": "90191020fcd1a076735b64009e2c9b02893e43df",
+      "subject": "feat(openai): add video understanding support for GPT-6.3 Astra (#26151)"
+    },
+    {
+      "index": 46,
+      "sha": "ae3beec5",
+      "full_sha": "ae3beec5c511d4a5be799058f9eb0bad28d02e86",
+      "subject": "feat(openai): add audio understanding support for GPT-6.3 Astra (#26152)"
+    },
+    {
+      "index": 47,
+      "sha": "2c6308e7",
+      "full_sha": "2c6308e770ace7cbce9d83e953e123571b5119ba",
+      "subject": "Version Packages (#26133)"
+    },
+    {
+      "index": 48,
+      "sha": "868e2332",
+      "full_sha": "868e2332178f089681a1a35bbe238df08d571635",
+      "subject": "fix(tools): update konsistent and prevent turbo hang (#26213)"
+    },
+    {
+      "index": 49,
+      "sha": "4fd8bd68",
+      "full_sha": "4fd8bd68cb6368b71dbbaa57d109265db9736e92",
+      "subject": "chore(provider/gateway): update gateway model settings files (#26216)"
+    },
+    {
+      "index": 50,
+      "sha": "ab44cc3a",
+      "full_sha": "ab44cc3a1db074229f71958d90252bceaa58c18f",
+      "subject": "chore(code-mode): upgrade run to 3.0.0 (#26221)"
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+# RealRepoBench .land/tests for earendil-works/pi
+# 13 lines covering all 12 workspace packages + scripts (~1,153 test files), matching ci.yml Linux test jobs.
+scripts          .                      scripts/*.test.{mjs,ts}   node --test {files}
+agent            packages/agent         test/**/*.test.ts         ../../node_modules/.bin/vitest run {files}
+ai               packages/ai            test/**/*.test.ts         ../../node_modules/.bin/vitest run {file}  ;; cpu=2
+chord            packages/chord         test/**/*.test.ts         ../../node_modules/.bin/vitest run {files}  ;; cpu=2
+codemode         packages/codemode      test/**/*.test.ts         ../../node_modules/.bin/vitest run {files}
+coding-agent     packages/coding-agent  test/**/*.test.ts         ../../node_modules/.bin/vitest run {file}  ;; cpu=2
+durable          packages/durable       test/**/*.test.ts         sh -c '../../node_modules/.bin/vitest run "$1" && case "$1" in test/harness-*.test.ts) ../../node_modules/.bin/vitest run --config vitest.store.config.ts --passWithNoTests "$1" ;; esac' _ {file}  ;; cpu=2
+env              packages/env           test/*.test.ts            CARGO_HOME=/opt/cargo RUSTUP_HOME=/opt/rustup CARGO_NET_OFFLINE=true AWS_LC_SYS_USE_SYSTEM=0 ../../node_modules/.bin/vitest run {files}  ;; cpu=4
+evals            packages/evals         test/**/*.test.ts         ../../node_modules/.bin/vitest run --config vitest.test.config.ts {files}
+mcp              packages/mcp           test/**/*.test.ts         ../../node_modules/.bin/vitest run {files}
+schema           packages/schema        test/**/*.test.ts         ../../node_modules/.bin/vitest run {files}
+telemetry        packages/telemetry     test/**/*.test.ts         ../../node_modules/.bin/vitest run {files}
+tui              packages/tui           test/*.test.ts            node --test --test-reporter=dot --test-reporter-destination=stdout {files}

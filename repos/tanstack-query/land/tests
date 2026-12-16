@@ -1,0 +1,31 @@
+# RealRepoBench .land/tests for TanStack/query
+# 28 lines covering all 206 Vitest files across 27 packages/* (+5 angular Zone.js re-runs), matching nx `test:lib`.
+# Every package's vite.config.ts resolves workspace deps through the "@tanstack/custom-condition" export
+# (./src/index.ts), so no ^compile/^build step is needed before vitest.
+# angular-query base excludes the Zone.js-only files (passWithNoTests covers those 2 globbed files);
+# the zoneful line re-runs the vitest.zoneful.config.ts include list, as test:lib:both does.
+angular-query                 packages/angular-query                 src/**/*.test.ts                                                                                      ../../node_modules/.bin/vitest run --passWithNoTests {file}
+angular-query-persist-client  packages/angular-query-persist-client  src/**/*.test.{ts,tsx}         ../../node_modules/.bin/vitest run {file}
+eslint-plugin-query           packages/eslint-plugin-query           src/**/*.test.{ts,tsx}         ../../node_modules/.bin/vitest run {file}
+lit-query                     packages/lit-query                     src/**/*.test.{ts,tsx}         ../../node_modules/.bin/vitest run {file}
+preact-query                  packages/preact-query                  src/**/*.test.{ts,tsx}         ../../node_modules/.bin/vitest run {file}
+preact-query-devtools         packages/preact-query-devtools         src/**/*.test.{ts,tsx}         ../../node_modules/.bin/vitest run {file}
+preact-query-persist-client   packages/preact-query-persist-client   src/**/*.test.{ts,tsx}         ../../node_modules/.bin/vitest run {file}
+query-async-storage-persister packages/query-async-storage-persister  src/**/*.test.{ts,tsx}         ../../node_modules/.bin/vitest run {file}
+query-broadcast-client        packages/query-broadcast-client-experimental  src/**/*.test.{ts,tsx}  ../../node_modules/.bin/vitest run {file}
+query-codemods                packages/query-codemods                src/**/*.test.{ts,tsx,cjs}     ../../node_modules/.bin/vitest run {file}
+query-core                    packages/query-core                    src/**/*.test.{ts,tsx}         ../../node_modules/.bin/vitest run {file}
+query-persist-client-core     packages/query-persist-client-core     src/**/*.test.{ts,tsx}         ../../node_modules/.bin/vitest run {file}
+query-sync-storage-persister  packages/query-sync-storage-persister  src/**/*.test.{ts,tsx}         ../../node_modules/.bin/vitest run {file}
+query-test-utils              packages/query-test-utils              src/**/*.test.{ts,tsx}         ../../node_modules/.bin/vitest run {file}
+react-query                   packages/react-query                   src/**/*.test.{ts,tsx}         ../../node_modules/.bin/vitest run {file}
+react-query-devtools          packages/react-query-devtools          src/**/*.test.{ts,tsx}         ../../node_modules/.bin/vitest run {file}
+react-query-persist-client    packages/react-query-persist-client    src/**/*.test.{ts,tsx}         ../../node_modules/.bin/vitest run {file}
+solid-query                   packages/solid-query                   src/**/*.test.{ts,tsx}         ../../node_modules/.bin/vitest run --retry=3 {file}
+solid-query-devtools          packages/solid-query-devtools          src/**/*.test.{ts,tsx}         ../../node_modules/.bin/vitest run {file}
+solid-query-persist-client    packages/solid-query-persist-client    src/**/*.test.{ts,tsx}         ../../node_modules/.bin/vitest run {file}
+svelte-query                  packages/svelte-query                  tests/**/*.test.ts             ../../node_modules/.bin/vitest run {file}
+svelte-query-devtools         packages/svelte-query-devtools         tests/**/*.test.ts             ../../node_modules/.bin/vitest run {file}
+svelte-query-persist-client   packages/svelte-query-persist-client   tests/**/*.test.ts             ../../node_modules/.bin/vitest run {file}
+vue-query                     packages/vue-query                     src/**/*.test.{ts,tsx}         ../../node_modules/.bin/vitest run {file}
+vue-query-devtools            packages/vue-query-devtools            src/**/*.test.{ts,tsx}         ../../node_modules/.bin/vitest run {file}

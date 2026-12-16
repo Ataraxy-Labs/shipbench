@@ -1,0 +1,10 @@
+# RealRepoBench .land/tests for supabase/supabase-js
+# 4 lines covering the 42 offline unit test files that upstream CI runs without a Supabase/Docker stack:
+#   ci-core.yml `nx affected --target=test:ci` (functions-js jest, realtime-js vitest) and
+#   ci-supabase-js.yml `test:coverage` (supabase-js jest, which ignores integration/deno/bun/expo/next/browser dirs).
+# supabase-js resolves @supabase/{auth,functions,postgrest,realtime,storage}-js and @supabase/tracing through package main -> dist/, so those 6 are built first
+# (nx `test.dependsOn: ^build`).
+build          .                           -                         pnpm --filter @supabase/auth-js --filter @supabase/functions-js --filter @supabase/postgrest-js --filter @supabase/realtime-js --filter @supabase/storage-js --filter @supabase/tracing run build  ;; cpu=8 keep
+functions-js   packages/core/functions-js  test/*.test.ts            ./node_modules/.bin/jest {file}
+realtime-js    packages/core/realtime-js   test/**/*.test.ts         ./node_modules/.bin/vitest run {file}
+supabase-js    packages/core/supabase-js   test/unit/*.test.ts       ./node_modules/.bin/jest --runInBand {file}  ;; after=build

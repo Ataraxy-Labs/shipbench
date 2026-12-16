@@ -1,0 +1,312 @@
+{
+  "name": "koa",
+  "display_name": "koajs/koa",
+  "upstream_url": "https://github.com/koajs/koa.git",
+  "default_branch": "master",
+  "ecosystem": "JavaScript / Node.js / node:test",
+  "upstream_ci_file": ".github/workflows/ci.yml",
+  "scope_note": "Mirrors ci.yml `node --test` across all unit test files in tests/unit/**/*.test.js directly against lib/ on Node 24 with zero build step. Excludes benchmarks and eslint.",
+  "base_sha": "4b12945e",
+  "commits": [
+    {
+      "index": 1,
+      "sha": "480a4f06",
+      "full_sha": "480a4f064a4e8edb9e09be39355b3228ae4f4f9e",
+      "subject": "fix: response content-type value amount as one with testcase (#1899)"
+    },
+    {
+      "index": 2,
+      "sha": "78efdc87",
+      "full_sha": "78efdc87df1f8d49a494f313d478814d67c3f00f",
+      "subject": "docs: fix app.currentContext example (read the getter, don't assign to it) (#1978)"
+    },
+    {
+      "index": 3,
+      "sha": "52d5e8ff",
+      "full_sha": "52d5e8ff5ac79f2479463b53df2999900ae95115",
+      "subject": "build(deps): bump codecov/codecov-action from 6 to 7 (#1979)"
+    },
+    {
+      "index": 4,
+      "sha": "e145325b",
+      "full_sha": "e145325bec7399e3359414badae4a248e7ae1c3b",
+      "subject": "docs: improve JSDoc parameter descriptions for `Application` constructor (#1941)"
+    },
+    {
+      "index": 5,
+      "sha": "9c202e00",
+      "full_sha": "9c202e0077f4e314795222aff1be0da0bf9b2493",
+      "subject": "feat: re-export http-errors utilities (#1991)"
+    },
+    {
+      "index": 6,
+      "sha": "4a191b1f",
+      "full_sha": "4a191b1fb7bc999ebbe4bc822e4f315bb752006e",
+      "subject": "ci: bump node versions to 22-26 (#1972)"
+    },
+    {
+      "index": 7,
+      "sha": "10617764",
+      "full_sha": "10617764ac2b9160edf84b8eb2bdc8646c233b75",
+      "subject": "patch: make ctx.assert errors instanceof HttpError (#1998)"
+    },
+    {
+      "index": 8,
+      "sha": "571938d1",
+      "full_sha": "571938d1b42d5bbfbc4f203202e1095a63003f7e",
+      "subject": "fix: parse absolute-form request targets in request.URL (#1999)"
+    },
+    {
+      "index": 9,
+      "sha": "c3c14b69",
+      "full_sha": "c3c14b6979d313b567afa78f591b1dfe47a85eb0",
+      "subject": "docs: point request.hostname URL link at current Node.js docs (#1994)"
+    },
+    {
+      "index": 10,
+      "sha": "824c1cf8",
+      "full_sha": "824c1cf8de9a91a2941973b25dc8a3d3029b9e4f",
+      "subject": "fix(response): keep the Blob content type instead of forcing octet-stream (#1987)"
+    },
+    {
+      "index": 11,
+      "sha": "2fecd029",
+      "full_sha": "2fecd029c6ce6b79d65158d28a76538f7f6b0378",
+      "subject": "fix: reject multiple values for singleton response headers (#2012)"
+    },
+    {
+      "index": 12,
+      "sha": "a82feec3",
+      "full_sha": "a82feec38a7c28e14f4db7525b8f500801214a76",
+      "subject": "fix: preserve booleans when assigning query parameters (#2013)"
+    },
+    {
+      "index": 13,
+      "sha": "1e31d655",
+      "full_sha": "1e31d6550a616e8c4abc91bd36dc1506f4e8e92e",
+      "subject": "fix: prevent prototype mutation when parsing query parameters (#2024)"
+    },
+    {
+      "index": 14,
+      "sha": "b786e7b4",
+      "full_sha": "b786e7b456782c2cff1d6549cd4c8dba3feeb262",
+      "subject": "fix: keep prototype-based HttpError instanceof checks (#2025)"
+    },
+    {
+      "index": 15,
+      "sha": "927e9eba",
+      "full_sha": "927e9eba38d3c04e8f3aa84a23f1e0e8e0b23ac3",
+      "subject": "chore: minor release bump (#2031)"
+    },
+    {
+      "index": 16,
+      "sha": "f2ec5f16",
+      "full_sha": "f2ec5f1607cda5dc87d0df6c435b386180b1b45e",
+      "subject": "fix: preserve HttpError subclass instance checks (#2033)"
+    },
+    {
+      "index": 17,
+      "sha": "e812c8da",
+      "full_sha": "e812c8da176f4b405c4c3eb40f6b6394919155e7",
+      "subject": "fix: lowercase X-Forwarded-Proto in request.protocol (#2029)"
+    },
+    {
+      "index": 18,
+      "sha": "b7ead6f7",
+      "full_sha": "b7ead6f7a2bb56e2948b1c5e1cca77483e89c885",
+      "subject": "fix: parse IPv6 hostname from request.host (#2034)"
+    },
+    {
+      "index": 19,
+      "sha": "2ad3617e",
+      "full_sha": "2ad3617e50d9ea5aa3b705b2dd855900c1d1ae08",
+      "subject": "fix: ignore a single trailing root dot in request.subdomains (#2037)"
+    },
+    {
+      "index": 20,
+      "sha": "b21f1954",
+      "full_sha": "b21f195469cc3ca801a650fbd9aa2b8c949262d2",
+      "subject": "docs: add missing ctx aliases to the context API list (#2039)"
+    },
+    {
+      "index": 21,
+      "sha": "7c6bfe77",
+      "full_sha": "7c6bfe7744bbeaf021c2e17c0556f26c36a7d690",
+      "subject": "fix: preserve a zero subdomainOffset option (#2040)"
+    },
+    {
+      "index": 22,
+      "sha": "93f81e7e",
+      "full_sha": "93f81e7eda189f76e72ef2400ffd6f1cbf149400",
+      "subject": "fix: handle non-JSON-serializable thrown values (#2041)"
+    },
+    {
+      "index": 23,
+      "sha": "c951f428",
+      "full_sha": "c951f42830e1c13278cba653418989f67c587c15",
+      "subject": "perf: parse query parameters in a single pass (#2043)"
+    },
+    {
+      "index": 24,
+      "sha": "9dbf0123",
+      "full_sha": "9dbf0123632d8dafae89ec6695bf5b797a180688",
+      "subject": "fix: avoid guessing stream response lengths (#2044)"
+    },
+    {
+      "index": 25,
+      "sha": "e586b1a4",
+      "full_sha": "e586b1a408b9b994cd7eb0eb662ff805bb91882e",
+      "subject": "fix: preserve explicit response lengths and prevent conflicting headers (#2049)"
+    },
+    {
+      "index": 26,
+      "sha": "b71b1c7a",
+      "full_sha": "b71b1c7aaf76906b1fec65f8cc98f6886d9b942f",
+      "subject": "fix: handle nullish middleware rejections (#2047)"
+    },
+    {
+      "index": 27,
+      "sha": "a0702b92",
+      "full_sha": "a0702b923eee7e7473ae0f49aacc82759817bc1d",
+      "subject": "docs: replace dead Gitter and Freenode links with Discussions (#2051)"
+    },
+    {
+      "index": 28,
+      "sha": "cd3fc698",
+      "full_sha": "cd3fc6984312ead5526ad09efd83e14a25ab12f8",
+      "subject": "test: move unit tests and helpers to tests/ (#2057)"
+    },
+    {
+      "index": 29,
+      "sha": "b22416f9",
+      "full_sha": "b22416f966ce453a35725fcd168096d7c5da9b09",
+      "subject": "chore: clean up unit test ci + dead file (#2058)"
+    },
+    {
+      "index": 30,
+      "sha": "98a19bc3",
+      "full_sha": "98a19bc3e4e0670bc9b98dfd923170e649d0248a",
+      "subject": "test: adds bench tests which compares against master (#2059)"
+    },
+    {
+      "index": 31,
+      "sha": "86b9b9db",
+      "full_sha": "86b9b9dbe8ebcfa11ffb3693f68062f917a53508",
+      "subject": "fix: stabilize and parallelize benchmark CI (#2061)"
+    },
+    {
+      "index": 32,
+      "sha": "22eb9fa6",
+      "full_sha": "22eb9fa6262c33a2083d64b5de0271aa6948bb92",
+      "subject": "test: adds CPU per benchmark stat (#2062)"
+    },
+    {
+      "index": 33,
+      "sha": "7557eda3",
+      "full_sha": "7557eda3f658cdc3ee40eff0dd9222433c495cf8",
+      "subject": "docs: note asyncLocalStorage is a constructor-only option (#2063)"
+    },
+    {
+      "index": 34,
+      "sha": "2862e789",
+      "full_sha": "2862e789fc20232aa7ee30a4c99a71862cc8f580",
+      "subject": "chore(deps): refresh dependencies (#2068)"
+    },
+    {
+      "index": 35,
+      "sha": "d1800869",
+      "full_sha": "d18008690898d60b11ee23951bb0cac219d61d08",
+      "subject": "build(deps-dev): bump supertest from 7.2.2 to 7.3.2 (#2083)"
+    },
+    {
+      "index": 36,
+      "sha": "3cc82774",
+      "full_sha": "3cc827742cd6ee765a9a5c7379cf337fda6964fb",
+      "subject": "build(deps): bump actions/setup-node from 6.4.0 to 7.1.0 (#2077)"
+    },
+    {
+      "index": 37,
+      "sha": "07f1fa47",
+      "full_sha": "07f1fa471c9569a6fce6b1d17cdf3936299fa35e",
+      "subject": "build(deps): bump actions/checkout from 6.0.2 to 7.0.1 (#2076)"
+    },
+    {
+      "index": 38,
+      "sha": "d8751c71",
+      "full_sha": "d8751c71593f6900dad7cbf4c80adca6e908e26f",
+      "subject": "build(deps-dev): bump ajv from 6.15.0 to 8.20.0 (#2072)"
+    },
+    {
+      "index": 39,
+      "sha": "34896fd9",
+      "full_sha": "34896fd9661cfca1046ad8081e272b9611601ff0",
+      "subject": "fix: preserve numeric zero when appending response headers (#2087)"
+    },
+    {
+      "index": 40,
+      "sha": "93b5e3a1",
+      "full_sha": "93b5e3a1f1c14d18881c7d12aa50e9a8777559ad",
+      "subject": "docs: clarify the request charset fallback (#2080)"
+    },
+    {
+      "index": 41,
+      "sha": "45895a40",
+      "full_sha": "45895a40ad2672b549450723d597ef26b68e0193",
+      "subject": "docs: distinguish the Origin header from the request URL origin (#2091)"
+    },
+    {
+      "index": 42,
+      "sha": "329d69c9",
+      "full_sha": "329d69c93f2506a4d6aa72c48ecbc9d9988e2aa8",
+      "subject": "fix: clean up JSON streams replaced by null (#2014)"
+    },
+    {
+      "index": 43,
+      "sha": "21c51af0",
+      "full_sha": "21c51af0baced17b0b283393cc0784753d0909b7",
+      "subject": "fix: use Blob size when the response length header is absent (#2010)"
+    },
+    {
+      "index": 44,
+      "sha": "b217a69d",
+      "full_sha": "b217a69d45c96f976e23f734e7fc0927f37a4150",
+      "subject": "fix: keep Set-Cookie headers separate when body is a Response (#2018)"
+    },
+    {
+      "index": 45,
+      "sha": "cac592cc",
+      "full_sha": "cac592cce0becb9ac6566897cbb63122c951773d",
+      "subject": "fix: keep BigInt values when assigning ctx.query (#2081)"
+    },
+    {
+      "index": 46,
+      "sha": "382d7f93",
+      "full_sha": "382d7f93584bc1aab51dbbd7211544e182dfa6fa",
+      "subject": "fix: avoid reading the native status message on HTTP/2 (#2096)"
+    },
+    {
+      "index": 47,
+      "sha": "2d5f7172",
+      "full_sha": "2d5f71722bb266bc31cdc287c78ea455c6227381",
+      "subject": "fix(response): compare normalized URL hosts in ctx.back() (#2086)"
+    },
+    {
+      "index": 48,
+      "sha": "d3a6848d",
+      "full_sha": "d3a6848dfc1a304c350c8cc82b5d9800f98c52c0",
+      "subject": "build(deps): bump actions/setup-node from 7.1.0 to 7.2.0 (#2097)"
+    },
+    {
+      "index": 49,
+      "sha": "0fdc58f6",
+      "full_sha": "0fdc58f62c9d060d62bcc965741811ca018cf12a",
+      "subject": "fix: only return http or https from request.protocol (#2105)"
+    },
+    {
+      "index": 50,
+      "sha": "f01ca569",
+      "full_sha": "f01ca56999f09c0a1e1dd2b9be089f39a54a8e33",
+      "subject": "fix: skip native status message writes on HTTP/2 (#2106)"
+    }
+  ]
+}

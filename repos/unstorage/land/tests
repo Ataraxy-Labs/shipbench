@@ -1,0 +1,3 @@
+# RealRepoBench .land/tests for unjs/unstorage
+# Mirrors ci.yml `vitest run` directly against src/ with typecheck disabled per unit.
+unit  .  test/**/*.test.ts  ./node_modules/.bin/vitest run --typecheck.enabled=false --coverage.enabled=false --passWithNoTests {file}

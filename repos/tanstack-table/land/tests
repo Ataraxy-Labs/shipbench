@@ -1,0 +1,23 @@
+# RealRepoBench .land/tests for TanStack/table (v9 on main)
+# 1 build + 16 test lines covering 120 Vitest files across the vitest.workspace.mjs packages plus the devtools packages (nx `test:lib`).
+# Package exports point at dist/ (no source condition), so adapters need @tanstack/table-core and
+# @tanstack/table-devtools built first (nx test:lib dependsOn ^build). tsdown emits unbundled per-module dist,
+# so a table-core edit only reruns adapter units that read the changed dist modules.
+# table-core and match-sorter-utils tests import ../src relatively and skip the build gate.
+build                   .                                -                             pnpm --filter @tanstack/table-core --filter @tanstack/table-devtools run build  ;; cpu=8 keep
+table-core              packages/table-core              tests/**/*.test.{ts,tsx}      ../../node_modules/.bin/vitest run {file}
+match-sorter-utils      packages/match-sorter-utils      tests/**/*.test.{ts,tsx}      ../../node_modules/.bin/vitest run {file}
+alpine-table            packages/alpine-table            tests/**/*.test.{ts,tsx}      ../../node_modules/.bin/vitest run {file}  ;; after=build
+angular-table           packages/angular-table           tests/**/*.test.{ts,tsx}      ../../node_modules/.bin/vitest run {file}  ;; after=build
+lit-table               packages/lit-table               tests/**/*.test.{ts,tsx}      ../../node_modules/.bin/vitest run {file}  ;; after=build
+octane-table            packages/octane-table            tests/conformance/**/*.test.{ts,tsx}  ../../node_modules/.bin/vitest run {file}  ;; after=build
+preact-table            packages/preact-table            tests/**/*.test.{ts,tsx}      ../../node_modules/.bin/vitest run {file}  ;; after=build
+react-table             packages/react-table             tests/**/*.test.{ts,tsx}      ../../node_modules/.bin/vitest run {file}  ;; after=build
+solid-table             packages/solid-table             tests/**/*.test.{ts,tsx}      ../../node_modules/.bin/vitest run {file}  ;; after=build
+svelte-table            packages/svelte-table            tests/**/*.test.{ts,tsx}      ../../node_modules/.bin/vitest run {file}  ;; after=build
+vue-table               packages/vue-table               tests/**/*.test.{ts,tsx}      ../../node_modules/.bin/vitest run {file}  ;; after=build
+table-devtools          packages/table-devtools          tests/**/*.test.{ts,tsx}      ../../node_modules/.bin/vitest run {file}  ;; after=build
+angular-table-devtools  packages/angular-table-devtools  tests/**/*.test.{ts,tsx}      ../../node_modules/.bin/vitest run {file}  ;; after=build
+preact-table-devtools   packages/preact-table-devtools   tests/**/*.test.{ts,tsx}      ../../node_modules/.bin/vitest run {file}  ;; after=build
+react-table-devtools    packages/react-table-devtools    tests/**/*.test.{ts,tsx}      ../../node_modules/.bin/vitest run {file}  ;; after=build
+solid-table-devtools    packages/solid-table-devtools    tests/**/*.test.{ts,tsx}      ../../node_modules/.bin/vitest run {file}  ;; after=build

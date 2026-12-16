@@ -1,0 +1,64 @@
+# RealRepoBench .land/tests for astral-sh/ruff (RustLlvmCov).
+# Mirrors ci.yaml `cargo test (linux)` (cargo insta test --all-features via nextest) with plain libtest.
+# Each test unit uses the exact -p list + features of its `keep` build unit (no feature re-resolution =>
+# no recompiles); units are split only by target (--lib/--test) and libtest name filters, and every
+# filtered family has an exhaustive --skip remainder unit. Doctests, wasm32-only tests, MDTEST_EXTERNAL
+# and test-uv (need network / pinned uv+Python) are excluded.
+
+# Parser / AST / formatter / db layer (no ty or ruff-CLI crates; no .git-reading build scripts).
+build-syntax  .  -  CARGO_HOME=/opt/cargo RUSTUP_HOME=/opt/rustup RUSTFLAGS="-Cinstrument-coverage" cargo test $(cat .land/args-build-syntax.txt)  ;; cpu=16 keep
+syntax-lib  .  -  CARGO_HOME=/opt/cargo RUSTUP_HOME=/opt/rustup RUSTFLAGS="-Cinstrument-coverage" cargo test $(cat .land/args-syntax-lib.txt)  ;; after=build-syntax cpu=4
+syntax-parser-fixtures  .  -  CARGO_HOME=/opt/cargo RUSTUP_HOME=/opt/rustup RUSTFLAGS="-Cinstrument-coverage" cargo test $(cat .land/args-syntax-parser-fixtures.txt)  ;; after=build-syntax cpu=4
+syntax-parser-inline  .  -  CARGO_HOME=/opt/cargo RUSTUP_HOME=/opt/rustup RUSTFLAGS="-Cinstrument-coverage" cargo test $(cat .land/args-syntax-parser-inline.txt)  ;; after=build-syntax cpu=2
+syntax-fmt-black  .  -  CARGO_HOME=/opt/cargo RUSTUP_HOME=/opt/rustup RUSTFLAGS="-Cinstrument-coverage" cargo test $(cat .land/args-syntax-fmt-black.txt)  ;; after=build-syntax cpu=4
+syntax-fmt-format  .  -  CARGO_HOME=/opt/cargo RUSTUP_HOME=/opt/rustup RUSTFLAGS="-Cinstrument-coverage" cargo test $(cat .land/args-syntax-fmt-format.txt)  ;; after=build-syntax cpu=4
+syntax-parser-gen  .  -  CARGO_HOME=/opt/cargo RUSTUP_HOME=/opt/rustup RUSTFLAGS="-Cinstrument-coverage" cargo test $(cat .land/args-syntax-parser-gen.txt)  ;; after=build-syntax cpu=2
+syntax-fmt-normalizer  .  -  CARGO_HOME=/opt/cargo RUSTUP_HOME=/opt/rustup RUSTFLAGS="-Cinstrument-coverage" cargo test $(cat .land/args-syntax-fmt-normalizer.txt)  ;; after=build-syntax cpu=2
+syntax-ast-it  .  -  CARGO_HOME=/opt/cargo RUSTUP_HOME=/opt/rustup RUSTFLAGS="-Cinstrument-coverage" cargo test $(cat .land/args-syntax-ast-it.txt)  ;; after=build-syntax cpu=2
+syntax-misc-it  .  -  CARGO_HOME=/opt/cargo RUSTUP_HOME=/opt/rustup RUSTFLAGS="-Cinstrument-coverage" cargo test $(cat .land/args-syntax-misc-it.txt)  ;; after=build-syntax cpu=2
+
+# ruff_linter + workspace/server/markdown/mdtest (CI --all-features minus test-uv).
+build-linter            .  -  CARGO_HOME=/opt/cargo RUSTUP_HOME=/opt/rustup RUSTFLAGS="-Cinstrument-coverage" cargo test --offline --no-run -p ruff_linter -p ruff_workspace -p ruff_graph -p ruff_markdown -p ruff_server -p ruff_mdtest --features ruff_linter/schemars,ruff_linter/test-rules,ruff_linter/testing,ruff_workspace/testing,ruff_workspace/schemars --tests  ;; cpu=16 keep
+linter-rules-01  .  -  CARGO_HOME=/opt/cargo RUSTUP_HOME=/opt/rustup RUSTFLAGS="-Cinstrument-coverage" cargo test $(cat .land/args-linter-rules-01.txt)  ;; after=build-linter cpu=2
+linter-rules-02  .  -  CARGO_HOME=/opt/cargo RUSTUP_HOME=/opt/rustup RUSTFLAGS="-Cinstrument-coverage" cargo test $(cat .land/args-linter-rules-02.txt)  ;; after=build-linter cpu=2
+linter-rules-03  .  -  CARGO_HOME=/opt/cargo RUSTUP_HOME=/opt/rustup RUSTFLAGS="-Cinstrument-coverage" cargo test $(cat .land/args-linter-rules-03.txt)  ;; after=build-linter cpu=2
+linter-rules-04  .  -  CARGO_HOME=/opt/cargo RUSTUP_HOME=/opt/rustup RUSTFLAGS="-Cinstrument-coverage" cargo test $(cat .land/args-linter-rules-04.txt)  ;; after=build-linter cpu=2
+linter-rules-05  .  -  CARGO_HOME=/opt/cargo RUSTUP_HOME=/opt/rustup RUSTFLAGS="-Cinstrument-coverage" cargo test $(cat .land/args-linter-rules-05.txt)  ;; after=build-linter cpu=2
+linter-rules-06  .  -  CARGO_HOME=/opt/cargo RUSTUP_HOME=/opt/rustup RUSTFLAGS="-Cinstrument-coverage" cargo test $(cat .land/args-linter-rules-06.txt)  ;; after=build-linter cpu=2
+linter-rules-07  .  -  CARGO_HOME=/opt/cargo RUSTUP_HOME=/opt/rustup RUSTFLAGS="-Cinstrument-coverage" cargo test $(cat .land/args-linter-rules-07.txt)  ;; after=build-linter cpu=2
+linter-rules-08  .  -  CARGO_HOME=/opt/cargo RUSTUP_HOME=/opt/rustup RUSTFLAGS="-Cinstrument-coverage" cargo test $(cat .land/args-linter-rules-08.txt)  ;; after=build-linter cpu=2
+linter-rules-09  .  -  CARGO_HOME=/opt/cargo RUSTUP_HOME=/opt/rustup RUSTFLAGS="-Cinstrument-coverage" cargo test $(cat .land/args-linter-rules-09.txt)  ;; after=build-linter cpu=2
+linter-rules-10  .  -  CARGO_HOME=/opt/cargo RUSTUP_HOME=/opt/rustup RUSTFLAGS="-Cinstrument-coverage" cargo test $(cat .land/args-linter-rules-10.txt)  ;; after=build-linter cpu=2
+linter-lib-rest  .  -  CARGO_HOME=/opt/cargo RUSTUP_HOME=/opt/rustup RUSTFLAGS="-Cinstrument-coverage" cargo test $(cat .land/args-linter-lib-rest.txt)  ;; after=build-linter cpu=4
+linter-server-it  .  -  CARGO_HOME=/opt/cargo RUSTUP_HOME=/opt/rustup RUSTFLAGS="-Cinstrument-coverage" cargo test $(cat .land/args-linter-server-it.txt)  ;; after=build-linter cpu=2
+linter-mdtest  .  -  CARGO_HOME=/opt/cargo RUSTUP_HOME=/opt/rustup RUSTFLAGS="-Cinstrument-coverage" cargo test $(cat .land/args-linter-mdtest.txt)  ;; after=build-linter cpu=4
+
+# ty type checker libraries + language server (CI --all-features minus test-uv).
+build-ty  .  -  CARGO_HOME=/opt/cargo RUSTUP_HOME=/opt/rustup RUSTFLAGS="-Cinstrument-coverage" cargo test $(cat .land/args-build-ty.txt)  ;; cpu=16 keep
+ty-lib-ide-completion  .  -  CARGO_HOME=/opt/cargo RUSTUP_HOME=/opt/rustup RUSTFLAGS="-Cinstrument-coverage" cargo test $(cat .land/args-ty-lib-ide-completion.txt)  ;; after=build-ty cpu=4
+ty-lib-ide-nav  .  -  CARGO_HOME=/opt/cargo RUSTUP_HOME=/opt/rustup RUSTFLAGS="-Cinstrument-coverage" cargo test $(cat .land/args-ty-lib-ide-nav.txt)  ;; after=build-ty cpu=2
+ty-lib-ide-hover  .  -  CARGO_HOME=/opt/cargo RUSTUP_HOME=/opt/rustup RUSTFLAGS="-Cinstrument-coverage" cargo test $(cat .land/args-ty-lib-ide-hover.txt)  ;; after=build-ty cpu=2
+ty-lib-ide-symbols  .  -  CARGO_HOME=/opt/cargo RUSTUP_HOME=/opt/rustup RUSTFLAGS="-Cinstrument-coverage" cargo test $(cat .land/args-ty-lib-ide-symbols.txt)  ;; after=build-ty cpu=2
+ty-lib-rest  .  -  CARGO_HOME=/opt/cargo RUSTUP_HOME=/opt/rustup RUSTFLAGS="-Cinstrument-coverage" cargo test $(cat .land/args-ty-lib-rest.txt)  ;; after=build-ty cpu=4
+ty-mdtest-diagnostics  .  -  CARGO_HOME=/opt/cargo RUSTUP_HOME=/opt/rustup RUSTFLAGS="-Cinstrument-coverage" cargo test $(cat .land/args-ty-mdtest-diagnostics.txt)  ;; after=build-ty cpu=4
+ty-mdtest-import  .  -  CARGO_HOME=/opt/cargo RUSTUP_HOME=/opt/rustup RUSTFLAGS="-Cinstrument-coverage" cargo test $(cat .land/args-ty-mdtest-import.txt)  ;; after=build-ty cpu=4
+ty-mdtest-narrow  .  -  CARGO_HOME=/opt/cargo RUSTUP_HOME=/opt/rustup RUSTFLAGS="-Cinstrument-coverage" cargo test $(cat .land/args-ty-mdtest-narrow.txt)  ;; after=build-ty cpu=4
+ty-mdtest-call  .  -  CARGO_HOME=/opt/cargo RUSTUP_HOME=/opt/rustup RUSTFLAGS="-Cinstrument-coverage" cargo test $(cat .land/args-ty-mdtest-call.txt)  ;; after=build-ty cpu=4
+ty-mdtest-generics  .  -  CARGO_HOME=/opt/cargo RUSTUP_HOME=/opt/rustup RUSTFLAGS="-Cinstrument-coverage" cargo test $(cat .land/args-ty-mdtest-generics.txt)  ;; after=build-ty cpu=4
+ty-mdtest-annotations  .  -  CARGO_HOME=/opt/cargo RUSTUP_HOME=/opt/rustup RUSTFLAGS="-Cinstrument-coverage" cargo test $(cat .land/args-ty-mdtest-annotations.txt)  ;; after=build-ty cpu=4
+ty-mdtest-regression  .  -  CARGO_HOME=/opt/cargo RUSTUP_HOME=/opt/rustup RUSTFLAGS="-Cinstrument-coverage" cargo test $(cat .land/args-ty-mdtest-regression.txt)  ;; after=build-ty cpu=4
+ty-mdtest-rest  .  -  CARGO_HOME=/opt/cargo RUSTUP_HOME=/opt/rustup RUSTFLAGS="-Cinstrument-coverage" cargo test $(cat .land/args-ty-mdtest-rest.txt)  ;; after=build-ty cpu=4
+ty-corpus  .  -  CARGO_HOME=/opt/cargo RUSTUP_HOME=/opt/rustup RUSTFLAGS="-Cinstrument-coverage" cargo test $(cat .land/args-ty-corpus.txt)  ;; after=build-ty cpu=4
+ty-server-e2e  .  -  CARGO_HOME=/opt/cargo RUSTUP_HOME=/opt/rustup RUSTFLAGS="-Cinstrument-coverage" cargo test $(cat .land/args-ty-server-e2e.txt)  ;; after=build-ty cpu=2
+
+# ruff CLI binary: crates/ruff/build.rs reads .git/HEAD + runs `git log` (no env opt-out),
+# so these units are expected to rerun on every commit; isolated in their own group.
+build-ruff-cli          .  -  CARGO_HOME=/opt/cargo RUSTUP_HOME=/opt/rustup RUSTFLAGS="-Cinstrument-coverage" cargo test --offline --no-run -p ruff --tests  ;; cpu=16 keep
+ruff-cli                .  -  CARGO_HOME=/opt/cargo RUSTUP_HOME=/opt/rustup RUSTFLAGS="-Cinstrument-coverage" cargo test --offline --no-fail-fast -p ruff --test cli  ;; after=build-ruff-cli cpu=4
+ruff-integration        .  -  CARGO_HOME=/opt/cargo RUSTUP_HOME=/opt/rustup RUSTFLAGS="-Cinstrument-coverage" cargo test --offline --no-fail-fast -p ruff --test integration_test  ;; after=build-ruff-cli cpu=4
+ruff-cli-misc           .  -  CARGO_HOME=/opt/cargo RUSTUP_HOME=/opt/rustup RUSTFLAGS="-Cinstrument-coverage" cargo test --offline --no-fail-fast -p ruff --lib --bins --test analyze_graph --test config --test direxist_guard --test resolve_files  ;; after=build-ruff-cli cpu=2
+
+# ty CLI binary: crates/ty/build.rs reads .git/HEAD (no env opt-out); isolated like ruff-cli.
+build-ty-cli            .  -  CARGO_HOME=/opt/cargo RUSTUP_HOME=/opt/rustup RUSTFLAGS="-Cinstrument-coverage" cargo test --offline --no-run -p ty --tests  ;; cpu=16 keep
+ty-cli                  .  -  CARGO_HOME=/opt/cargo RUSTUP_HOME=/opt/rustup RUSTFLAGS="-Cinstrument-coverage" cargo test --offline --no-fail-fast -p ty --test cli  ;; after=build-ty-cli cpu=4
+ty-cli-misc             .  -  CARGO_HOME=/opt/cargo RUSTUP_HOME=/opt/rustup RUSTFLAGS="-Cinstrument-coverage" cargo test --offline --no-fail-fast -p ty --lib --bins --test file_watching --test self_environment  ;; after=build-ty-cli cpu=2

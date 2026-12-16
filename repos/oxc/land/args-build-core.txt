@@ -1,0 +1,1 @@
+--offline --no-run -p oxc_allocator -p oxc_data_structures -p oxc_span -p oxc_str -p oxc_syntax -p oxc_diagnostics -p oxc_estree -p oxc_simd -p oxc_simd_macros -p oxc_ast -p oxc_ast_visit -p oxc_regular_expression -p oxc_lexer -p oxc_parser -p oxc_cfg -p oxc_semantic -p oxc_jsdoc -p oxc_ecmascript -p oxc_compat -p oxc_config -p oxc_codegen --all-features --tests

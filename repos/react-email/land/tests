@@ -1,0 +1,16 @@
+# RealRepoBench .land/tests for resend/react-email
+# 10 lines covering 151 Vitest files: the turbo `test` tasks in tests.yml (render, react-email, editor unit
+# project, ui, apps/web) plus its explicit root release-script specs.
+# react-email -> @react-email/render, and editor/ui/apps/web -> react-email and @react-email/editor, resolve through
+# package `exports` to dist/, so those three packages are tsdown-built first (turbo's `test.dependsOn: ^build`).
+# Globs avoid **/e2e/** and *.browser.spec.tsx, which the package configs exclude; passing an excluded file explicitly makes vitest exit 1.
+build              .                     -                                                    pnpm --filter @react-email/render --filter react-email --filter @react-email/editor run build  ;; cpu=8 keep
+render             packages/render       src/**/*.spec.{ts,tsx}                               ../../node_modules/.bin/vitest run {file}
+react-email-cli    packages/react-email  src/cli/**/*.spec.{ts,tsx}                           ../../node_modules/.bin/vitest run --exclude '**/export.spec.ts' --passWithNoTests {file}  ;; after=build
+react-email-comp   packages/react-email  src/components/*/*.spec.{ts,tsx}                     ../../node_modules/.bin/vitest run {file}  ;; after=build
+react-email-utils  packages/react-email  src/components/*/{utils,hooks}/**/*.spec.{ts,tsx}    ../../node_modules/.bin/vitest run {file}  ;; after=build
+editor-ts          packages/editor       src/**/*.spec.ts                                     ../../node_modules/.bin/vitest run --project unit {file}  ;; after=build
+editor-tsx         packages/editor       -                                                    ../../node_modules/.bin/vitest run --project unit .spec.tsx  ;; after=build
+ui                 packages/ui           src/**/*.spec.{ts,tsx}                               NODE_OPTIONS="--experimental-vm-modules --disable-warning=ExperimentalWarning" ../../node_modules/.bin/vitest run {file}  ;; after=build
+web                apps/web              {src,components}/**/*.spec.{ts,tsx}  ../../node_modules/.bin/vitest run {file}  ;; after=build
+release-scripts    .                     scripts/*.spec.mts                                   ./node_modules/.bin/vitest run {file}

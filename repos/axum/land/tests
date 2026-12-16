@@ -1,0 +1,15 @@
+# RealRepoBench .land/tests for tokio-rs/axum (mirrors CI.yml test-versions: cargo test --workspace --all-features --all-targets on stable).
+# One build unit per published crate with the exact -p/--all-features selection its test units reuse (no feature-unification drift => no recompiles).
+# Big lib suites are split into overlapping module shards (libtest substring filters); *-lib-rest runs everything the shards do not via --skip.
+build-axum           .  -  RUSTFLAGS="-Cinstrument-coverage" cargo test --locked --no-run -p axum --all-features --lib --tests  ;; cpu=8 keep
+axum-routing         .  -  RUSTFLAGS="-Cinstrument-coverage" cargo test --locked --no-fail-fast -p axum --all-features --lib -- routing::  ;; after=build-axum cpu=2
+axum-extract         .  -  RUSTFLAGS="-Cinstrument-coverage" cargo test --locked --no-fail-fast -p axum --all-features --lib -- extract::  ;; after=build-axum cpu=2
+axum-response        .  -  RUSTFLAGS="-Cinstrument-coverage" cargo test --locked --no-fail-fast -p axum --all-features --lib -- response::  ;; after=build-axum cpu=2
+axum-lib-rest        .  -  RUSTFLAGS="-Cinstrument-coverage" cargo test --locked --no-fail-fast -p axum --all-features --lib -- --skip routing:: --skip extract:: --skip response::  ;; after=build-axum cpu=2
+axum-panic-location  .  -  RUSTFLAGS="-Cinstrument-coverage" cargo test --locked --no-fail-fast -p axum --all-features --test panic_location  ;; after=build-axum cpu=2
+build-axum-extra     .  -  RUSTFLAGS="-Cinstrument-coverage" cargo test --locked --no-run -p axum-extra --all-features --lib --tests  ;; cpu=8 keep
+axum-extra-response  .  -  RUSTFLAGS="-Cinstrument-coverage" cargo test --locked --no-fail-fast -p axum-extra --all-features --lib -- response::  ;; after=build-axum-extra cpu=2
+axum-extra-extract   .  -  RUSTFLAGS="-Cinstrument-coverage" cargo test --locked --no-fail-fast -p axum-extra --all-features --lib -- extract::  ;; after=build-axum-extra cpu=2
+axum-extra-lib-rest  .  -  RUSTFLAGS="-Cinstrument-coverage" cargo test --locked --no-fail-fast -p axum-extra --all-features --lib -- --skip response:: --skip extract::  ;; after=build-axum-extra cpu=2
+build-axum-core      .  -  RUSTFLAGS="-Cinstrument-coverage" cargo test --locked --no-run -p axum-core --all-features --lib --tests  ;; cpu=4 keep
+axum-core-lib        .  -  RUSTFLAGS="-Cinstrument-coverage" cargo test --locked --no-fail-fast -p axum-core --all-features --lib  ;; after=build-axum-core cpu=2

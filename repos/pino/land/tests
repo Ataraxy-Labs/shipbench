@@ -1,0 +1,4 @@
+# RealRepoBench .land/tests for pinojs/pino
+# Mirrors ci.yml `borp` (`node --test`) across all 56 JS unit tests.
+# Only test/transport/bundlers-support.test.js reads a transpiled TS fixture; transpile inline for that unit only.
+unit  .  test/**/*.test.js  sh -c 'if [ "$1" = "test/transport/bundlers-support.test.js" ]; then npm run transpile >/dev/null; fi; exec node --test "$1"' _ {file}

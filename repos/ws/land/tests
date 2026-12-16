@@ -1,0 +1,3 @@
+# RealRepoBench .land/tests for websockets/ws
+# Mirrors ci.yml mocha suite directly against lib/.
+unit  .  test/*.test.js  ./node_modules/.bin/mocha --throw-deprecation {file}

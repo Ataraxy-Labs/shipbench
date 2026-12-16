@@ -1,0 +1,3 @@
+# RealRepoBench .land/tests for vuejs/router
+# Mirrors test.yml Vitest unit tests across all 113 specs in packages/router directly against src/.
+unit  packages/router  {__tests__,src}/**/*.spec.ts  ../../node_modules/.bin/vitest run --passWithNoTests {file}

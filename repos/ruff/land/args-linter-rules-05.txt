@@ -1,0 +1,1 @@
+--offline --no-fail-fast -p ruff_linter -p ruff_workspace -p ruff_graph -p ruff_markdown -p ruff_server -p ruff_mdtest --features ruff_linter/schemars,ruff_linter/test-rules,ruff_linter/testing,ruff_workspace/testing,ruff_workspace/schemars --lib -- rules::flake8_builtins:: rules::flake8_implicit_str_concat:: rules::flake8_pie:: rules::flake8_raise:: rules::isort:: rules::numpy::

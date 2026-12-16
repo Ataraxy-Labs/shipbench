@@ -1,0 +1,11 @@
+# RealRepoBench .land/tests for unjs/h3
+# Mirrors ci.yml `tests`: `pnpm build` then `pnpm vitest --coverage` (vitest default include over test/**). Tests import
+# ../src directly; only test/dist.test.ts imports the obuild output (dist/_entries/*.mjs, skipped when dist/ is absent),
+# so it is the only unit gated on the kept build. CI's --coverage is dropped (Land injects NodeV8), and
+# --typecheck.enabled=false keeps vitest.config.mjs's typecheck mode out of these runtime units (the *.test-d.ts type
+# sheets are not matched here; `pnpm typecheck` validates them in CI). The root glob also matches dist.test.ts, which is
+# excluded there (no-op unit) so it only runs in the after=build `dist` unit.
+build  .  -                                           pnpm build  ;; cpu=4 keep
+dist   .  test/dist.test.ts                           ./node_modules/.bin/vitest run --typecheck.enabled=false {file}  ;; after=build
+root   .  test/*.test.ts                              ./node_modules/.bin/vitest run --typecheck.enabled=false --exclude '**/dist.test.ts' --passWithNoTests {file}
+unit   .  test/{unit,rules,bench}/**/*.test.ts        ./node_modules/.bin/vitest run --typecheck.enabled=false {file}

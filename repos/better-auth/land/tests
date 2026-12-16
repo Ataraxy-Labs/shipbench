@@ -1,0 +1,22 @@
+# RealRepoBench .land/tests for better-auth/better-auth
+# Mirrors ci.yml `test` job: `pnpm coverage` (turbo `coverage` over packages/* + test/, which dependsOn ^build/build) and
+# `pnpm --filter @better-auth/release-tooling test`. Each package runs its own vitest.config.ts from its folder, like turbo.
+# Docker DBs (postgres/mysql/mongodb) are not started: their suites self-gate with describe.runIf(is*Available).
+# Land's VM sets CI=true, and three packages/better-auth suites force-run when CI is set (runIf(is*Available || CI)),
+# so that line clears it with `CI=`.
+build            .                         -                     pnpm -r --workspace-concurrency=16 --filter "./packages/*" run build  ;; cpu=16 keep
+better-auth      packages/better-auth      src/**/*.test.ts      CI= ../../node_modules/.bin/vitest run --exclude '**/db.test.ts' --exclude '**/secondary-storage.test.ts' --exclude '**/oauth-proxy.test.ts' --exclude '**/crud-members.test.ts' --exclude '**/test-instance-cleanup.test.ts' --passWithNoTests {file}  ;; after=build cpu=2
+core             packages/core             src/**/*.test.ts      ../../node_modules/.bin/vitest run {file}  ;; after=build
+scim             packages/scim             src/**/*.test.ts      ../../node_modules/.bin/vitest run {file}  ;; after=build
+cli              packages/cli              {src,test}/**/*.test.ts  ../../node_modules/.bin/vitest run {file}  ;; after=build
+cimd             packages/cimd             src/**/*.test.ts      ../../node_modules/.bin/vitest run {file}  ;; after=build
+passkey          packages/passkey          src/**/*.test.ts      ../../node_modules/.bin/vitest run {file}  ;; after=build
+stripe           packages/stripe           test/**/*.test.ts     ../../node_modules/.bin/vitest run {file}  ;; after=build
+kysely-adapter   packages/kysely-adapter   src/**/*.test.ts      ../../node_modules/.bin/vitest run {file}  ;; after=build
+drizzle-adapter  packages/drizzle-adapter  src/**/*.test.ts      ../../node_modules/.bin/vitest run {file}  ;; after=build
+prisma-adapter   packages/prisma-adapter   src/**/*.test.ts      ../../node_modules/.bin/vitest run {file}  ;; after=build
+memory-adapter   packages/memory-adapter   src/**/*.test.ts      ../../node_modules/.bin/vitest run {file}  ;; after=build
+mcp              packages/mcp              src/**/*.test.ts      ../../node_modules/.bin/vitest run {file}  ;; after=build
+electron         packages/electron         test/**/*.test.ts     ../../node_modules/.bin/vitest run {file}  ;; after=build
+expo             packages/expo             test/**/*.test.ts     ../../node_modules/.bin/vitest run {file}  ;; after=build
+i18n             packages/i18n             src/**/*.test.ts      ../../node_modules/.bin/vitest run {file}  ;; after=build

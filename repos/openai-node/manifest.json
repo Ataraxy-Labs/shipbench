@@ -1,0 +1,312 @@
+{
+  "name": "openai-node",
+  "display_name": "openai/openai-node",
+  "upstream_url": "https://github.com/openai/openai-node.git",
+  "default_branch": "main",
+  "ecosystem": "TypeScript / Vitest + Jest (single package SDK)",
+  "upstream_ci_file": ".github/workflows/ci.yml",
+  "scope_note": "Runs the handwritten half of ci.yml `test` on node 24.24.0: `vitest run --config vitest.config.mts` over tests/**/*.test.ts minus the generated patterns and tests/live (324 files: tests/lib 163, helpers/internal/auth/qs/core/streaming/_vendor 64, root-level 97), plus the two jest-generated-suite files that never hit the mock server (stringifyQuery, backwards-compat-resource-exports): 326 real per-file units, no build gate (openai/* aliased to src). The three root jest files matched by the root vitest glob are no-op units. Excludes the generated jest suite that needs the Steady mock server on :4010 (tests/api-resources 124 files + tests/index.test.ts, ~28% of test files), the Steady download/cache script checks, test-packed-package, the node 22 x509 floor check, other matrix versions, lint/tsc, build/attw/publint, windows build, benchmarks, examples and ecosystem tests.",
+  "base_sha": "9e2f97e2",
+  "commits": [
+    {
+      "index": 1,
+      "sha": "0741ded9",
+      "full_sha": "0741ded93d965add887ec2203f31565ba24355b2",
+      "subject": "test(examples): use clearer speech for live translation (#3219)"
+    },
+    {
+      "index": 2,
+      "sha": "90125ac9",
+      "full_sha": "90125ac92adb67d15253c77d13d6966dfd92f7ab",
+      "subject": "release: 7.67.0 (#3212)"
+    },
+    {
+      "index": 3,
+      "sha": "e4cee612",
+      "full_sha": "e4cee6128c9fdd5c6c4ceac86331d742fd340766",
+      "subject": "fix(responses): accept URL citations in streamed function arguments (#3220)"
+    },
+    {
+      "index": 4,
+      "sha": "b2fa002d",
+      "full_sha": "b2fa002d66c3748025e72f98e5a30949ec82c7da",
+      "subject": "feat(api): allow disabling noise reduction in Realtime sessions (#3222)"
+    },
+    {
+      "index": 5,
+      "sha": "73819845",
+      "full_sha": "7381984531fa48d323e318b04360ead904f1d1d0",
+      "subject": "release: 7.68.0 (#3221)"
+    },
+    {
+      "index": 6,
+      "sha": "19bb8961",
+      "full_sha": "19bb896127fd7f27890cd6083359791a097bf79b",
+      "subject": "chore(api): clarify blocking agent context compaction (#3223)"
+    },
+    {
+      "index": 7,
+      "sha": "ffbff2de",
+      "full_sha": "ffbff2def8b52f60e081fbc8411b991d22deef29",
+      "subject": "chore(api): clarify environment file uploads and model examples (#3225)"
+    },
+    {
+      "index": 8,
+      "sha": "11ee1482",
+      "full_sha": "11ee148240b13f66652bc22e8517bfa40cb55f0e",
+      "subject": "feat(api): support monthly spend limits on project API keys (#3227)"
+    },
+    {
+      "index": 9,
+      "sha": "2609a51c",
+      "full_sha": "2609a51c1d663468619248d7e0b6d372939bd29f",
+      "subject": "release: 7.69.0 (#3224)"
+    },
+    {
+      "index": 10,
+      "sha": "1799f195",
+      "full_sha": "1799f19552d40e49df09d6114ee77a1779bab37c",
+      "subject": "feat(api): add model and token category to organization costs (#3226)"
+    },
+    {
+      "index": 11,
+      "sha": "bb4b67a7",
+      "full_sha": "bb4b67a72a6e3a675c80cff69b555d49791edc3c",
+      "subject": "chore(api): clarify agent session deletion (#3229)"
+    },
+    {
+      "index": 12,
+      "sha": "cb67f749",
+      "full_sha": "cb67f74910fc4f19d026763dab8f91f32aaf5e8d",
+      "subject": "perf(agents): skip the idle lookup for known idle sessions (#3231)"
+    },
+    {
+      "index": 13,
+      "sha": "f5efcde5",
+      "full_sha": "f5efcde535fdf8485acdcda5e49968f7b5920e5e",
+      "subject": "feat(agents): expose tool call IDs and explicit failure reasons (#3230)"
+    },
+    {
+      "index": 14,
+      "sha": "0cbc6aca",
+      "full_sha": "0cbc6aca173174a4d30f9b741a310ef7ad17f601",
+      "subject": "feat(agents): wait for delayed turn usage on demand (#3233)"
+    },
+    {
+      "index": 15,
+      "sha": "2e8226ed",
+      "full_sha": "2e8226edfcc39806c04852ec1687efa9d35be08c",
+      "subject": "docs(agents): Show how to import tool types (#3234)"
+    },
+    {
+      "index": 16,
+      "sha": "38f33f5f",
+      "full_sha": "38f33f5fe937e8cc031341697e5e33b69fc6af08",
+      "subject": "feat(api): add project API key status filters (#3235)"
+    },
+    {
+      "index": 17,
+      "sha": "a3e6f23a",
+      "full_sha": "a3e6f23aeb1afa8dec70cda4d9015881a6f89ed3",
+      "subject": "feat(api): add organization profile and policy management (#3237)"
+    },
+    {
+      "index": 18,
+      "sha": "3b367c14",
+      "full_sha": "3b367c142ac9ff052b44416fd4957f00a318ecc0",
+      "subject": "feat(api)!: support custom HTTPS providers for external storage (#3240)"
+    },
+    {
+      "index": 19,
+      "sha": "0abe342d",
+      "full_sha": "0abe342de2e6e2ddd15dcc382da4552624819bd6",
+      "subject": "feat(api): add memory and history to beta agents (#3238)"
+    },
+    {
+      "index": 20,
+      "sha": "b253ab2d",
+      "full_sha": "b253ab2db4784f4dc79c050e90edda5de1cb36d7",
+      "subject": "fix(polling): ignore out-of-range server intervals (#3241)"
+    },
+    {
+      "index": 21,
+      "sha": "8e460c57",
+      "full_sha": "8e460c5714b0c172306b4ec303f791d53b8f0047",
+      "subject": "release: 7.70.0 (#3228)"
+    },
+    {
+      "index": 22,
+      "sha": "94603572",
+      "full_sha": "9460357286b421f20f96f51af5a0479d38c6398c",
+      "subject": "fix(examples): stage offline Node media before verification (#3242)"
+    },
+    {
+      "index": 23,
+      "sha": "03107edc",
+      "full_sha": "03107edcb6fc81fae0a739d99a95902eafef5b80",
+      "subject": "feat(api): group Completions usage and costs by completion window (#3243)"
+    },
+    {
+      "index": 24,
+      "sha": "25a69e7b",
+      "full_sha": "25a69e7b316de4f171dfbd941cb01f0185a74d53",
+      "subject": "release: 7.71.0 (#3245)"
+    },
+    {
+      "index": 25,
+      "sha": "83efc422",
+      "full_sha": "83efc42218d891a37c36c52558241ea6a6bc3306",
+      "subject": "fix(examples): stop logging request bodies in streaming proxies (#3244)"
+    },
+    {
+      "index": 26,
+      "sha": "390bef2a",
+      "full_sha": "390bef2a24921076917b5dd3c1fe1bd173f5f3ad",
+      "subject": "feat(api): support cyber access programs on agent sessions (#3248)"
+    },
+    {
+      "index": 27,
+      "sha": "e84f0bdc",
+      "full_sha": "e84f0bdc2344122b3429f855645a556b0551b7e1",
+      "subject": "feat(api): add subagent token usage (#3239)"
+    },
+    {
+      "index": 28,
+      "sha": "08344394",
+      "full_sha": "083443946fde23a429e40f6ac40daf0ccf49b754",
+      "subject": "feat(api): add moderation options to image edits (#3249)"
+    },
+    {
+      "index": 29,
+      "sha": "348315b6",
+      "full_sha": "348315b6a7878134a327316b37b9d37eca3bd403",
+      "subject": "fix(deps): bump ws from 8.23.0 to 8.23.1 (#3250)"
+    },
+    {
+      "index": 30,
+      "sha": "91b6ac98",
+      "full_sha": "91b6ac9820e17522aa7911e96e98dbdd56f86ec4",
+      "subject": "fix(deps): bump undici from 8.12.2 to 8.14.0 (#3251)"
+    },
+    {
+      "index": 31,
+      "sha": "a01873c1",
+      "full_sha": "a01873c1c8c6f2496a36462749644454d4ff4bbd",
+      "subject": "fix(deps): bump @aws-sdk/credential-provider-node from 3.972.97 to 3.972.99 (#3252)"
+    },
+    {
+      "index": 32,
+      "sha": "94770008",
+      "full_sha": "94770008d9d58767fe9d9514fe958860453fc36c",
+      "subject": "fix(api): include SDK metadata in WebSocket connections (#3255)"
+    },
+    {
+      "index": 33,
+      "sha": "6e6fdd36",
+      "full_sha": "6e6fdd364aedfcca2339ff710d35dea00de7eabc",
+      "subject": "fix(deps-dev): bump oxlint from 1.93.0 to 1.95.0 (#3253)"
+    },
+    {
+      "index": 34,
+      "sha": "750110ef",
+      "full_sha": "750110ef118e63bc3dc06f8b37aae3cf65a9b9da",
+      "subject": "fix(deps-dev): bump vitest from 5.1.1 to 5.1.2 (#3254)"
+    },
+    {
+      "index": 35,
+      "sha": "d69cffc5",
+      "full_sha": "d69cffc5c1fac38cad5b0b62a2a4c67457ab0aaf",
+      "subject": "chore(api): mask the signing secret in the external storage example (#3256)"
+    },
+    {
+      "index": 36,
+      "sha": "7655362d",
+      "full_sha": "7655362d216f87e760f3eeeb589b8746eda61b4f",
+      "subject": "chore(api): fix the Ruby ChatKit thread deletion example (#3257)"
+    },
+    {
+      "index": 37,
+      "sha": "3c392996",
+      "full_sha": "3c392996f9f915f3dd9dd1266468f6f4d634a60d",
+      "subject": "chore(api): use native constants for fixed schema values (#3258)"
+    },
+    {
+      "index": 38,
+      "sha": "92a854a0",
+      "full_sha": "92a854a0f444b09f376afdfa7b3fff3963ce1ab7",
+      "subject": "chore(api): clarify invite roles and image context compression (#3259)"
+    },
+    {
+      "index": 39,
+      "sha": "9f39ec38",
+      "full_sha": "9f39ec38558e6b9df003e71915e8fa31e5c8563a",
+      "subject": "feat(api): expose image model IDs in responses (#3260)"
+    },
+    {
+      "index": 40,
+      "sha": "8164cd9f",
+      "full_sha": "8164cd9fb54c004bf17f90824f4d43704ffcbab3",
+      "subject": "release: 7.72.0 (#3246)"
+    },
+    {
+      "index": 41,
+      "sha": "6e66b0c6",
+      "full_sha": "6e66b0c6f955a6501f77c5b03aacafab53fdb4bd",
+      "subject": "feat(api): add organization and project text watermarking settings (#3265)"
+    },
+    {
+      "index": 42,
+      "sha": "2f056f98",
+      "full_sha": "2f056f98e42ddc026914be1264c19355615d1d14",
+      "subject": "docs(ci): document the Windows Steady bootstrap fallback (#3264)"
+    },
+    {
+      "index": 43,
+      "sha": "029eed5c",
+      "full_sha": "029eed5cefdd3ede7559ea09dd89f047cc871f78",
+      "subject": "chore(api): use native constants for more fixed schema values (#3262)"
+    },
+    {
+      "index": 44,
+      "sha": "cd995384",
+      "full_sha": "cd995384e274fe852a6ccf1eeb2f18accbca8a64",
+      "subject": "feat(api): add GPT-6.3 Astra, media, persistent reasoning and Healthcare (#3267)"
+    },
+    {
+      "index": 45,
+      "sha": "df961a2a",
+      "full_sha": "df961a2ae97ddb3c832e41c15cef641b8fb24e39",
+      "subject": "release: 7.73.0 (#3266)"
+    },
+    {
+      "index": 46,
+      "sha": "50d78b1b",
+      "full_sha": "50d78b1bb44fe4686030e14cd8d038c7f75d1bc8",
+      "subject": "feat: expose retry waits and call summaries in the TypeScript SDK (#3268)"
+    },
+    {
+      "index": 47,
+      "sha": "befe4b34",
+      "full_sha": "befe4b346c34bdc4279259fc72861b79d01d5883",
+      "subject": "feat(api): flag mixed query parameters and request options (#3270)"
+    },
+    {
+      "index": 48,
+      "sha": "e3415956",
+      "full_sha": "e3415956878694447b9506c08f8a6e844ab64ede",
+      "subject": "feat(api): support agent session expiration (#3271)"
+    },
+    {
+      "index": 49,
+      "sha": "c407729b",
+      "full_sha": "c407729b6b24a1752ff38ab63407c4bd5703be7d",
+      "subject": "release: 7.74.0 (#3269)"
+    },
+    {
+      "index": 50,
+      "sha": "0c58fbe5",
+      "full_sha": "0c58fbe5fe7ac11dd4f64cc121ae820a769f9d7c",
+      "subject": "chore(api): use native constants for additional fixed schema values (#3279)"
+    }
+  ]
+}

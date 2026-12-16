@@ -1,0 +1,312 @@
+{
+  "name": "trpc",
+  "display_name": "trpc/trpc",
+  "upstream_url": "https://github.com/trpc/trpc.git",
+  "default_branch": "main",
+  "ecosystem": "TypeScript / Vitest projects pnpm+turbo monorepo",
+  "upstream_ci_file": ".github/workflows/main.yml",
+  "scope_note": "Runs main.yml's `unit and integration tests` job: root `vitest` projects over packages/{client,next,openapi,react-query,server,tanstack-react-query,tests,upgrade} and tooling/{oxlint-plugin,release,subtree} on aliased TS source (282 files), plus www's 64 Vitest files after building www's workspace dependencies (346 test files, 1 unit each). The www^... build uses topological `pnpm --filter 'www^...' run build` instead of CI's turbo (same tsdown scripts; turbo hashes .git, which is expected to force a rerun every commit). Excludes the 10-example E2E matrix (Postgres service, Next/Playwright), typecheck/typecheck-www/twoslash, verify-packed, monotest-build, Codecov upload and lint. Note: main.yml runs on pull_request and merge_group only, not on push to main.",
+  "base_sha": "bc21c79b",
+  "commits": [
+    {
+      "index": 1,
+      "sha": "488c2833",
+      "full_sha": "488c2833253fb3ae83ddbd1e885d2a6b08da051c",
+      "subject": "feat(tanstack-react-query): type `trpc.context` from the client's links (#8226)"
+    },
+    {
+      "index": 2,
+      "sha": "1b1708a6",
+      "full_sha": "1b1708a6c7a098b7669cfc530ef342011015ade4",
+      "subject": "feat(client): deprecate `createTRPCClient<AppRouter>()` (#8225)"
+    },
+    {
+      "index": 3,
+      "sha": "5b8ac2f6",
+      "full_sha": "5b8ac2f6322053743311f3f21588f99f3ae15e16",
+      "subject": "chore: release v11.35.0"
+    },
+    {
+      "index": 4,
+      "sha": "9a7da6c9",
+      "full_sha": "9a7da6c9f8b3deb9ea5eb7c983889cb49b936f19",
+      "subject": "fix(server): accept a trailing slash in the express adapter (#8240)"
+    },
+    {
+      "index": 5,
+      "sha": "f322de5a",
+      "full_sha": "f322de5ace4d3f42a08c9919b71bfb83d8d5ec89",
+      "subject": "perf(server): count open jsonl controllers instead of rescanning (#8234)"
+    },
+    {
+      "index": 6,
+      "sha": "19c9de0b",
+      "full_sha": "19c9de0b4ad68509e27f565da014797ffe328f06",
+      "subject": "chore: release v11.35.1"
+    },
+    {
+      "index": 7,
+      "sha": "ebd91533",
+      "full_sha": "ebd9153308da5d49bf812d7933501c71de9432e2",
+      "subject": "ci: block merging while a PR body has the agent callout (#8241)"
+    },
+    {
+      "index": 8,
+      "sha": "4b08e853",
+      "full_sha": "4b08e853dcc243402f6f890a3b6e737c2ab28429",
+      "subject": "docs: add trpc-otel to awesome tRPC extensions (#8252)"
+    },
+    {
+      "index": 9,
+      "sha": "d45d5527",
+      "full_sha": "d45d552763723bb5557a0da0eb6c197ff7d3458c",
+      "subject": "fix(client): report subscription errors to onError with their original code in localLink (#8244)"
+    },
+    {
+      "index": 10,
+      "sha": "1ef09d27",
+      "full_sha": "1ef09d2730e44df3df8281cb2a2ba5273e457a4d",
+      "subject": "chore: release v11.35.2"
+    },
+    {
+      "index": 11,
+      "sha": "1cfd02b7",
+      "full_sha": "1cfd02b77e3e4788b0377458d806c712c724fd2b",
+      "subject": "feat(server): allow per-subscription SSE options (#8245)"
+    },
+    {
+      "index": 12,
+      "sha": "05ad118f",
+      "full_sha": "05ad118fd697c28a596690cb6b071b6d5cb6dbd5",
+      "subject": "chore: release v11.36.0"
+    },
+    {
+      "index": 13,
+      "sha": "5d35203e",
+      "full_sha": "5d35203eca1247656a5514c022f2f89fca53c53f",
+      "subject": "fix(server): accept a trailing slash in the AWS Lambda adapter (#8255)"
+    },
+    {
+      "index": 14,
+      "sha": "abf54202",
+      "full_sha": "abf542026680b244285c967f3a8850138df789ad",
+      "subject": "chore: release v11.36.1"
+    },
+    {
+      "index": 15,
+      "sha": "2cb0bb7d",
+      "full_sha": "2cb0bb7da861a2d93f2ef06df6a55e039ce9b00a",
+      "subject": "test(openapi): give every test router an openapi.json snapshot and hey-api client (#8256)"
+    },
+    {
+      "index": 16,
+      "sha": "90c2e4ee",
+      "full_sha": "90c2e4ee326527ee86c5ffeb6a29130aa670af84",
+      "subject": "fix(openapi): allow null for undefined array and tuple elements in responses (#8257)"
+    },
+    {
+      "index": 17,
+      "sha": "fd9ad38a",
+      "full_sha": "fd9ad38ae5d7677e4e614de341bda936e429a072",
+      "subject": "chore: release v11.36.2"
+    },
+    {
+      "index": 18,
+      "sha": "04cf0abc",
+      "full_sha": "04cf0abc3b060fb4e29c558c83192eb65aeb2fa9",
+      "subject": "fix(client): leave out headers whose value is undefined (#8262)"
+    },
+    {
+      "index": 19,
+      "sha": "08b8596e",
+      "full_sha": "08b8596e38b0ca50b40d366d997a3f6ba442232b",
+      "subject": "chore: release v11.36.3"
+    },
+    {
+      "index": 20,
+      "sha": "32cc48d6",
+      "full_sha": "32cc48d6ed6aa0fd791273082347fcf1865d51d1",
+      "subject": "fix(server): keep success headers off an error from serializing the response (#8265)"
+    },
+    {
+      "index": 21,
+      "sha": "b11b5f88",
+      "full_sha": "b11b5f88c1dfceb343d8d3a26eb883b7e4f89a4c",
+      "subject": "fix(server): read the procedure from a trailing path parameter in the AWS Lambda adapter (#8266)"
+    },
+    {
+      "index": 22,
+      "sha": "b0e21b1b",
+      "full_sha": "b0e21b1b82acbccba3e8cc4a5efd10ae0b6eae6b",
+      "subject": "chore: release v11.36.4"
+    },
+    {
+      "index": 23,
+      "sha": "a7696598",
+      "full_sha": "a7696598d2d01cef8bf55b0ebfb8d1ca0e07c30b",
+      "subject": "refactor(openapi): pass the procedure to the success envelope helper (#8232)"
+    },
+    {
+      "index": 24,
+      "sha": "1aea2ef6",
+      "full_sha": "1aea2ef66ac36ceda27d9463058d7b0ee5587f28",
+      "subject": "chore: release v11.36.5"
+    },
+    {
+      "index": 25,
+      "sha": "8b1010f6",
+      "full_sha": "8b1010f6a8426183cd3fa8f83a5494b52d8ba373",
+      "subject": "fix(server): report lazy router load errors to createCaller's onError (#8270)"
+    },
+    {
+      "index": 26,
+      "sha": "c2ea990c",
+      "full_sha": "c2ea990c35360a12a4349f9793c90f05f9eb97f2",
+      "subject": "chore: release v11.36.6"
+    },
+    {
+      "index": 27,
+      "sha": "be943d5c",
+      "full_sha": "be943d5c97571fe01311353538cb27e3302ce889",
+      "subject": "fix(server): settle nodeHTTPRequestHandler when the client disconnects (#8274)"
+    },
+    {
+      "index": 28,
+      "sha": "e28ed88d",
+      "full_sha": "e28ed88d7bfd2597e06a1ccb33431470f2810027",
+      "subject": "chore: release v11.36.7"
+    },
+    {
+      "index": 29,
+      "sha": "9023b4bb",
+      "full_sha": "9023b4bbdc508cf1df914d8b02ef9dc4a986d754",
+      "subject": "fix(react-query): pass reset()'s options to resetQueries (#8276)"
+    },
+    {
+      "index": 30,
+      "sha": "482067a9",
+      "full_sha": "482067a92bb3820e298506f1abe669e923a99cfc",
+      "subject": "chore: release v11.36.8"
+    },
+    {
+      "index": 31,
+      "sha": "b640e369",
+      "full_sha": "b640e3690393e24f6e3ba4bdca9fa33915a5c471",
+      "subject": "fix(react-query): pass the cursor to RSC prefetchInfinite (#8278)"
+    },
+    {
+      "index": 32,
+      "sha": "80333c98",
+      "full_sha": "80333c98a6bd55ad8cb9e9ec0bc1105d20b5cffd",
+      "subject": "fix(server): keep the status a procedure sets on the Fastify reply (#8280)"
+    },
+    {
+      "index": 33,
+      "sha": "036bb10a",
+      "full_sha": "036bb10ae6d17f0f7dcc5447baac755cc5f22d93",
+      "subject": "fix(server): keep a Vary: * a middleware set (#8277)"
+    },
+    {
+      "index": 34,
+      "sha": "bde65728",
+      "full_sha": "bde65728fd35d6d3cb21bc8cb7485798ea6b2316",
+      "subject": "chore: release v11.36.9"
+    },
+    {
+      "index": 35,
+      "sha": "d267a4d8",
+      "full_sha": "d267a4d8aadde0ad210ea94d4f416405785bd096",
+      "subject": "fix(openapi): describe what toJSON() returns for output types (#8269)"
+    },
+    {
+      "index": 36,
+      "sha": "1b3c6cb1",
+      "full_sha": "1b3c6cb100f0201f6aafbcb4ceec36e52169f314",
+      "subject": "chore: release v11.36.10"
+    },
+    {
+      "index": 37,
+      "sha": "17184e7f",
+      "full_sha": "17184e7f8f4030e8ed07ef7ba1233137fcf475fc",
+      "subject": "perf(server): split only the new chunk when reading jsonl lines (#8285)"
+    },
+    {
+      "index": 38,
+      "sha": "65cfaadc",
+      "full_sha": "65cfaadc7694abb5da5adbd9d4a182bcd087508d",
+      "subject": "fix(server): skip cancelled SSE reconnects after async setup (#8291)"
+    },
+    {
+      "index": 39,
+      "sha": "f4b56ecf",
+      "full_sha": "f4b56ecfa2d0c7039b742949ac24195b5baadfdb",
+      "subject": "fix(next): serialize experimental_nextCacheLink results with the output transformer (#8282)"
+    },
+    {
+      "index": 40,
+      "sha": "9ca380f2",
+      "full_sha": "9ca380f2e4825f3dcfa6563afc90b62757a29ef5",
+      "subject": "chore: release v11.36.11"
+    },
+    {
+      "index": 41,
+      "sha": "7b475176",
+      "full_sha": "7b47517648d40991e7ee37a733d53470d3b4b526",
+      "subject": "test(openapi): rewrite the test suite as colocated correctness and transformer specs (#8289)"
+    },
+    {
+      "index": 42,
+      "sha": "bd514613",
+      "full_sha": "bd514613a3b4be6a46e7b885b1f515d079eb45d0",
+      "subject": "fix(openapi): document FormData and octet inputs by content type (#8288)"
+    },
+    {
+      "index": 43,
+      "sha": "414a9079",
+      "full_sha": "414a90797dc72ee38237dcafb6d37a04c8447e56",
+      "subject": "chore: release v11.36.12"
+    },
+    {
+      "index": 44,
+      "sha": "7f4b7d55",
+      "full_sha": "7f4b7d556dd29e82e0e21491ae9579773e9cec6b",
+      "subject": "fix(openapi): keep the JSON content type on bodyless hey-api POSTs (#8290)"
+    },
+    {
+      "index": 45,
+      "sha": "a2f63c83",
+      "full_sha": "a2f63c833a6a7cd448a795cdf0c159ac99d801db",
+      "subject": "chore: release v11.36.13"
+    },
+    {
+      "index": 46,
+      "sha": "72a41fc8",
+      "full_sha": "72a41fc8f328d21e4a63575ca07100486000cdb4",
+      "subject": "fix(openapi): leave any/unknown output properties optional (#8250)"
+    },
+    {
+      "index": 47,
+      "sha": "a226cdbe",
+      "full_sha": "a226cdbe8c8bdff2618c27453e0593ed54df3597",
+      "subject": "chore: release v11.36.14"
+    },
+    {
+      "index": 48,
+      "sha": "2a1241ed",
+      "full_sha": "2a1241ed6ec8359255347658d7e40aae8bb2bff1",
+      "subject": "fix(tanstack-react-query): reset useSubscription to idle when it is disabled (#8292)"
+    },
+    {
+      "index": 49,
+      "sha": "f73eade6",
+      "full_sha": "f73eade62e0c5c4ae5d4c01211a142ec3677a069",
+      "subject": "docs: add a Custom links page and list the links like v12 does (#8231)"
+    },
+    {
+      "index": 50,
+      "sha": "5f78df5d",
+      "full_sha": "5f78df5dc8a689833d593c1fad25422e1b9914b0",
+      "subject": "chore: release v11.36.15"
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+# RealRepoBench .land/tests for pmndrs/valtio
+# Mirrors test.yml `vitest run` directly against src/ via vitest.config.mts aliases.
+# Skips tests/perf/* microbenchmark specs to avoid timing flake on spot VMs.
+unit  .  tests/**/*.test.{ts,tsx}  sh -c 'f="$1"; if [ "${f#tests/perf/}" != "$f" ]; then exit 0; fi; exec ./node_modules/.bin/vitest run --passWithNoTests "$f"' _ {file}

@@ -1,0 +1,312 @@
+{
+  "name": "tanstack-query",
+  "display_name": "TanStack/query",
+  "upstream_url": "https://github.com/TanStack/query.git",
+  "default_branch": "main",
+  "ecosystem": "TypeScript / Vitest pnpm + nx monorepo (React, Vue, Solid, Svelte, Angular, Preact, Lit adapters)",
+  "upstream_ci_file": ".github/workflows/pr.yml",
+  "scope_note": "Runs every nx `test:lib` Vitest file in packages/* (206 files across 27 packages, jsdom), one Land unit per file, plus the 5-file angular-query Zone.js project (vitest.zoneful.config.ts) as test:lib:both does. vue-query runs on Vue 3 only (upstream also re-runs on Vue 2 and 2.7 via vue-demi-switch). Excludes *.test-d.ts type tests and test:types multi-TS-version tsc runs, angular-query schematics tests (need the built dist), test:build (publint/attw), eslint/oxlint/knip/sherif/docs link checks, examples/ and integrations/ app builds. Upstream CI distributes `nx affected` on Nx Cloud agents.",
+  "base_sha": "9cd0abcf",
+  "commits": [
+    {
+      "index": 1,
+      "sha": "0d7eed6c",
+      "full_sha": "0d7eed6c677ea03e1f73eeca003837e1e6f4d95d",
+      "subject": "docs(framework/angular/guides): add the 'polling' guide (#12692)"
+    },
+    {
+      "index": 2,
+      "sha": "115fdefa",
+      "full_sha": "115fdefa198170f696b6d040469b7d25ac751906",
+      "subject": "chore(knip): rename 'knip.ts' to 'knip.config.ts' to match the other root config files (#12694)"
+    },
+    {
+      "index": 3,
+      "sha": "7e97304c",
+      "full_sha": "7e97304c0d719e8a5b45816adf1ca21b7b752d6d",
+      "subject": "chore(oxlint.config): update 'oxlint' to v1.95.0 and replace 'vitest-js/valid-expect' with the native 'vitest/valid-expe"
+    },
+    {
+      "index": 4,
+      "sha": "18b1aded",
+      "full_sha": "18b1aded329058c074cda6b1c1a08aba73fdc914",
+      "subject": "fix(query-devtools): wrap query cache clear in 'batch' to update the list once instead of once per removed query (#12699"
+    },
+    {
+      "index": 5,
+      "sha": "bee5eb04",
+      "full_sha": "bee5eb04c355f623b8b66986cf4eace737567249",
+      "subject": "fix(query-core/queriesObserver): notify listeners when a query with 'throwOnError' fails even if the combined result doe"
+    },
+    {
+      "index": 6,
+      "sha": "635aad6a",
+      "full_sha": "635aad6a95b08dffc91ba1973c043b219f085cd6",
+      "subject": "ci: apply automated fixes"
+    },
+    {
+      "index": 7,
+      "sha": "e7916a9e",
+      "full_sha": "e7916a9e2eb695531fe3aa7bc9983e3bc734889a",
+      "subject": "chore(*): replace the 'eslint-plugin-react-hooks' JS plugin with Oxlint's native 'react' rules in the react package oxli"
+    },
+    {
+      "index": 8,
+      "sha": "72bd5125",
+      "full_sha": "72bd5125b12707d4d1061ec06c66fb4576f2e08e",
+      "subject": "fix(query-devtools): coalesce query and mutation cache events per microtask so 'clear' and 'removeQueries' update the li"
+    },
+    {
+      "index": 9,
+      "sha": "e16fe486",
+      "full_sha": "e16fe4866992956638f819886b55c1dda30a96f5",
+      "subject": "test(angular-query/inject-query): move type assertions from the runtime test back to 'test-d' (#12728)"
+    },
+    {
+      "index": 10,
+      "sha": "5fb7cb7e",
+      "full_sha": "5fb7cb7ee51b6356736cdaa7638036a352f0cf06",
+      "subject": "test(*): start test titles with 'should' (#12730)"
+    },
+    {
+      "index": 11,
+      "sha": "853e2667",
+      "full_sha": "853e2667d39b878e69938d4c65fd4947255ede90",
+      "subject": "test(angular-query/inject-query): restore test for 'enabled' signal turning false and back to true (#12731)"
+    },
+    {
+      "index": 12,
+      "sha": "06f545d8",
+      "full_sha": "06f545d8ee7d52b250222dd91d29d01a9953faec",
+      "subject": "test(angular-query): restore 'injectInfiniteQuery' first-fetch error test and 'dataTagSymbol' assertion in 'skipToken' '"
+    },
+    {
+      "index": 13,
+      "sha": "0e19d4a9",
+      "full_sha": "0e19d4a90ec13cee1f41d5356d72365fdca4f4ff",
+      "subject": "test(angular-query/inject-queries): restore the exact result type assertion and the exact snapshot sequence assertions ("
+    },
+    {
+      "index": 14,
+      "sha": "7e151a7c",
+      "full_sha": "7e151a7c1bd011481b241a5b4fb2434b30ddd6e7",
+      "subject": "test(query-core/infiniteQueryBehavior): restore exact 'toHaveBeenNthCalledWith' assertions for the 'queryFn' context (#1"
+    },
+    {
+      "index": 15,
+      "sha": "331f45a2",
+      "full_sha": "331f45a2dedc8d9ba3661e86bacf86cf518facee",
+      "subject": "fix(query-core): skip observerOptionsUpdated on MutationObserver construction (#12743)"
+    },
+    {
+      "index": 16,
+      "sha": "d36ae98f",
+      "full_sha": "d36ae98f2081f38540f7dcb2e8782ae4bcee5623",
+      "subject": "fix(query-persist-client-core): use setTimeout instead of notifyManager.schedule (#12749)"
+    },
+    {
+      "index": 17,
+      "sha": "f5df4ac0",
+      "full_sha": "f5df4ac0ad1b67248765b8eb181aa78818e04417",
+      "subject": "test(*): replace loose assertions with exact values, call counts, and snapshot sequences (#12752)"
+    },
+    {
+      "index": 18,
+      "sha": "c7a77c62",
+      "full_sha": "c7a77c62393d1287326cf2302443094d02805453",
+      "subject": "perf: Coalesce cache snapshot reads (#12757)"
+    },
+    {
+      "index": 19,
+      "sha": "705e16d2",
+      "full_sha": "705e16d2ee2b7c5acaf59139562ac2ec01b32e91",
+      "subject": "ci: Version Packages (#12701)"
+    },
+    {
+      "index": 20,
+      "sha": "667c880c",
+      "full_sha": "667c880c3e8ef756c2eed0dcbf1aaffee7d08aaf",
+      "subject": "test(*): assert forwarded 'QueryClient' instances by reference instead of deep equality (#12760)"
+    },
+    {
+      "index": 21,
+      "sha": "aece6c59",
+      "full_sha": "aece6c591563f2eccda3e5f40d9dad8e2328832c",
+      "subject": "chore(zizmor) version actions with changesets (#12732)"
+    },
+    {
+      "index": 22,
+      "sha": "2b7c9a58",
+      "full_sha": "2b7c9a586706725162c31417b65bbb5e8f9719cd",
+      "subject": "chore: measure the typical React Query bundle size (#12768)"
+    },
+    {
+      "index": 23,
+      "sha": "081b78a2",
+      "full_sha": "081b78a23cb70f63854c7cab9804407efc2306ff",
+      "subject": "chore(oxlint): use native Vitest beforeEach padding rule (#12754)"
+    },
+    {
+      "index": 24,
+      "sha": "47bd4ff8",
+      "full_sha": "47bd4ff83923968eedd5fce84d7a88469d9ce9af",
+      "subject": "chore(oxlint.config): use native beforeEach padding for Vitest tests (#12753)"
+    },
+    {
+      "index": 25,
+      "sha": "e515fb8e",
+      "full_sha": "e515fb8e16356d9718139b96930483b2bcb409be",
+      "subject": "chore(oxlint.config): switch remaining padding and 15 jsdoc rules to native in 'oxlint' v1.96.0 (#12774)"
+    },
+    {
+      "index": 26,
+      "sha": "bdfe4845",
+      "full_sha": "bdfe484520855482daec22e94b23afebe40ba84c",
+      "subject": "chore(oxlint.config): restore 'jsdoc-js/no-defaults' since native rule skips '@default' values (#12775)"
+    },
+    {
+      "index": 27,
+      "sha": "19618631",
+      "full_sha": "196186315e6df976e4e4b532b9598372faab8f09",
+      "subject": "fix(query-core): accept object literals for nullable query data (#12778)"
+    },
+    {
+      "index": 28,
+      "sha": "189cf6b3",
+      "full_sha": "189cf6b3bedb7f243ffe9118604a13dd1efd09f1",
+      "subject": "ci: apply automated fixes"
+    },
+    {
+      "index": 29,
+      "sha": "d03679b8",
+      "full_sha": "d03679b8f634106d013b7ebafcfaaa44116a8667",
+      "subject": "ci: Version Packages (#12780)"
+    },
+    {
+      "index": 30,
+      "sha": "ff9d9f96",
+      "full_sha": "ff9d9f96dd6b5ea2605d26b087a55d602823f003",
+      "subject": "fix(query-core): schedule snapshot notifications with notifyManager (v5 backport of #12782) (#12787)"
+    },
+    {
+      "index": 31,
+      "sha": "96e2e6e9",
+      "full_sha": "96e2e6e9227721f64ec1bfbb234c5cabbf47fe28",
+      "subject": "ci: Version Packages (#12791)"
+    },
+    {
+      "index": 32,
+      "sha": "05996272",
+      "full_sha": "05996272d0219970dc117ad8076aea13db54e2f1",
+      "subject": "chore(nx.json): run 'test:types' after the project's own 'build' (#12781)"
+    },
+    {
+      "index": 33,
+      "sha": "891066f5",
+      "full_sha": "891066f5bbd6f15fdd44a7899c23efef15842871",
+      "subject": "chore(oxlint): disallow focused Vitest tests in the shared config (#12792)"
+    },
+    {
+      "index": 34,
+      "sha": "e5e5f4d8",
+      "full_sha": "e5e5f4d807f3a1c47924ad8fc2afa9c0d8207881",
+      "subject": "chore(oxlint.config): update 'oxlint' to v1.97.0 and switch 6 jsdoc rules to native (#12790)"
+    },
+    {
+      "index": 35,
+      "sha": "d817e18a",
+      "full_sha": "d817e18a7801a004b945f9d1747184920cfa5443",
+      "subject": "chore(oxlint.config): port 'no-undef' and 'react/require-render-return' to 'preactConfig' and spread its 'env' in preact"
+    },
+    {
+      "index": 36,
+      "sha": "cdd810d2",
+      "full_sha": "cdd810d2c6d4a9267dd053733b98ae0eb53730ac",
+      "subject": "test(query-async-storage-persister/asyncThrottle): assert 'onError' with a spy instead of a swallowed 'expect' (#12796)"
+    },
+    {
+      "index": 37,
+      "sha": "aa87b5a2",
+      "full_sha": "aa87b5a233f67ca7fc5ee1ffcbc4e2bbec603868",
+      "subject": "test(*): add 'toHaveBeenCalledTimes' where a spy is asserted as not called and then called with arguments (#12798)"
+    },
+    {
+      "index": 38,
+      "sha": "dae09e45",
+      "full_sha": "dae09e45d51c40a6c95d4e2f91637a1122b6ccdd",
+      "subject": "test(*): assert values by reference instead of 'expect.any' (#12799)"
+    },
+    {
+      "index": 39,
+      "sha": "4ef9bba2",
+      "full_sha": "4ef9bba21add2f0211e3b34af0ba4d311a08fd08",
+      "subject": "test(*-query-devtools): assert the 'mount' target in solid, vue and angular devtools (#12800)"
+    },
+    {
+      "index": 40,
+      "sha": "57aa5545",
+      "full_sha": "57aa55454629cf19508cf91aacb3f8e6408412fe",
+      "subject": "test(*): assert 'mount', 'unmount' and 'close' calls in devtools and broadcast client cleanup (#12801)"
+    },
+    {
+      "index": 41,
+      "sha": "95d6c5ed",
+      "full_sha": "95d6c5ed5ab0ba2971ab92848be6669d148cdd3e",
+      "subject": "fix(query-devtools): apply query details actions and data explorer edits to the current 'client' after it changes (#1280"
+    },
+    {
+      "index": 42,
+      "sha": "52ac2e58",
+      "full_sha": "52ac2e58b23ee4c81fbf1eb349770f6ce6805cd1",
+      "subject": "fix({solid,svelte}-query-devtools): forward 'client' prop changes after mount (#12802)"
+    },
+    {
+      "index": 43,
+      "sha": "92d70a95",
+      "full_sha": "92d70a956173c66bb23379e2b769e41b260b95a1",
+      "subject": "fix(vue-query-devtools): fall back to the context 'QueryClient' when the 'client' prop is removed (#12810)"
+    },
+    {
+      "index": 44,
+      "sha": "46941055",
+      "full_sha": "4694105592e18ec96307e73e90f49e90f491aea3",
+      "subject": "refactor(preact-query/utils): remove unused 'useSyncExternalStoreWithSelector' (#12811)"
+    },
+    {
+      "index": 45,
+      "sha": "fa0f5a98",
+      "full_sha": "fa0f5a9896ee1c25fa0a8e0f02d10743dea292cb",
+      "subject": "test({react,preact,angular}-query-devtools): add tests for falling back to the context or injected client when the 'clie"
+    },
+    {
+      "index": 46,
+      "sha": "56db3b87",
+      "full_sha": "56db3b870cb63519e3adb17dadbdaeba9bbe2ebb",
+      "subject": "chore(package.json): update 'oxfmt' to v0.82.0 (#12698)"
+    },
+    {
+      "index": 47,
+      "sha": "f77b5c25",
+      "full_sha": "f77b5c25f989d9793b36a26090b87373feefd2bf",
+      "subject": "fix(svelte-query-devtools): skip creating and mounting the devtools when destroyed before '@tanstack/query-devtools' loa"
+    },
+    {
+      "index": 48,
+      "sha": "8ad86406",
+      "full_sha": "8ad8640617b67ecc0b7a4786683dbc9bf31c2d94",
+      "subject": "fix({react,preact,solid}-query-devtools): fall back to the default 'buttonPosition' and 'position' when the props are re"
+    },
+    {
+      "index": 49,
+      "sha": "750e7b31",
+      "full_sha": "750e7b3168be8a943eac41f1ebe44e19b860567f",
+      "subject": "test({react,preact,solid}-query-devtools): add tests for forwarding panel option changes after mount, an omitted 'theme'"
+    },
+    {
+      "index": 50,
+      "sha": "d6d7b711",
+      "full_sha": "d6d7b71140662bfc6e9f5c7ea75028a6e55f4f92",
+      "subject": "test(vue-query-devtools/devtoolsPanel): add tests for forwarding 'onClose', 'errorTypes' and 'theme' to the devtools ins"
+    }
+  ]
+}

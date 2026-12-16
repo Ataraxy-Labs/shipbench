@@ -1,0 +1,9 @@
+# RealRepoBench .land/tests for fabian-hiller/valibot
+# Mirrors ci.yml's 3 Vitest jobs (`vitest --typecheck` in library + packages/to-json-schema, `vitest` in codemod/zod-to-valibot).
+# Vitest's typechecker runs one whole-program `tsc -p tsconfig.json` per invocation whatever file is named, so the
+# library's 252 type-level *.test-d.ts files run once as a `--typecheck.only` unit (to-json-schema has none), and the
+# runtime *.test.ts files run per action/schema/method folder ({files}) with no tsc; each imports only its own module.
+# No build: to-json-schema maps `valibot` to ../../library/src through tsconfig paths.
+library               library                  src/**/*.test.ts  ./node_modules/.bin/vitest run {files}  ;; cpu=2
+to-json-schema        packages/to-json-schema  src/**/*.test.ts  ./node_modules/.bin/vitest run {file}
+zod-to-valibot        codemod/zod-to-valibot   src/**/*.test.ts  ./node_modules/.bin/vitest run {file}

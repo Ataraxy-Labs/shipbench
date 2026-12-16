@@ -1,0 +1,312 @@
+{
+  "name": "vue-router",
+  "display_name": "vuejs/router",
+  "upstream_url": "https://github.com/vuejs/router.git",
+  "default_branch": "main",
+  "ecosystem": "TypeScript / Vue / Vitest pnpm monorepo",
+  "upstream_ci_file": ".github/workflows/test.yml",
+  "scope_note": "Mirrors test.yml's Vitest unit test job across all 113 router and unplugin specs in packages/router/{__tests__,src}/**/*.spec.ts on Node 26 directly against source with zero build step. Excludes Playwright E2E and vue-tsc typecheck jobs.",
+  "base_sha": "78fea54d",
+  "commits": [
+    {
+      "index": 1,
+      "sha": "8c0485c5",
+      "full_sha": "8c0485c50b8b392b561f48f3b1d4d05dd8a359cb",
+      "subject": "test(guards): type vi.fn guard params"
+    },
+    {
+      "index": 2,
+      "sha": "57b30404",
+      "full_sha": "57b3040440acc047704d6e0365d55cfe01ca038c",
+      "subject": "test(guards): prefer explicit guard bodies over one-liners"
+    },
+    {
+      "index": 3,
+      "sha": "ac43d3ed",
+      "full_sha": "ac43d3ed1e63c5b62775dce0fa5570de769c4c9c",
+      "subject": "release: vue-router@5.6.1"
+    },
+    {
+      "index": 4,
+      "sha": "aac78486",
+      "full_sha": "aac78486d332697c6378b35cf632beeb2241a09b",
+      "subject": "ci: bump pnpm/action-setup from 6.1.0 to 6.1.1 in the actions group (#2987)"
+    },
+    {
+      "index": 5,
+      "sha": "d2fdd5bf",
+      "full_sha": "d2fdd5bfc97ba7635658ba4fbae4b7287496121c",
+      "subject": "docs(experimental): easy migration query values"
+    },
+    {
+      "index": 6,
+      "sha": "e9bec976",
+      "full_sha": "e9bec976de157d28c47e55f8572e4c0b92acb947",
+      "subject": "docs(experimental): align"
+    },
+    {
+      "index": 7,
+      "sha": "57b2ad61",
+      "full_sha": "57b2ad6168c3129f23fabd882defe572cf5ea097",
+      "subject": "fix(unplugin): keep parent nodes with components when removing children (#2991)"
+    },
+    {
+      "index": 8,
+      "sha": "2abbb9c9",
+      "full_sha": "2abbb9c9d9022c88d28d7d7298755cc25bebd60b",
+      "subject": "fix(experimental)!: null query values use the default or miss if required (#2994)"
+    },
+    {
+      "index": 9,
+      "sha": "88d42546",
+      "full_sha": "88d42546e838889f19f78f7052027d333f057573",
+      "subject": "chore(deps): update dependencies (#2996)"
+    },
+    {
+      "index": 10,
+      "sha": "ddf81d87",
+      "full_sha": "ddf81d8774007321e914e6472dfe3d90cfb89ca0",
+      "subject": "feat: page tree builder (#2992)"
+    },
+    {
+      "index": 11,
+      "sha": "740cf477",
+      "full_sha": "740cf47744e5146379c1582eae4f33c913bdcc50",
+      "subject": "fix(history): give browser-made entries their own position"
+    },
+    {
+      "index": 12,
+      "sha": "4dc88b18",
+      "full_sha": "4dc88b1872cb392d042a5d809ec35eee6e681cf0",
+      "subject": "feat(experimental)!: give restore the navigation context"
+    },
+    {
+      "index": 13,
+      "sha": "0f5b1045",
+      "full_sha": "0f5b104512163d0eacc2fd9ece9c5e461216c487",
+      "subject": "feat(experimental)!: use a history entry key by default"
+    },
+    {
+      "index": 14,
+      "sha": "b958c048",
+      "full_sha": "b958c048237bdde00afb7b1e4f9bc56e5d11e347",
+      "subject": "docs(experimental): restore scroll from a layout outside RouterView"
+    },
+    {
+      "index": 15,
+      "sha": "6d87a7f5",
+      "full_sha": "6d87a7f5780df0126d8932abf19c0fea91b667a0",
+      "subject": "docs(experimental): explain late content with manual restore"
+    },
+    {
+      "index": 16,
+      "sha": "003fe9ed",
+      "full_sha": "003fe9ed4586fadc3fa202afe5388247e1d2be53",
+      "subject": "fix(scroll-restoration): check from in duplicated navigations"
+    },
+    {
+      "index": 17,
+      "sha": "deee3c3e",
+      "full_sha": "deee3c3e63ebec20203248ee5b24e7ce8ca6509d",
+      "subject": "fix(scroll-restoration): correct context on duplicated hash after travers"
+    },
+    {
+      "index": 18,
+      "sha": "723a90c8",
+      "full_sha": "723a90c846eb4b09d49346f80746e44a74cec2df",
+      "subject": "test: stricter"
+    },
+    {
+      "index": 19,
+      "sha": "e31c274f",
+      "full_sha": "e31c274f06d24afe885c3c4f41f84334a3cb550d",
+      "subject": "chore: add skills resolution"
+    },
+    {
+      "index": 20,
+      "sha": "eecd6300",
+      "full_sha": "eecd63008274a6de9d03e8f19e04a300edad5d70",
+      "subject": "feat(experimental): add createDynamicResolver (#2963)"
+    },
+    {
+      "index": 21,
+      "sha": "ae9b8b00",
+      "full_sha": "ae9b8b0015b5335d9d458d8a9da249582a4181d4",
+      "subject": "chore: agents"
+    },
+    {
+      "index": 22,
+      "sha": "f545f0f2",
+      "full_sha": "f545f0f2ea301456cd04a9c31e3082c9e1acf552",
+      "subject": "feat(vapor): support SSR hydration in RouterView (#2950)"
+    },
+    {
+      "index": 23,
+      "sha": "333692ed",
+      "full_sha": "333692edbf4b7ff0f9e65aab360059b573e0ebe9",
+      "subject": "fix(unplugin): do not flag same-url routes as conflicts (#2792)"
+    },
+    {
+      "index": 24,
+      "sha": "99aa32d3",
+      "full_sha": "99aa32d3b108119cfe5f94aa31e098b2f78f617f",
+      "subject": "feat: EditableTree.insertFile() (#3000)"
+    },
+    {
+      "index": 25,
+      "sha": "37b8e9e5",
+      "full_sha": "37b8e9e506fef3119f340fa4ee9a5297911fa141",
+      "subject": "feat(experimental): createNavigationHistory (#2999)"
+    },
+    {
+      "index": 26,
+      "sha": "c2a5eea2",
+      "full_sha": "c2a5eea2c4bbd4fc7c3d4240e9a2209013eab8bc",
+      "subject": "fix(data-loaders): compatibility with pinia colada v2 (#3003)"
+    },
+    {
+      "index": 27,
+      "sha": "33ed27c5",
+      "full_sha": "33ed27c5f19eb15aa1fe3b75c39d0f62f2fa50c2",
+      "subject": "feat(experimental): dynamic resolver from auto-resolver (#3004)"
+    },
+    {
+      "index": 28,
+      "sha": "a505409e",
+      "full_sha": "a505409efa35cda0065770ad6dfe3e12ff2bebca",
+      "subject": "docs: broken link"
+    },
+    {
+      "index": 29,
+      "sha": "bf194344",
+      "full_sha": "bf1943440ce9fc1a2dc1703b3082abcde54cd878",
+      "subject": "refactor: constraint nested loader usage (#3007)"
+    },
+    {
+      "index": 30,
+      "sha": "778d4ebb",
+      "full_sha": "778d4ebb231d8c2e0da862c697c829255b7c8113",
+      "subject": "release: vue-router@5.7.0"
+    },
+    {
+      "index": 31,
+      "sha": "a639d757",
+      "full_sha": "a639d757d27d0b2216335838731583ea3cc41a83",
+      "subject": "fix(unplugin): do not report a parent file with its index child (#3010)"
+    },
+    {
+      "index": 32,
+      "sha": "e9c88ff7",
+      "full_sha": "e9c88ff7841f5d45843e253beb63015084807276",
+      "subject": "docs: recommend _parent.vue"
+    },
+    {
+      "index": 33,
+      "sha": "5d1131cd",
+      "full_sha": "5d1131cd04979afb0156e75b0809976ea2ed6436",
+      "subject": "test: check important parts"
+    },
+    {
+      "index": 34,
+      "sha": "2e091a19",
+      "full_sha": "2e091a1981db7724721eb8ea55c365219108c741",
+      "subject": "test: refactor"
+    },
+    {
+      "index": 35,
+      "sha": "d07671ac",
+      "full_sha": "d07671ac55bb29d00a220bf408339c6059b7c3ff",
+      "subject": "docs: code+"
+    },
+    {
+      "index": 36,
+      "sha": "d8dac66d",
+      "full_sha": "d8dac66d16c0ddb2a45dcdc3360b92736b856adc",
+      "subject": "fix(types): add back RouterHistory to classic Router"
+    },
+    {
+      "index": 37,
+      "sha": "116006c8",
+      "full_sha": "116006c81ee3978a9dfa50297482213d05f619c6",
+      "subject": "perf(unplugin): skip transform sourcemaps when builds don't emit them (#3014)"
+    },
+    {
+      "index": 38,
+      "sha": "889c1346",
+      "full_sha": "889c1346d6955a5144e328db36c63f160d6e9f84",
+      "subject": "chore: up pnpm"
+    },
+    {
+      "index": 39,
+      "sha": "3914c6e5",
+      "full_sha": "3914c6e57e0c05e72380285e25fae1520bc2b54f",
+      "subject": "chore: some ups"
+    },
+    {
+      "index": 40,
+      "sha": "cc70141f",
+      "full_sha": "cc70141fc42885ba0773a4640792ef16d6f4eaea",
+      "subject": "docs: prefetching with data loaders (#3008)"
+    },
+    {
+      "index": 41,
+      "sha": "3f97b5a4",
+      "full_sha": "3f97b5a49f6a045caa39af0f40ebebe8f529e7cc",
+      "subject": "release: vue-router@5.7.1"
+    },
+    {
+      "index": 42,
+      "sha": "8639d4c1",
+      "full_sha": "8639d4c16624c85072dd2a358082e17159eacbbc",
+      "subject": "fix(types): match router.resolver from auto-resolver (#3015)"
+    },
+    {
+      "index": 43,
+      "sha": "9cf88ea4",
+      "full_sha": "9cf88ea468a4b813355f5ea6ec973924a6fcd286",
+      "subject": "fix(unplugin): sort group pages before sibling layouts (#3020)"
+    },
+    {
+      "index": 44,
+      "sha": "d6acf4e8",
+      "full_sha": "d6acf4e86eeefb7b60ed87adfc5108824351d6ad",
+      "subject": "perf(data-loaders): skip transform sourcemaps when not needed (#3021)"
+    },
+    {
+      "index": 45,
+      "sha": "7d4cac01",
+      "full_sha": "7d4cac010e1133b16ae3290275c0be880981bb3b",
+      "subject": "refactor(unplugin): only warn about replaced route files (#3022)"
+    },
+    {
+      "index": 46,
+      "sha": "37c64c20",
+      "full_sha": "37c64c20a43249be03b7c8900b27913c1f1c0989",
+      "subject": "feat(unplugin): expose param parser build tools (#3016)"
+    },
+    {
+      "index": 47,
+      "sha": "5ba393c0",
+      "full_sha": "5ba393c084ab359c03993c3ae84a0d06c7913200",
+      "subject": "refactor(experimental)!: make ?q and ?q= equivalent (#3001)"
+    },
+    {
+      "index": 48,
+      "sha": "39ce596d",
+      "full_sha": "39ce596dd601a4d0cd035a5883dbe2c954eef344",
+      "subject": "refactor(experimental)!: make ?q and ?q= equivalent (#3001) (#3025)"
+    },
+    {
+      "index": 49,
+      "sha": "73de7c9f",
+      "full_sha": "73de7c9fe7673df1832675ccafaf9b773b85cd0e",
+      "subject": "feat: expose query helpers (#3031)"
+    },
+    {
+      "index": 50,
+      "sha": "b394379e",
+      "full_sha": "b394379ef66754159c25e2653a967d8ce662b462",
+      "subject": "feat: expose definePage primitives (#3033)"
+    }
+  ]
+}

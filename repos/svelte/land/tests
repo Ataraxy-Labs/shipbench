@@ -1,0 +1,15 @@
+# RealRepoBench .land/tests for sveltejs/svelte
+# Mirrors root vitest.config.js projects (`pnpm test` = `vitest run`). Exports map to packages/svelte/src, so no build.
+# ~50 test files, but 22 tests/*/test.ts drivers each iterate a samples/ dir (~4,000 samples total).
+# files: unit *.test.ts + every non-sharded driver (incl. Playwright runtime-browser + custom-renderer-server).
+#   runtime-runes/test.ts and runtime-legacy/test.ts match the glob but belong only to the shard projects,
+#   so they are no-op units here (--passWithNoTests) and run below as one unit per upstream shard.
+files         .  {packages/svelte/**/*.test.ts,packages/svelte/tests/*/test.ts,packages/svelte/tests/runtime-browser/test-ssr.ts}  CI=true PLAYWRIGHT_BROWSERS_PATH=/opt/ms-playwright ./node_modules/.bin/vitest run --project svelte --project custom-renderer-server --passWithNoTests {file}  ;; cpu=2
+runes-1       .  -  CI=true ./node_modules/.bin/vitest run --project "runtime-runes (1/4)"  ;; cpu=2
+runes-2       .  -  CI=true ./node_modules/.bin/vitest run --project "runtime-runes (2/4)"  ;; cpu=2
+runes-3       .  -  CI=true ./node_modules/.bin/vitest run --project "runtime-runes (3/4)"  ;; cpu=2
+runes-4       .  -  CI=true ./node_modules/.bin/vitest run --project "runtime-runes (4/4)"  ;; cpu=2
+runes-trace   .  -  CI=true ./node_modules/.bin/vitest run --project "runtime-runes (inspect-trace)"
+legacy-1      .  -  CI=true ./node_modules/.bin/vitest run --project "runtime-legacy (1/3)"  ;; cpu=2
+legacy-2      .  -  CI=true ./node_modules/.bin/vitest run --project "runtime-legacy (2/3)"  ;; cpu=2
+legacy-3      .  -  CI=true ./node_modules/.bin/vitest run --project "runtime-legacy (3/3)"  ;; cpu=2

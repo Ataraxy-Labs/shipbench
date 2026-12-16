@@ -1,0 +1,312 @@
+{
+  "name": "nestjs",
+  "display_name": "nestjs/nest",
+  "upstream_url": "https://github.com/nestjs/nest.git",
+  "default_branch": "master",
+  "ecosystem": "TypeScript / Vitest npm-workspaces monorepo",
+  "upstream_ci_file": ".circleci/config.yml",
+  "scope_note": "Runs all 365 unit spec files across the 10 workspace packages (core 111, common 90, microservices 74, platform-fastify 24, websockets 24, platform-node 17, platform-express 12, testing 7, platform-ws 3, platform-socket.io 3), matching `npm run test` in the CircleCI `test` job on Node 22.14.0 (the active-node-version leg). Tests run against TypeScript source through the root vitest.config.mts aliases, so the CI `npm run build` step is skipped. Excludes the 277 docker-compose integration specs in integration/ (RabbitMQ/Kafka/Redis/NATS/MQTT/databases), type tests, lint, samples, and the 20.19/24.1 matrix legs.",
+  "base_sha": "56058959",
+  "commits": [
+    {
+      "index": 1,
+      "sha": "53fbd876",
+      "full_sha": "53fbd8761444da5cb2504a4c2fc7fe709d883299",
+      "subject": "chore(deps): update dependency prettier to v3.10.1 (#18718)"
+    },
+    {
+      "index": 2,
+      "sha": "174f1831",
+      "full_sha": "174f1831ae4b81d7840e60daf313b4500fc9ef58",
+      "subject": "chore(deps): update dependency @types/node to v26.6.11 (#18734)"
+    },
+    {
+      "index": 3,
+      "sha": "0a57a1d3",
+      "full_sha": "0a57a1d3999d59c2831966c154c6397b0f08c252",
+      "subject": "fix(fastify): listen with a backlog after the host (#18736)"
+    },
+    {
+      "index": 4,
+      "sha": "3b0848ea",
+      "full_sha": "3b0848ea3ffcb3413e1125824ffee89ee583e8dc",
+      "subject": "chore(deps): update dependency redis to v6.4.0 (#18738)"
+    },
+    {
+      "index": 5,
+      "sha": "43ca9266",
+      "full_sha": "43ca9266fb31c756a006087d7046084d95069aa3",
+      "subject": "chore(deps): update dependency amqplib to v2.4.2 (#18735)"
+    },
+    {
+      "index": 6,
+      "sha": "8929e5a9",
+      "full_sha": "8929e5a9a376bb7d2f660770bfd5bf81a7062376",
+      "subject": "fix(deps): update graphql-tools monorepo (#18737)"
+    },
+    {
+      "index": 7,
+      "sha": "e48d7589",
+      "full_sha": "e48d75898de7a8a386faa674676735f3e05f8c9b",
+      "subject": "feat(testing): accept the instrument option in testing modules (#18743)"
+    },
+    {
+      "index": 8,
+      "sha": "c7e875b6",
+      "full_sha": "c7e875b6970d7ca1f709b882aac1109337e8ce89",
+      "subject": "fix(websockets): handle each disconnect once when a hook kicks clients (#18745)"
+    },
+    {
+      "index": 9,
+      "sha": "b05385b1",
+      "full_sha": "b05385b100593e55a5a40c26803675eb701e0b7c",
+      "subject": "chore(release): publish v12.6.3 release"
+    },
+    {
+      "index": 10,
+      "sha": "a4c2a51a",
+      "full_sha": "a4c2a51ae9e206a21da27a6af565180a33daa809",
+      "subject": "refactor: use the native own property check everywhere (#18748)"
+    },
+    {
+      "index": 11,
+      "sha": "69a6e280",
+      "full_sha": "69a6e28067e8beab95c0747d0f7c45abc98cdfc2",
+      "subject": "fix(websockets): deduplicate falsy custom-adapter client disconnects (#18753)"
+    },
+    {
+      "index": 12,
+      "sha": "3794a06a",
+      "full_sha": "3794a06a744a3e0f3abfeccf55bf1a4d11f8cd96",
+      "subject": "fix(node): honor the highest quality of duplicate redirect types (#18754)"
+    },
+    {
+      "index": 13,
+      "sha": "201dfc80",
+      "full_sha": "201dfc8080e140fe3165430eb06d773563c7018a",
+      "subject": "fix(express,fastify,node): serve neutral routes with no custom version (#18756)"
+    },
+    {
+      "index": 14,
+      "sha": "5667dfe6",
+      "full_sha": "5667dfe67fb45f32af478a7a05647b12f9063b40",
+      "subject": "fix(node,express): answer a streamable file destroyed before the reply (#18757)"
+    },
+    {
+      "index": 15,
+      "sha": "dec74929",
+      "full_sha": "dec7492922d9b0556d75355cd58dc591ebfa5a86",
+      "subject": "fix(testing): forward provided modules to the base instance loader (#18759)"
+    },
+    {
+      "index": 16,
+      "sha": "3b04bb20",
+      "full_sha": "3b04bb20de0620c0f3a7dfed89d97d84afe29972",
+      "subject": "fix(common): keep a zero message in HttpException.createBody (#18761)"
+    },
+    {
+      "index": 17,
+      "sha": "d9a54609",
+      "full_sha": "d9a546092b326e52d36fb57593f8ef29399b98ad",
+      "subject": "build(core): declare the standard schema types dependency (#18758)"
+    },
+    {
+      "index": 18,
+      "sha": "50e2c192",
+      "full_sha": "50e2c19281fdcd2667d2667dfc4b907b376b851b",
+      "subject": "fix(common): return the converted value when transform options are set"
+    },
+    {
+      "index": 19,
+      "sha": "764f49fe",
+      "full_sha": "764f49fe0707370699b51428b965f5bae6aedf89",
+      "subject": "fix(microservices): keep the name of a grpc stream method handler (#18781)"
+    },
+    {
+      "index": 20,
+      "sha": "0130b183",
+      "full_sha": "0130b183a83e58599cf8d6834ef5380249f5c6a1",
+      "subject": "fix(microservices): send a mongoose document over kafka as its json (#18783)"
+    },
+    {
+      "index": 21,
+      "sha": "6f228cba",
+      "full_sha": "6f228cba698022eb331d80cb1de2e6acc7f6e6ea",
+      "subject": "fix(fastify): fail streamed multipart parsing when client disconnects (#18774)"
+    },
+    {
+      "index": 22,
+      "sha": "bdd16758",
+      "full_sha": "bdd16758bd5e36b2142cd312d822a82313ee35e2",
+      "subject": "fix(microservices): use the default value of an option set to undefined (#18771)"
+    },
+    {
+      "index": 23,
+      "sha": "19e2cee1",
+      "full_sha": "19e2cee1605d9f62601bdcc73cc5c5c03dd9041f",
+      "subject": "fix(core): convert the last wildcard in legacy route paths (#18780)"
+    },
+    {
+      "index": 24,
+      "sha": "9004881c",
+      "full_sha": "9004881c0fe18762b7c6c2c1a3c146465445ef5d",
+      "subject": "fix(microservices): send as json a kafka value with no to-string method (#18804)"
+    },
+    {
+      "index": 25,
+      "sha": "48cae9f4",
+      "full_sha": "48cae9f4515923fd06bf9e95f4108aec08c5dbc6",
+      "subject": "build: load the gulp tasks with tsx instead of ts-node (#18799)"
+    },
+    {
+      "index": 26,
+      "sha": "44e4f36e",
+      "full_sha": "44e4f36ef72f40b6a0a517b2095464493ba3932f",
+      "subject": "fix(express): close kept-alive connections while the app shuts down (#18816)"
+    },
+    {
+      "index": 27,
+      "sha": "247d87f6",
+      "full_sha": "247d87f6c7adec8fc06403a150c40ae0c616fce1",
+      "subject": "fix(fastify): close kept-alive connections while the app shuts down (#18819)"
+    },
+    {
+      "index": 28,
+      "sha": "cc26a1d3",
+      "full_sha": "cc26a1d34fbf12ad74c69c011101b7c43bb973d1",
+      "subject": "fix(core): convert earlier (.*) segments in legacy route paths (#18820)"
+    },
+    {
+      "index": 29,
+      "sha": "61580e2b",
+      "full_sha": "61580e2bd747fe8af8679443c27d856863701d25",
+      "subject": "fix(core): resolve falsy values from scoped factories (#18825)"
+    },
+    {
+      "index": 30,
+      "sha": "fc611e9c",
+      "full_sha": "fc611e9cdf7c09758ec694e1b01b82313e8cd166",
+      "subject": "fix(fastify): use nest's version constraint on a passed-in instance (#18836)"
+    },
+    {
+      "index": 31,
+      "sha": "5fd6ad09",
+      "full_sha": "5fd6ad098e0bf2178cd0347ab9667e5667878803",
+      "subject": "refactor(websockets): drop the non-null assertion on the preview option (#18837)"
+    },
+    {
+      "index": 32,
+      "sha": "6fa79cb2",
+      "full_sha": "6fa79cb2dabe1e2b46ea92bf8534a918c49022b9",
+      "subject": "style: format the files that drifted from prettier (#18838)"
+    },
+    {
+      "index": 33,
+      "sha": "95b4985a",
+      "full_sha": "95b4985a5bfa77a722545913e25181abbc210c34",
+      "subject": "fix(common): return the incoming value with only transform options set"
+    },
+    {
+      "index": 34,
+      "sha": "bf18b12f",
+      "full_sha": "bf18b12f17562bc08cac5ea0d27bd3cf8992eef8",
+      "subject": "fix(common): validate each file of each field in the parse file pipe (#18839)"
+    },
+    {
+      "index": 35,
+      "sha": "1d4240ea",
+      "full_sha": "1d4240ead2bfd5535ed7b16c62303db80cc0eeaa",
+      "subject": "fix(core): deny access when a guard's observable completes empty (#18842)"
+    },
+    {
+      "index": 36,
+      "sha": "7d45d6ac",
+      "full_sha": "7d45d6ac24d63fab2af5b5c9b58a37f22ceec770",
+      "subject": "fix(microservices): nack rmq messages the deserializer fails on (#18848)"
+    },
+    {
+      "index": 37,
+      "sha": "18326f41",
+      "full_sha": "18326f418519b732805a8fbea0974fabf5189bf3",
+      "subject": "test(core): cap sockets of the other overlapping scope requests (#18847)"
+    },
+    {
+      "index": 38,
+      "sha": "03e9f78a",
+      "full_sha": "03e9f78a57e611a74ea9000a056b4870324629e8",
+      "subject": "fix(common): redact the values of symbol keys in logs (#18853)"
+    },
+    {
+      "index": 39,
+      "sha": "83d65dc5",
+      "full_sha": "83d65dc57a82d81e640626e235bec280e2c791aa",
+      "subject": "fix(core): take the scope of the factory in useFactory() overrides (#18854)"
+    },
+    {
+      "index": 40,
+      "sha": "910b0c70",
+      "full_sha": "910b0c709bd0c599589ae946d1b27cc906ec62b8",
+      "subject": "refactor(core): extract the duplicate isThenable guard into a helper (#18832)"
+    },
+    {
+      "index": 41,
+      "sha": "b60a70f0",
+      "full_sha": "b60a70f089f6b783205f6ffd3a0e6e82c2de1ef3",
+      "subject": "fix(core): call lifecycle hooks of a shared instance once (#18868)"
+    },
+    {
+      "index": 42,
+      "sha": "41d2d064",
+      "full_sha": "41d2d064e13c48999ef71f60cbefd6e549b88012",
+      "subject": "fix(microservices): answer async grpc stream handlers after stream end (#18874)"
+    },
+    {
+      "index": 43,
+      "sha": "448ece85",
+      "full_sha": "448ece8592450f30c12b2f3e6566f42c449dfbd1",
+      "subject": "fix(microservices): drain the nats subscriptions on graceful shutdown (#18861)"
+    },
+    {
+      "index": 44,
+      "sha": "6c2562d9",
+      "full_sha": "6c2562d998c2ccecc3c76806ffa343864f701323",
+      "subject": "fix(microservices): include return buffers option in redis options (#18887)"
+    },
+    {
+      "index": 45,
+      "sha": "a4cb4de9",
+      "full_sha": "a4cb4de99829767b3aac169e7cbb481f94c65500",
+      "subject": "fix(microservices): complete connection$ and unsubscribe on rmq close (#18881)"
+    },
+    {
+      "index": 46,
+      "sha": "bfebc758",
+      "full_sha": "bfebc75880b4b90f7e869a3bf3e691a6a1986783",
+      "subject": "fix(node): do not take a redirect status code that is not a number as the url (#18882)"
+    },
+    {
+      "index": 47,
+      "sha": "8e6420b7",
+      "full_sha": "8e6420b7c16f70412951452bf24411ae261288e1",
+      "subject": "fix(core): decorate value overrides with the instrument (#18889)"
+    },
+    {
+      "index": 48,
+      "sha": "f4ec6fd9",
+      "full_sha": "f4ec6fd9ff3881a2d8cc724b1c99de6be27048d3",
+      "subject": "fix(node): send ArrayBuffer bodies as binary instead of a json dump (#18888)"
+    },
+    {
+      "index": 49,
+      "sha": "b3b48182",
+      "full_sha": "b3b4818260d1ee4c0f240099c99d8c5f7c81396a",
+      "subject": "ci: run the pr content guard through workflow_run (#18892)"
+    },
+    {
+      "index": 50,
+      "sha": "f939ae87",
+      "full_sha": "f939ae87fc4eaf736017c7a7386d8dcc953f1447",
+      "subject": "ci: sweep open pull requests the content guard has not scanned (#18896)"
+    }
+  ]
+}

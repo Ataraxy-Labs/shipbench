@@ -1,0 +1,312 @@
+{
+  "name": "pino-pretty",
+  "display_name": "pinojs/pino-pretty",
+  "upstream_url": "https://github.com/pinojs/pino-pretty.git",
+  "default_branch": "master",
+  "ecosystem": "JavaScript / Node.js / node:test",
+  "upstream_ci_file": ".github/workflows/ci.yml",
+  "scope_note": "Mirrors ci.yml `borp` (`node --test`) across all unit test files in test/**/*.test.js directly against lib/ on Node 24 with zero build step. Excludes linter and type tests.",
+  "base_sha": "3aa769ef",
+  "commits": [
+    {
+      "index": 1,
+      "sha": "76952c0c",
+      "full_sha": "76952c0c3ed4a79c8270a0ef20d0efdf803e866b",
+      "subject": "chore: upgrade strip-json-somments (#600)"
+    },
+    {
+      "index": 2,
+      "sha": "658af275",
+      "full_sha": "658af275bb12a1e388ac42e400b07bc5cec2d310",
+      "subject": "chore: upgrade dateformat (#598)"
+    },
+    {
+      "index": 3,
+      "sha": "5b8132c8",
+      "full_sha": "5b8132c88c09bfe75705b3aa30715b12fbfd729c",
+      "subject": "chore: remove coveralls  artifact in gh workflow (#599)"
+    },
+    {
+      "index": 4,
+      "sha": "e459f793",
+      "full_sha": "e459f793be5c10ef356c8c7779f4cca593fd5e40",
+      "subject": "fix: loosen up customPrettifiers typing constraints (#551)"
+    },
+    {
+      "index": 5,
+      "sha": "c801ddd8",
+      "full_sha": "c801ddd86daf0f66844cad56c8eb53ffa967fd10",
+      "subject": "test: move handle-custom-levels-names-opts.test.js to node test (#581)"
+    },
+    {
+      "index": 6,
+      "sha": "9e90903f",
+      "full_sha": "9e90903f8c44b66a20bba16401425d22b4ddec8d",
+      "subject": "Bumped v13.1.0"
+    },
+    {
+      "index": 7,
+      "sha": "ce5dd4e8",
+      "full_sha": "ce5dd4e8f40878027be90eedfdc3164c81bdfc0a",
+      "subject": "Revert \"chore: upgrade dateformat (#598)\" (#607)"
+    },
+    {
+      "index": 8,
+      "sha": "776b0622",
+      "full_sha": "776b062233d85056154c1403babfefc9349a9351",
+      "subject": "v13.1.1"
+    },
+    {
+      "index": 9,
+      "sha": "f7469499",
+      "full_sha": "f7469499c368524be51f5bb264b13fb19799db38",
+      "subject": "build(deps-dev): bump typescript from 5.8.3 to 5.9.2 (#609)"
+    },
+    {
+      "index": 10,
+      "sha": "f0a856f8",
+      "full_sha": "f0a856f82416df4dfb327b8407800e649eee313c",
+      "subject": "build(deps): bump actions/checkout from 4 to 5 (#621)"
+    },
+    {
+      "index": 11,
+      "sha": "0ed70bda",
+      "full_sha": "0ed70bda8ab7bc56afbff1bb451d3a07a39d668d",
+      "subject": "build(deps-dev): bump tsd from 0.32.0 to 0.33.0 (#622)"
+    },
+    {
+      "index": 12,
+      "sha": "2c6bdcc8",
+      "full_sha": "2c6bdcc8cb799b1e304e73823173248a53369663",
+      "subject": "fix: allow esm import for isColorSupported (#616)"
+    },
+    {
+      "index": 13,
+      "sha": "6e8bf04d",
+      "full_sha": "6e8bf04dcf28dd3ce94b34953c06c57b667e9905",
+      "subject": "Use neostandard and remove pre-commit (#624)"
+    },
+    {
+      "index": 14,
+      "sha": "f0373559",
+      "full_sha": "f0373559919ae9459283786a3327a202a61b560b",
+      "subject": "fix: missing `property` on objectColorizer (#625)"
+    },
+    {
+      "index": 15,
+      "sha": "6ee4d5d5",
+      "full_sha": "6ee4d5d5669cdbcc49bf41768279841007c17c39",
+      "subject": "v13.1.2"
+    },
+    {
+      "index": 16,
+      "sha": "ab0ccab7",
+      "full_sha": "ab0ccab7ccfe34884c002628d09e9d69ba1cc988",
+      "subject": "Add in the README file a snippet to use pino-pretty only for dev (#623)"
+    },
+    {
+      "index": 17,
+      "sha": "3b89a0c4",
+      "full_sha": "3b89a0c4fea48af57a8159ed1713327ee1609096",
+      "subject": "build(deps): bump actions/setup-node from 4 to 6 (#626)"
+    },
+    {
+      "index": 18,
+      "sha": "6d483182",
+      "full_sha": "6d483182fc93c18edd4b4f224eff213a0073e167",
+      "subject": "build(deps-dev): bump borp from 0.20.2 to 0.21.0 (#627)"
+    },
+    {
+      "index": 19,
+      "sha": "932af852",
+      "full_sha": "932af852e177fd0f69ea169a37e867a3261aa28c",
+      "subject": "build(deps-dev): bump pino from 9.14.0 to 10.1.0 (#628)"
+    },
+    {
+      "index": 20,
+      "sha": "47ffb45b",
+      "full_sha": "47ffb45b6ce2221787f5591c2058a26c69c1332d",
+      "subject": "build(deps): bump pino-abstract-transport from 2.0.0 to 3.0.0 (#629)"
+    },
+    {
+      "index": 21,
+      "sha": "c06e2769",
+      "full_sha": "c06e27691c3043f9ec7182bd03a488d897d4fb44",
+      "subject": "Update format-time.js documentation to match functionality (#632)"
+    },
+    {
+      "index": 22,
+      "sha": "2cd9794f",
+      "full_sha": "2cd9794fa7321a96b768fb6bcc87a738ca1005f4",
+      "subject": "build(deps): bump actions/checkout from 5 to 6 (#636)"
+    },
+    {
+      "index": 23,
+      "sha": "70c73ea7",
+      "full_sha": "70c73ea737f02d4670e3c150730ee99734f90c46",
+      "subject": "build(deps): bump fast-copy from 3.0.2 to 4.0.0 (#637)"
+    },
+    {
+      "index": 24,
+      "sha": "6afb5248",
+      "full_sha": "6afb5248cd94365ffb338a8f62002ddda32cd460",
+      "subject": "fix: messageFormat print 0 value (#635)"
+    },
+    {
+      "index": 25,
+      "sha": "08425cd4",
+      "full_sha": "08425cd48002674dc6b95a4dad51ae77ba1ec5d7",
+      "subject": "v13.1.3"
+    },
+    {
+      "index": 26,
+      "sha": "d009cd43",
+      "full_sha": "d009cd434afc48db495283ca5ee34b89ac602a93",
+      "subject": "Minor updates (#638)"
+    },
+    {
+      "index": 27,
+      "sha": "f29eea0d",
+      "full_sha": "f29eea0deaa5aa42e62ff17a2d026e91e9430522",
+      "subject": "build(deps): bump actions/cache from 4 to 5 (#639)"
+    },
+    {
+      "index": 28,
+      "sha": "d7403e19",
+      "full_sha": "d7403e1954f587ac4261fd78745d7e20fa9449a6",
+      "subject": "build(deps-dev): bump @types/node from 24.10.4 to 25.0.3 (#640)"
+    },
+    {
+      "index": 29,
+      "sha": "c0fd6089",
+      "full_sha": "c0fd60896e669b31cc07a9fdcace2e3db018564e",
+      "subject": "Support \"true\" and \"false\" for boolean options (#642)"
+    },
+    {
+      "index": 30,
+      "sha": "5c3fbd0e",
+      "full_sha": "5c3fbd0e3974fd32e197f42ac913cc4b033b322b",
+      "subject": "fix: Remove unused (and undocumented) `outputStream` option (#641)"
+    },
+    {
+      "index": 31,
+      "sha": "0a26a670",
+      "full_sha": "0a26a6701dabe2cd288c830b8bba3bddcea331c7",
+      "subject": "build(deps-dev): bump borp from 0.21.0 to 1.0.0 (#646)"
+    },
+    {
+      "index": 32,
+      "sha": "ccc5b69b",
+      "full_sha": "ccc5b69b9f8850fb5fcfcc671889a9b817380611",
+      "subject": "fix: preserve newlines in messageFormat (#649)"
+    },
+    {
+      "index": 33,
+      "sha": "a7d31e10",
+      "full_sha": "a7d31e1005f19e532df9e75df8f2722d1c8ca9ed",
+      "subject": "chore: use TSTyche for type testing (#650)"
+    },
+    {
+      "index": 34,
+      "sha": "098ab374",
+      "full_sha": "098ab374ea86cbb690e6f06fb13026712256eae7",
+      "subject": "chore: remove `coverage-map.js` (#652)"
+    },
+    {
+      "index": 35,
+      "sha": "859b19fb",
+      "full_sha": "859b19fb20e12102d8f5921cdd7edacdb4a0fb7a",
+      "subject": "build(deps-dev): bump neostandard from 0.12.2 to 0.13.0 (#654)"
+    },
+    {
+      "index": 36,
+      "sha": "3e701cbf",
+      "full_sha": "3e701cbffd8b1e25762b0390e30e550570bba865",
+      "subject": "build(deps-dev): bump typescript from 5.9.3 to 6.0.2 (#655)"
+    },
+    {
+      "index": 37,
+      "sha": "c4c18409",
+      "full_sha": "c4c18409d8ad606a4763b3321721612eb31e81fc",
+      "subject": "build(deps): bump sonic-boom from 4.2.1 to 5.0.0 (#656)"
+    },
+    {
+      "index": 38,
+      "sha": "d7138e1e",
+      "full_sha": "d7138e1e198ab2227a58be6b41ff248f2ad39765",
+      "subject": "chore: remove legacy `.eslintrc` config (#657)"
+    },
+    {
+      "index": 39,
+      "sha": "66313458",
+      "full_sha": "66313458a4b6182d719593a42e7903abedb1a405",
+      "subject": "build(deps-dev): bump tstyche from 6.2.0 to 7.1.0 (#659)"
+    },
+    {
+      "index": 40,
+      "sha": "7bcb31ac",
+      "full_sha": "7bcb31ac45ed215ab216ff8a411b19e911d2c31a",
+      "subject": "build(deps): bump actions/dependency-review-action from 4 to 5 (#661)"
+    },
+    {
+      "index": 41,
+      "sha": "4e11bd7d",
+      "full_sha": "4e11bd7da10e760606e16f0ce61f801cad4897d6",
+      "subject": "build(deps): bump actions/cache from 5 to 6 (#666)"
+    },
+    {
+      "index": 42,
+      "sha": "a93ed108",
+      "full_sha": "a93ed108418d64c089ba9474cc96685dc2e417f2",
+      "subject": "build(deps-dev): bump @types/node from 25.9.4 to 26.0.1 (#669)"
+    },
+    {
+      "index": 43,
+      "sha": "87ed39f6",
+      "full_sha": "87ed39f620160e0e1ccb6edf36c2901f8d5de741",
+      "subject": "fix: strip unsafe terminal control characters (#671)"
+    },
+    {
+      "index": 44,
+      "sha": "253c18ba",
+      "full_sha": "253c18ba7d760616fecfcf4905303b97155482dc",
+      "subject": "ignore ai"
+    },
+    {
+      "index": 45,
+      "sha": "5b7c15c9",
+      "full_sha": "5b7c15c92d2e23c8742737cb9affaa138e6ba222",
+      "subject": "docs: add security policy (#670)"
+    },
+    {
+      "index": 46,
+      "sha": "0ebe244e",
+      "full_sha": "0ebe244e63619f7ec5fd0abb9e89f5038cfd25dd",
+      "subject": "build(deps): bump actions/setup-node from 6 to 7 (#673)"
+    },
+    {
+      "index": 47,
+      "sha": "ce577713",
+      "full_sha": "ce577713de80fe1ff1b2646aa027d9f2a2aace6f",
+      "subject": "fix: support nested keys in the include filter (#677)"
+    },
+    {
+      "index": 48,
+      "sha": "67763018",
+      "full_sha": "67763018981ed8dea549e67b76fcf6994dadc070",
+      "subject": "v13.2.0"
+    },
+    {
+      "index": 49,
+      "sha": "10aba398",
+      "full_sha": "10aba398031e27455ece28398b13e92678f6c249",
+      "subject": "Delete .github/dependabot.yml (#684)"
+    },
+    {
+      "index": 50,
+      "sha": "64cc8467",
+      "full_sha": "64cc846787cd57c433aa0c5bfbd13944093ee3bf",
+      "subject": "Fixes jsdoc and adds verification in CI (#698)"
+    }
+  ]
+}

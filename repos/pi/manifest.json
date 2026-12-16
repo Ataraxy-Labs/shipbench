@@ -1,0 +1,312 @@
+{
+  "name": "pi",
+  "display_name": "earendil-works/pi",
+  "upstream_url": "https://github.com/earendil-works/pi.git",
+  "default_branch": "main",
+  "ecosystem": "TypeScript / Vitest + Node test monorepo",
+  "upstream_ci_file": ".github/workflows/ci.yml",
+  "scope_note": "Runs all 12 TypeScript workspace packages (coding-agent, chord, ai, durable + store, tui, mcp, env + Rust daemon, codemode, schema, evals, telemetry, agent) and root scripts tests (~1,153 test files, 99.7% of Linux CI test files), matching the 4 parallel Linux test jobs in ci.yml. Commits are the 51 most recent completed push CI runs on main (excluding cancelled/superseded intermediate batch commits). Excludes 3 Cloudflare workerd tests in packages/durable/test-workers (incompatible with Land's Vitest preload module.syncBuiltinESMExports), macOS runners, build-check/biome/tsc, and live MCP conformance.",
+  "base_sha": "cf17cd67",
+  "commits": [
+    {
+      "index": 1,
+      "sha": "90c03134",
+      "full_sha": "90c03134a165b76223ac17848734022777f2aea9",
+      "subject": "fix(p4): the repo check's conflicts read once per plugin, the proposed file built once; a plugin's unread facets named apart from a discovery failure (ERNDL-1743)"
+    },
+    {
+      "index": 2,
+      "sha": "a7a798eb",
+      "full_sha": "a7a798eb5b100d186f6c0789f7f06cd6c58cbf97",
+      "subject": "test(p4): the theme test waits for the person's groups before clicking the theme's choice: drawn late above it, they took the click aimed at the trigger (ERNDL-1740)"
+    },
+    {
+      "index": 3,
+      "sha": "a514508d",
+      "full_sha": "a514508d17d74a8327222a3815ef8defe5085d81",
+      "subject": "fix(p4): the running calls are read as each call starts, not when a thing object is made; the deletion bench in ns (ERNDL-1251 review round 1 recheck 3)"
+    },
+    {
+      "index": 4,
+      "sha": "a121b4a5",
+      "full_sha": "a121b4a5cc85f3dd2f30f31f2ac842d424a9e618",
+      "subject": "feat(p4): Home puts Radius first with a guided sign-in; the Pi's Radius sign-in is a Radius login; one OAuth sign-in for every flow"
+    },
+    {
+      "index": 5,
+      "sha": "2c10a7be",
+      "full_sha": "2c10a7befa4a2ecb78be0242b406cda05aeb7913",
+      "subject": "Revert \"fix(p4): sessions' defaults store contract apart from its table, so the coding plugin's bundle no longer copies the table (ERNDL-1743)\""
+    },
+    {
+      "index": 6,
+      "sha": "493a59c7",
+      "full_sha": "493a59c7c57d83c50de70b45acc949607ae6d4da",
+      "subject": "feat(p4, chord): restore tells backups apart by when each last backed up (ERNDL-1748)"
+    },
+    {
+      "index": 7,
+      "sha": "69cc9cfd",
+      "full_sha": "69cc9cfd48c8014a1bbeb65ddbb66df5cee94484",
+      "subject": "docs(chord): uuid.ts's header names Chord's own new ids (ERNDL-1745)"
+    },
+    {
+      "index": 8,
+      "sha": "fc3d954e",
+      "full_sha": "fc3d954ebf0c8de7442e6286dbaadc43d0604263",
+      "subject": "Merge remote-tracking branch 'origin/main' into rw-1744"
+    },
+    {
+      "index": 9,
+      "sha": "f6d307a5",
+      "full_sha": "f6d307a53b7ed7ab148bb6455f6360713d9d947d",
+      "subject": "fix(p4): env logins: review fixes (#13013) (#13072)"
+    },
+    {
+      "index": 10,
+      "sha": "918b67e5",
+      "full_sha": "918b67e55144e0054c075ebb1e830582a9f8896e",
+      "subject": "test(p4): the start composer's sign-in case waits for the form's Sign in under the methods (no attempt starts before a press now) before picking the API key (ERNDL-1740)"
+    },
+    {
+      "index": 11,
+      "sha": "da778364",
+      "full_sha": "da778364aed6027c9cc072d5ce51e3a789d58085",
+      "subject": "fix(p2): stop retrying archived sessions' machine forward cleanup every minute"
+    },
+    {
+      "index": 12,
+      "sha": "8577533c",
+      "full_sha": "8577533cf15e093607a5472a9096dcb55b9cf0d4",
+      "subject": "fix(tui,coding-agent): larger visibleWidth cache, keep the session name between frames (#13078)"
+    },
+    {
+      "index": 13,
+      "sha": "661489da",
+      "full_sha": "661489daba03cc8549adb08505a5ccd49fc4af7a",
+      "subject": "docs(p4): target-api \u00a721 names appView's settingsPiece (ERNDL-1744)"
+    },
+    {
+      "index": 14,
+      "sha": "455dd489",
+      "full_sha": "455dd489cd1cd8de06052c64d98243d5635de799",
+      "subject": "Merge branch 'rw-1744-mut-2' into rw-1744"
+    },
+    {
+      "index": 15,
+      "sha": "e32e5aba",
+      "full_sha": "e32e5aba9715a287ea01781abbf691ea38abce0b",
+      "subject": "Merge branch 'rw-1744-clean' into rw-1744"
+    },
+    {
+      "index": 16,
+      "sha": "fd7752ff",
+      "full_sha": "fd7752ffdf7d5bae8bbac2c57b529484b25c8d4b",
+      "subject": "feat(p4): let Global Radius own its sign-in and optionally provide models"
+    },
+    {
+      "index": 17,
+      "sha": "15ba979c",
+      "full_sha": "15ba979cfb8f4f5fc99f9657d398fac9e157fdf1",
+      "subject": "feat(p4): p4 on Windows: named-pipe command channels with a proven holder, the app on a local Pi (ERNDL-1059) (#13079)"
+    },
+    {
+      "index": 18,
+      "sha": "40b07a12",
+      "full_sha": "40b07a12529bba7f74ad932c9de63e4d0db5bdff",
+      "subject": "feat(p4): the built-in key vault works on Windows, its key kept by the profile's access list (ERNDL-1059) (#13086)"
+    },
+    {
+      "index": 19,
+      "sha": "48218b9e",
+      "full_sha": "48218b9e7e3677286ead236ca39954b02158a2d3",
+      "subject": "feat(p4): show the Settings path and stay in Settings across scopes"
+    },
+    {
+      "index": 20,
+      "sha": "7df308e0",
+      "full_sha": "7df308e0b26aeee4c2ae2f1e9f0ec767b5241890",
+      "subject": "houskape@gmail.com"
+    },
+    {
+      "index": 21,
+      "sha": "526507a5",
+      "full_sha": "526507a56f2cb2d87bdc3b3c9e18fd6b26aec9e5",
+      "subject": "feat(p4): sort Settings by displayed name and show inheritance on individual things"
+    },
+    {
+      "index": 22,
+      "sha": "db59616a",
+      "full_sha": "db59616a6ff116e36e8d43dd711b887f04769428",
+      "subject": "test(p4): the concurrent pairs run in fixtures, each test selectable alone; CaseWaits.end answers an array (ERNDL-1755)"
+    },
+    {
+      "index": 23,
+      "sha": "0e2afac2",
+      "full_sha": "0e2afac2db7fe39f41340af7694a9361eeda302d",
+      "subject": "feat(p4-windows): -PiDataDirectory chooses the Pi the app shows, as on macOS (ERNDL-1769) (#13101)"
+    },
+    {
+      "index": 24,
+      "sha": "e89292e2",
+      "full_sha": "e89292e28adaaff5d033bd1e0bbc4d258d65dcc9",
+      "subject": "feat(coding-agent): turn off PowerShell 7 telemetry for powershell tool commands (#13102)"
+    },
+    {
+      "index": 25,
+      "sha": "d28b92a1",
+      "full_sha": "d28b92a1e4c10afceee2287f541bcd2ff0be1e45",
+      "subject": "feat(p4): drop the files plugin's FileLink, which nothing draws any more"
+    },
+    {
+      "index": 26,
+      "sha": "a9fdc0f7",
+      "full_sha": "a9fdc0f78322171266fa0b560d34b80bbb598e48",
+      "subject": "revert(p4): a press that opens something asks its focus after the click (583edd0d7): the pending focus outlives the layout and runs after opens that land later (a subagent chip, a symlinked file, the image viewer), worse than the Back step it fixed; redone in a simpler form (ERNDL-1770)"
+    },
+    {
+      "index": 27,
+      "sha": "d16b92e5",
+      "full_sha": "d16b92e5605cce856db1ed013cb97c3d78ec4d53",
+      "subject": "fix(p4): the shell's startup folders' watch tells its folder's own rename on Linux as gone: ext4 gives a folder made again at once the removed one's inode number, so the identity check took it for the same folder and the watch stayed on the dead one, missing every edit (ERNDL-1770)"
+    },
+    {
+      "index": 28,
+      "sha": "f6dd8040",
+      "full_sha": "f6dd80407e8ce97ec64fb36c38e92b6b5ecd84b5",
+      "subject": "chore(env): build the pi-env daemon with Rust 1.100.1 (#13107)"
+    },
+    {
+      "index": 29,
+      "sha": "1b7d55b9",
+      "full_sha": "1b7d55b99f1995d5dc64970abad9d5047ae874be",
+      "subject": "fix(p4): a tool step's code keeps its lines whole, scrolling sideways in its block"
+    },
+    {
+      "index": 30,
+      "sha": "7ca3db4a",
+      "full_sha": "7ca3db4a465dc4a88434770ae9ac27b2fa682575",
+      "subject": "fix(env): build:daemon runs cargo from daemon/, so rustup takes the pinned toolchain from rust-toolchain.toml there (it used the default toolchain when run from packages/env)"
+    },
+    {
+      "index": 31,
+      "sha": "39d7b790",
+      "full_sha": "39d7b7900adf6911e4a30ca979d256de51674887",
+      "subject": "fix(p4): every built-in open control inside a pane is a link or carries PANE_OPENS: the Terminals pane's rows and New, a thing's Settings face (its way up and \"Edit where it lives\" as links; Share's, Manage's and the plugins' parts' sheet rows marked); the guides say the rule where route.go and sheets are taught (ERNDL-1770)"
+    },
+    {
+      "index": 32,
+      "sha": "a682bff6",
+      "full_sha": "a682bff640b56368ad0d6bde37e89824b39595f4",
+      "subject": "docs(p4): the two new links say how a link goes (the page's one link listener, a history step to its arrival address); comment lines rewrapped to 120; the sheet and Settings-part recipes state the PANE_OPENS rule in place (ERNDL-1770)"
+    },
+    {
+      "index": 33,
+      "sha": "256bda3d",
+      "full_sha": "256bda3d90fd4ad11b3cd109fdeda638d6504f36",
+      "subject": "feat(p4): the Files text viewer colors a file in the language its name says"
+    },
+    {
+      "index": 34,
+      "sha": "8c7aea3f",
+      "full_sha": "8c7aea3f5290311dfbaad53a4eef1dd858b6af96",
+      "subject": "docs(p4): the Files viewers' row points at ERNDL-1659 for what remains; the steps view's, code mode's and built-in cards' bullets and testing.md's Driving it rewrapped"
+    },
+    {
+      "index": 35,
+      "sha": "5d5ea25a",
+      "full_sha": "5d5ea25ae314b0230218c20dfd1f62057456d14e",
+      "subject": "fix(p4): code colors keep a selection in a line past Shiki's limit, and color another window in the shared time"
+    },
+    {
+      "index": 36,
+      "sha": "283c5a03",
+      "full_sha": "283c5a038b7dfcc63ba010133b1cec18f231f7e6",
+      "subject": "fix(p4): live resize of the macOS app no longer restyles the whole page each frame"
+    },
+    {
+      "index": 37,
+      "sha": "e430e809",
+      "full_sha": "e430e8099f6ec41e6572ff51a106481243de3481",
+      "subject": "fix(p4): a refused Sign in again of a model provider says why inside its sheet (page audit)"
+    },
+    {
+      "index": 38,
+      "sha": "e28a2d78",
+      "full_sha": "e28a2d785e31633b70dcef9ff00fba0af9d2168b",
+      "subject": "fix(p4): the files mutation for a relative tool path names spot.ts's current variable (ERNDL-1783)"
+    },
+    {
+      "index": 39,
+      "sha": "08ea79ea",
+      "full_sha": "08ea79ea6c890e5a049aea65efafd4afd8e3e9d2",
+      "subject": "fix(p4): German for the transcript's failed-load messages"
+    },
+    {
+      "index": 40,
+      "sha": "c0cd79a2",
+      "full_sha": "c0cd79a21a33237d36ccdcc8a1f5ea633c928fd4",
+      "subject": "fix(chord): a second lost worker link within a minute fails the address also when its last holder left in between (ERNDL-1786)"
+    },
+    {
+      "index": 41,
+      "sha": "ce08baac",
+      "full_sha": "ce08baac3655629e0ccc26a4dab2830d2b027c6e",
+      "subject": "docs(p4): testing.md's assert-operands coverage names conditions and fallbacks; shorter misses (ERNDL-1794)"
+    },
+    {
+      "index": 42,
+      "sha": "3b6288d8",
+      "full_sha": "3b6288d8d56ec474adbecdadb2883314bac3b689",
+      "subject": "fix(p4): the model provider linked to Global Radius is named Radius, not Radius models"
+    },
+    {
+      "index": 43,
+      "sha": "1715e57b",
+      "full_sha": "1715e57b937824e8d892d31a32f45ba526b46f9e",
+      "subject": "fix(p4): a shown terminal reconnects across an apply or a restart: the host restarting refuses unavailable, a passing state, not invalid, which the attach loop takes as final (page audit)"
+    },
+    {
+      "index": 44,
+      "sha": "0c67f911",
+      "full_sha": "0c67f9118fade7db71508ac7b15ff258e734a5f2",
+      "subject": "feat(p4): a place's Settings face folds a kind group open in place, no list sheet"
+    },
+    {
+      "index": 45,
+      "sha": "20b4a900",
+      "full_sha": "20b4a900e32671a55b7623c38bbf88a5814cbc14",
+      "subject": "feat(p4): page stand-ins record the frames the page sends, with a gate holding them back (ERNDL-1768 gap: holds)"
+    },
+    {
+      "index": 46,
+      "sha": "e6298af5",
+      "full_sha": "e6298af51b2240ace2d87edd637a10f045be8ca8",
+      "subject": "fix(p4): forwards' followers no longer get every forward again at each machine's connect or switch: an unchanged answer tells nothing, a change only the forwards that changed (page audit)"
+    },
+    {
+      "index": 47,
+      "sha": "42280a84",
+      "full_sha": "42280a84f62d8155dadca6ea3e3c49e2af64c164",
+      "subject": "test(p4): drop the page stand-in cases that refuse a call (memory rule); their fixes are traced in the page audit report"
+    },
+    {
+      "index": 48,
+      "sha": "73180a22",
+      "full_sha": "73180a22aab6da688ef9e6953d225a9293b1c0c6",
+      "subject": "docs(p4): base.md names the frames log as PageStandIns.frames, a member; stand-in-frames' header at 120 columns (ERNDL-1768 review)"
+    },
+    {
+      "index": 49,
+      "sha": "9ef428cf",
+      "full_sha": "9ef428cff73a99357445e19296be508f155f8e39",
+      "subject": "fix(p4): a thing row the reader isn't let in on opens its Settings face too; its \u22ef only where the sheet holds an action"
+    },
+    {
+      "index": 50,
+      "sha": "77bd9026",
+      "full_sha": "77bd9026b6c4e48a8fd57c2167b78c8424746d12",
+      "subject": "fix(p4-mac): the smoke test reads the payload's code from payload-code.txt, without a scan of every file (ERNDL-1089)"
+    }
+  ]
+}

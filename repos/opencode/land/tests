@@ -1,0 +1,40 @@
+# RealRepoBench .land/tests for anomalyco/opencode
+# Covers all 37 TypeScript/Bun workspace packages (~2,025 test files) matching check-test.yml unit (linux).
+ai               packages/ai                           **/*.test.{ts,tsx}               bun test --timeout 30000 --only-failures {file}  ;; cpu=2
+app-src          packages/app                          src/**/*.test.{ts,tsx}           bun test --conditions=browser --only-failures --isolate --preload ../ui/test/solid-jsx.ts --preload ./happydom.ts {files}  ;; cpu=2
+app-browser      packages/app                          test-browser/**/*.test.{ts,tsx}  bun test --conditions=browser --only-failures --preload ../ui/test/solid-jsx.ts --preload ./happydom.ts ./{file}  ;; cpu=2
+cli              packages/cli                          **/*.test.{ts,tsx}               bun test --timeout 30000 --only-failures --parallel=2 --no-isolate {files}  ;; cpu=2
+client           packages/client                       **/*.test.{ts,tsx}               bun test --timeout 5000 {files}
+codemode         packages/codemode                     **/*.test.{ts,tsx}               bun test {files}
+core             packages/core                         **/*.test.{ts,tsx}               bun run script/test.ts {file}  ;; cpu=2
+data-app         packages/data/app                     **/*.test.{ts,tsx}               bun test --conditions=solid --only-failures {files}
+data-core        packages/data/core                    **/*.test.{ts,tsx}               bun test --only-failures {files}
+data-server      packages/data/server                  **/*.test.{ts,tsx}               bun test --only-failures {files}
+desktop          packages/desktop                      **/*.test.{ts,tsx}               bun test --timeout 30000 {files}  ;; cpu=2
+gui-plugins      packages/gui-plugins                  src/**/*.test.{ts,tsx}           bun run script/test.ts {files}  ;; cpu=2
+http-recorder    packages/http-recorder                **/*.test.{ts,tsx}               bun test --timeout 30000 --only-failures {files}
+httpapi-codegen  packages/httpapi-codegen              **/*.test.{ts,tsx}               bun test --timeout 5000 --only-failures {files}
+latex            packages/latex                        **/*.test.{ts,tsx}               bun test --timeout 30000 --only-failures {files}
+locale           packages/locale                       **/*.test.{ts,tsx}               bun test {files}
+merman           packages/merman                       **/*.test.{ts,tsx}               bun test --timeout 30000 --only-failures {files}
+nav-menus        packages/nav-menus                    **/*.test.{ts,tsx}               bun test {files}
+patchmark        packages/patchmark                    **/*.test.{ts,tsx}               bun test --only-failures {files}
+plugin           packages/plugin                       **/*.test.{ts,tsx}               bun test --only-failures {files}
+plugin-browser   packages/plugin-browser               **/*.test.{ts,tsx}               bun test {files}
+plugin-cf        packages/plugins/cloudflare-artifacts **/*.test.{ts,tsx}               bun run ../../core/script/test.ts {files}
+plugin-s3        packages/plugins/s3-artifacts         **/*.test.{ts,tsx}               bun test {files}
+plugin-vercel    packages/plugins/vercel-artifacts     **/*.test.{ts,tsx}               bun test {files}
+protocol         packages/protocol                     **/*.test.{ts,tsx}               bun test --only-failures {files}
+schema           packages/schema                       **/*.test.{ts,tsx}               bun test --only-failures {files}
+script           packages/script                       **/*.test.{ts,tsx}               bun test {files}
+sdk              packages/sdk                          **/*.test.{ts,tsx}               bun run ../core/script/test.ts --timeout=5000 {files}
+server           packages/server                       **/*.test.{ts,tsx}               bun run ../core/script/test.ts {file}  ;; cpu=2
+session-ui       packages/session-ui                   src/**/*.test.{ts,tsx}           bun test --only-failures {files}
+simulation       packages/simulation                   **/*.test.{ts,tsx}               bun test --timeout 30000 --only-failures {files}
+theme            packages/theme                        **/*.test.{ts,tsx}               bun test --timeout 30000 {files}
+tui              packages/tui                          **/*.test.{ts,tsx}               bun test --timeout 30000 --only-failures --parallel=2 --no-isolate {files}  ;; cpu=2
+ui               packages/ui                           src/**/*.test.{ts,tsx}           bun test --only-failures {files}
+util             packages/util                         **/*.test.{ts,tsx}               bun test --only-failures {files}
+svc-legacy       services/legacy                       **/*.test.{ts,tsx}               bun test {files}
+svc-site         services/site                         **/*.test.{ts,tsx}               bun test --only-failures {files}
+svc-update       services/update                       **/*.test.{ts,tsx}               bun test {files}

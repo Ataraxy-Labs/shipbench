@@ -1,0 +1,312 @@
+{
+  "name": "supabase-js",
+  "display_name": "supabase/supabase-js",
+  "upstream_url": "https://github.com/supabase/supabase-js.git",
+  "default_branch": "master",
+  "ecosystem": "TypeScript / Jest + Vitest pnpm + nx monorepo",
+  "upstream_ci_file": ".github/workflows/ci-core.yml",
+  "scope_note": "Runs the 42 offline unit test files on Node 22.24.0: realtime-js (26, Vitest, from ci-core.yml test:ci), supabase-js test/unit (15, Jest, from ci-supabase-js.yml test:coverage), and functions-js FunctionsClient.test.ts (1, Jest). The supabase-js unit tests run after a build of the five sub-SDKs and @supabase/tracing, mirroring nx's ^build dependency. Excluded, because CI runs them only against a live stack: auth-js (`supabase start` CLI and docker-compose GoTrue), postgrest-js (`supabase start` plus the PostgREST v12 docker-compose), storage-js (`supabase start`), the functions-js spec/*.spec.ts relay tests (testcontainers), supabase-js integration/Deno/Bun/Expo/Next/Playwright suites, tsd/tstyche type tests, module-resolution scripts, and the realtime/auth Playwright example e2e.",
+  "base_sha": "fd07c4d9",
+  "commits": [
+    {
+      "index": 1,
+      "sha": "6ede0cbf",
+      "full_sha": "6ede0cbfc8801bee14f61043578d2f3acf7fa831",
+      "subject": "feat(storage): add content-encoding support for uploads (#1949)"
+    },
+    {
+      "index": 2,
+      "sha": "e428dfe1",
+      "full_sha": "e428dfe1a1fcb20ec7c3627e34b6ad5848ff6d23",
+      "subject": "chore(release): version 2.118.0 changelogs (#2766)"
+    },
+    {
+      "index": 3,
+      "sha": "780a2142",
+      "full_sha": "780a21428b177f32b31c0e610ed879da8fe0b069",
+      "subject": "chore(deps): bump cli and drop storage pin (#2765)"
+    },
+    {
+      "index": 4,
+      "sha": "ebed4112",
+      "full_sha": "ebed4112e3c90a71b4147be358bb1e6897a5e355",
+      "subject": "test(postgrest): expect non-null view columns from postgrest-typegen (#2770)"
+    },
+    {
+      "index": 5,
+      "sha": "bb56484b",
+      "full_sha": "bb56484b0ee0edfe0a707a2e721852b5f19c727b",
+      "subject": "feat(postgrest): expose query builder options to .from method - custom fetch per request (#1570)"
+    },
+    {
+      "index": 6,
+      "sha": "fb83b8e7",
+      "full_sha": "fb83b8e7e144b714043a35738b9c945d31b3eef2",
+      "subject": "chore(deps): bump the actions-minor-and-patch group across 1 directory with 5 updates (#2764)"
+    },
+    {
+      "index": 7,
+      "sha": "9a231ef6",
+      "full_sha": "9a231ef664435bf616f4acf3935f43184bf07d3e",
+      "subject": "chore: sync new capability IDs from canonical spec (#2760)"
+    },
+    {
+      "index": 8,
+      "sha": "8181a4d1",
+      "full_sha": "8181a4d1ae01132245e22d7d313d7a157b67ac62",
+      "subject": "chore(deps): bump playwright to 1.64.0 (#2777)"
+    },
+    {
+      "index": 9,
+      "sha": "5adfffef",
+      "full_sha": "5adfffef8aa540eb735196bec0e3ca250cb579a6",
+      "subject": "fix(auth): `deleteUser` miscast empty object to `User` (#2773)"
+    },
+    {
+      "index": 10,
+      "sha": "db8c3a45",
+      "full_sha": "db8c3a450e0652bb6fe55eed842b43fd2920a146",
+      "subject": "fix(storage): `exists` reports invalid JWT or missing bucket as missing file (#2783)"
+    },
+    {
+      "index": 11,
+      "sha": "817c2c14",
+      "full_sha": "817c2c14ac3d80710a3781e37f15b335a84a66a7",
+      "subject": "docs(auth): use social sign-in in OAuth comments (#2784)"
+    },
+    {
+      "index": 12,
+      "sha": "51816da3",
+      "full_sha": "51816da3805daf2aed7393870e34d7e3374edb69",
+      "subject": "chore(deps): bump next in realtime-js example (#2787)"
+    },
+    {
+      "index": 13,
+      "sha": "5c35cd83",
+      "full_sha": "5c35cd830e6e0215936e3983e527ba78344aac36",
+      "subject": "fix(storage): ignore undefined FileOptions during upload (#2789)"
+    },
+    {
+      "index": 14,
+      "sha": "faf6cada",
+      "full_sha": "faf6cadafcb70537adeefe2068253741aa2464df",
+      "subject": "fix(auth): `global` sign out cleared the local session when the server failed to log out (#2786)"
+    },
+    {
+      "index": 15,
+      "sha": "ecab7fb6",
+      "full_sha": "ecab7fb696e331b460205f233c76ef94a2e36c85",
+      "subject": "docs(misc): document SDK compatibility with Platform Services (#2798)"
+    },
+    {
+      "index": 16,
+      "sha": "b65a661e",
+      "full_sha": "b65a661e3604d988f7d99252da33bb9909c83e00",
+      "subject": "feat(realtime): broadcast persistence (#2690)"
+    },
+    {
+      "index": 17,
+      "sha": "d2090f31",
+      "full_sha": "d2090f3101f67f08074b6a1c60affedd0861d54e",
+      "subject": "ci(repo): migrate test configs to supabase cli v3 (#2811)"
+    },
+    {
+      "index": 18,
+      "sha": "0479d9fd",
+      "full_sha": "0479d9fdafb6bc71dc03fb952ea58a8d9a7b9425",
+      "subject": "fix(realtime): include vsn in the unsupported serializer error (#2812)"
+    },
+    {
+      "index": 19,
+      "sha": "39e997a4",
+      "full_sha": "39e997a4e35c8f78d7a29def6e73dfea4b5067e1",
+      "subject": "chore: rename functions.invocation.set_auth_token to auth_token (#2819)"
+    },
+    {
+      "index": 20,
+      "sha": "2d242751",
+      "full_sha": "2d242751523a8181f876ae41ecda690d017a3ee2",
+      "subject": "chore(release): version 2.119.0 changelogs (#2821)"
+    },
+    {
+      "index": 21,
+      "sha": "417f8568",
+      "full_sha": "417f8568c9e6b8bd9852225c23f6d8205eef153b",
+      "subject": "chore(supabase): check test setup prerequisites (#2818)"
+    },
+    {
+      "index": 22,
+      "sha": "0b83a9c1",
+      "full_sha": "0b83a9c1594af9ee4667fcf32bf1f77a1a12f0db",
+      "subject": "chore(ci): wait for NPM to be ready after a release before updating dogfooding repositories (#2822)"
+    },
+    {
+      "index": 23,
+      "sha": "6964595d",
+      "full_sha": "6964595de0298d99e25b658fbe20d8582f98796e",
+      "subject": "fix(supabase): report runtime, platform and framework in X-Client-Info per the header spec (#2837)"
+    },
+    {
+      "index": 24,
+      "sha": "13211d93",
+      "full_sha": "13211d930a144fc4b0852bf0698a58097ed6e963",
+      "subject": "docs(repo): point CLAUDE.md release workflows at publish.yml (#2854)"
+    },
+    {
+      "index": 25,
+      "sha": "f5013780",
+      "full_sha": "f5013780c00ae1796922a103f659ded2e2503c00",
+      "subject": "docs: fix overriden typo in PostgREST type comments (#2832)"
+    },
+    {
+      "index": 26,
+      "sha": "a62754d0",
+      "full_sha": "a62754d03a9865ab965eb7b7f6f443d6e5fc5d20",
+      "subject": "chore(docs): require reasons for @hidden tags (#2846)"
+    },
+    {
+      "index": 27,
+      "sha": "3b8e9242",
+      "full_sha": "3b8e9242d10b9c6515a57721dbf8ed37edfb517a",
+      "subject": "docs(auth): align MFA recovery code reference with feature availability (#2852)"
+    },
+    {
+      "index": 28,
+      "sha": "54025471",
+      "full_sha": "54025471750a5d3d78cbfbef6af052f4e5f69f98",
+      "subject": "ci(storage): reserve Supabase ports before starting test infrastructure (#2873)"
+    },
+    {
+      "index": 29,
+      "sha": "93ef33bb",
+      "full_sha": "93ef33bbe0bb8c184da1c99a4e22fce622d3b2ad",
+      "subject": "docs: point agents to the SDK engineering principles (#2872)"
+    },
+    {
+      "index": 30,
+      "sha": "56f43601",
+      "full_sha": "56f43601c113eae8b675312b5cee952ebe58b99c",
+      "subject": "chore(release): version 2.119.1 changelogs (#2874)"
+    },
+    {
+      "index": 31,
+      "sha": "35ae9216",
+      "full_sha": "35ae9216f3ebb3f7ec8c435b87298322b27c60c4",
+      "subject": "ci(ci): wait for npm tarballs before dispatching dogfood (#2875)"
+    },
+    {
+      "index": 32,
+      "sha": "02d2e8f1",
+      "full_sha": "02d2e8f12079955a28901d95e8513846d01a3c3e",
+      "subject": "fix(storage): validate object request URL boundaries (#2878)"
+    },
+    {
+      "index": 33,
+      "sha": "840843d4",
+      "full_sha": "840843d4ccd2b96f24fb218898bb90f80ad8b968",
+      "subject": "chore(release): version 2.119.2 changelogs (#2881)"
+    },
+    {
+      "index": 34,
+      "sha": "ad56f218",
+      "full_sha": "ad56f218480c05a4f4eadbd4766359f047b827ae",
+      "subject": "chore(storage): drop update_namespace_properties from compliance (#2910)"
+    },
+    {
+      "index": 35,
+      "sha": "524555b4",
+      "full_sha": "524555b4779d390ec740d69b5835a04223fa6b21",
+      "subject": "docs: fix broken heading anchors in README and CONTRIBUTING (#2914)"
+    },
+    {
+      "index": 36,
+      "sha": "f39eb723",
+      "full_sha": "f39eb7232ac7b2ff7f85cc9d5b0ff250e41147af",
+      "subject": "fix(auth): add missing colon to Resources line in SIWS message (#2790)"
+    },
+    {
+      "index": 37,
+      "sha": "38c7403e",
+      "full_sha": "38c7403e4cac721f67b564583130fa2277f65724",
+      "subject": "feat(supabase): add global.clientInfo to append parameters to X-Client-Info (#2887)"
+    },
+    {
+      "index": 38,
+      "sha": "22848dea",
+      "full_sha": "22848dea377ce413ac00a249ad97e218a1ef68b6",
+      "subject": "docs(misc): add cross-links to auth and postgrest reference docs (#2879)"
+    },
+    {
+      "index": 39,
+      "sha": "724276dc",
+      "full_sha": "724276dc636ba59be030f78fce106700918f5291",
+      "subject": "docs(misc): fix typos in Supabase Service Compatibility sections (#2800)"
+    },
+    {
+      "index": 40,
+      "sha": "6bb0d7ca",
+      "full_sha": "6bb0d7ca723703000aaf61bdba53037933fbe678",
+      "subject": "docs(auth): pass userId in the admin listFactors example (#2903)"
+    },
+    {
+      "index": 41,
+      "sha": "4e92d78a",
+      "full_sha": "4e92d78a5a56a081503ab9a656bac00df2455b8e",
+      "subject": "docs(repo): fix npm badge URL in README and Node.js requirement in CONTRIBUTING (#2925)"
+    },
+    {
+      "index": 42,
+      "sha": "164e009e",
+      "full_sha": "164e009e40f1a3e9293ca49af495ed4831e85360",
+      "subject": "chore(storage): drop rename_table and register_table from compliance (#2912)"
+    },
+    {
+      "index": 43,
+      "sha": "475cda6a",
+      "full_sha": "475cda6a2d1ed309418afdb5eecdace21082f09d",
+      "subject": "chore(release): version 2.120.0 changelogs (#2932)"
+    },
+    {
+      "index": 44,
+      "sha": "5ef551a4",
+      "full_sha": "5ef551a40407c16cb0005f4b2489b0d51e87b360",
+      "subject": "fix(realtime): forward an explicit send() timeout of 0 (#2869)"
+    },
+    {
+      "index": 45,
+      "sha": "11831cf7",
+      "full_sha": "11831cf723b4908439bfa1a6491b04ac39176da3",
+      "subject": "chore(ci): add filtering logic in changelog (#2933)"
+    },
+    {
+      "index": 46,
+      "sha": "4804bc06",
+      "full_sha": "4804bc062079f6e39e867beb63820ad8a6257bcf",
+      "subject": "docs(auth): correct deleteFactor claim that it signs the user out (#2939)"
+    },
+    {
+      "index": 47,
+      "sha": "a50f6002",
+      "full_sha": "a50f6002d96c157d54738e5c4e1bfc71c2a4c834",
+      "subject": "test(postgrest): expect non-null counts and constants from postgrest-typegen (#2997)"
+    },
+    {
+      "index": 48,
+      "sha": "55f0ccbc",
+      "full_sha": "55f0ccbcc6053ef2f53b129ff11d5a50e810ea26",
+      "subject": "fix(supabase): request gzip responses on Cloudflare Workers (#3072)"
+    },
+    {
+      "index": 49,
+      "sha": "90df05ed",
+      "full_sha": "90df05ed27634f6eb8d66ea24f3fdafe09558fa0",
+      "subject": "fix(postgrest): replace earlier preferences in maxAffected (#2844)"
+    },
+    {
+      "index": 50,
+      "sha": "2a9ce6a5",
+      "full_sha": "2a9ce6a5ff114c4e05fe6da4544bdf4c494e8813",
+      "subject": "fix(auth): return AuthInvalidJwtError when a JWT header or payload is not valid JSON (#3075)"
+    }
+  ]
+}

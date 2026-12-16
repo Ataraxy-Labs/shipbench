@@ -1,0 +1,14 @@
+# RealRepoBench .land/tests for openai/openai-node
+# Mirrors the handwritten half of ci.yml `test` (`./scripts/test` -> `vitest run --config vitest.config.mts`) on node 24.
+# vitest.config.mts aliases openai / openai/* to src/, so there is no build gate. Its globalSetup
+# (scripts/setup-test-fixtures.ts) transpiles src/ into node_modules/.test-fixtures-* for the fresh-process tests;
+# that runs inside every unit, as it does once per CI run.
+# Include tests/**/*.test.ts minus scripts/generated-test-patterns.json (tests/api-resources, index.test.ts,
+# stringifyQuery.test.ts, backwards-compat-resource-exports.test.ts) and tests/live; vitest itself applies those
+# excludes, so the glob is cut to the directories/files that hold handwritten tests; the three root-level jest files
+# matched by tests/*.test.ts are no-op units under --passWithNoTests.
+vitest-lib       .  tests/lib/**/*.test.ts                      sh .land/run-vitest.sh {file}
+vitest-helpers   .  tests/{helpers,internal,auth,qs,core,streaming,_vendor}/**/*.test.ts  sh .land/run-vitest.sh {file}
+vitest-root      .  tests/*.test.ts  sh .land/run-vitest.sh --exclude '**/mock-launcher.test.ts' --exclude '**/tsc-multi-*.test.ts' --passWithNoTests {file}
+# The jest "generated" suite needs a Steady mock server on 127.0.0.1:4010 (./scripts/mock --daemon); only its two
+# files that never talk to it run here, one unit each, with --runInBand as scripts/test passes.

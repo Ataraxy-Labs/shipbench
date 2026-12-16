@@ -1,0 +1,312 @@
+{
+  "name": "pino",
+  "display_name": "pinojs/pino",
+  "upstream_url": "https://github.com/pinojs/pino.git",
+  "default_branch": "main",
+  "ecosystem": "JavaScript / node:test",
+  "upstream_ci_file": ".github/workflows/ci.yml",
+  "scope_note": "Mirrors ci.yml's `borp` unit test suite across all 56 native `node --test` files in test/**/*.test.js on Node 24 with zero build step (only test/transport/bundlers-support.test.js transpiles its single TS fixture inline). Excludes eslint, tsc/tstyche type tests, and browser airtap.",
+  "base_sha": "dc483315",
+  "commits": [
+    {
+      "index": 1,
+      "sha": "40cc80c4",
+      "full_sha": "40cc80c4f59ae8695a5d25073d032895888ce299",
+      "subject": "chore: update license (#2375)"
+    },
+    {
+      "index": 2,
+      "sha": "dd0d2de4",
+      "full_sha": "dd0d2de4a5f5895de8d1ec8c0a27ec4df980c296",
+      "subject": "fix: add named `default` export (#2421)"
+    },
+    {
+      "index": 3,
+      "sha": "eac18013",
+      "full_sha": "eac18013e875c1c0c9287cc975c9746782087300",
+      "subject": "Update contrib doc (#2424)"
+    },
+    {
+      "index": 4,
+      "sha": "7b30138d",
+      "full_sha": "7b30138d79435d6ce92497a222fca5121fc1f5cb",
+      "subject": "docs: use @hono/structured-logger for Pino with Hono (#2425)"
+    },
+    {
+      "index": 5,
+      "sha": "3f86de9d",
+      "full_sha": "3f86de9d92b9bf1621af830896b7657c2e7f224e",
+      "subject": "chore(deps): remove `pre-commit` (#2423)"
+    },
+    {
+      "index": 6,
+      "sha": "a9bc0144",
+      "full_sha": "a9bc0144684377405290494ff492853b52aafa23",
+      "subject": "build(deps): bump actions/github-script from 8 to 9 (#2427)"
+    },
+    {
+      "index": 7,
+      "sha": "a84f8018",
+      "full_sha": "a84f8018db62de628acdf0ba09d9e7cb920bbb4c",
+      "subject": "build(deps-dev): bump eslint-plugin-promise from 6.6.0 to 7.3.0 (#2428)"
+    },
+    {
+      "index": 8,
+      "sha": "5a236d74",
+      "full_sha": "5a236d74a0861bba84eb69fdcea2e0e2b87653b2",
+      "subject": "build(deps-dev): bump tstyche from 6.2.0 to 7.1.0 (#2429)"
+    },
+    {
+      "index": 9,
+      "sha": "18d0e35d",
+      "full_sha": "18d0e35deb3ca25281520587438d116b3f0270c0",
+      "subject": "test: fix flaky transport config test (#2434)"
+    },
+    {
+      "index": 10,
+      "sha": "0185bd64",
+      "full_sha": "0185bd644159b8135ae1401b37b13ac999cd0646",
+      "subject": "chore: upgrade typescript to v6.0.2 (#2419)"
+    },
+    {
+      "index": 11,
+      "sha": "ff0dc5c6",
+      "full_sha": "ff0dc5c6cd5f18611e8d588e3c528ce703792fea",
+      "subject": "docs: fix typo \"compatability\" \u2192 \"compatibility\" in README (#2435)"
+    },
+    {
+      "index": 12,
+      "sha": "0a10b332",
+      "full_sha": "0a10b332fdc4dc85ea17bddab796ec62425077da",
+      "subject": "docs: warn against untrusted top-level log keys (#2450)"
+    },
+    {
+      "index": 13,
+      "sha": "c4d39d44",
+      "full_sha": "c4d39d4416a9bc45d7d285878a22d0f9d8d1b890",
+      "subject": "test(transport): keep event loop alive while awaiting async flush (#2470)"
+    },
+    {
+      "index": 14,
+      "sha": "7b2fee87",
+      "full_sha": "7b2fee8700cb4ecab0d55dbe831d60b60fc16929",
+      "subject": "docs: clarify Node.js version support policy in LTS doc (#2472)"
+    },
+    {
+      "index": 15,
+      "sha": "ea99eee0",
+      "full_sha": "ea99eee063c783964f51bf3ac2c2c2815263056e",
+      "subject": "fix: honor per-target level filter on single-element `targets` array (#2432)"
+    },
+    {
+      "index": 16,
+      "sha": "98d8fa4d",
+      "full_sha": "98d8fa4d95f1c759eb0dd6e4aca496a0eee31e25",
+      "subject": "fix(multistream): resolve string level labels in write() (#2474)"
+    },
+    {
+      "index": 17,
+      "sha": "44f983e0",
+      "full_sha": "44f983e0a52b9867298520246d87da4b21099fa7",
+      "subject": "fix: escape child binding keys (#2452)"
+    },
+    {
+      "index": 18,
+      "sha": "cefb92aa",
+      "full_sha": "cefb92aa955911399f95c20f6d6b6b4960141a92",
+      "subject": "docs: clarify stringification limits (#2475)"
+    },
+    {
+      "index": 19,
+      "sha": "d514a8a1",
+      "full_sha": "d514a8a1119fd4fa1d55d80022336c1329f9b292",
+      "subject": "fix: add setBindings to the browser logger (#2471)"
+    },
+    {
+      "index": 20,
+      "sha": "26e12a9f",
+      "full_sha": "26e12a9f84dbaf703c16db32306533fa09e3644d",
+      "subject": "build(deps): bump actions/setup-node from 6 to 7 (#2486)"
+    },
+    {
+      "index": 21,
+      "sha": "11c821c6",
+      "full_sha": "11c821c61f0df3140bd64b8326a9ec8680571c4d",
+      "subject": "build(deps-dev): bump through2 from 4.0.2 to 5.0.10 (#2488)"
+    },
+    {
+      "index": 22,
+      "sha": "48e5a6eb",
+      "full_sha": "48e5a6eb1589e38afd281ac902a39f366ab3b670",
+      "subject": "build(deps-dev): bump bole from 5.0.29 to 6.0.7 (#2489)"
+    },
+    {
+      "index": 23,
+      "sha": "f7ce274d",
+      "full_sha": "f7ce274dea907f62424bf4269f87b8900dc6cf9d",
+      "subject": "build(deps-dev): bump eslint-plugin-n from 17.23.2 to 18.2.2 (#2492)"
+    },
+    {
+      "index": 24,
+      "sha": "eff2b30e",
+      "full_sha": "eff2b30ea52cb73ec683541972ae57b331626bdf",
+      "subject": "build(deps): bump actions/checkout from 6.0.2 to 7.0.1 (#2485)"
+    },
+    {
+      "index": 25,
+      "sha": "e25dbbb6",
+      "full_sha": "e25dbbb65922aab8f4128abec08075e5d86900ed",
+      "subject": "fix: build the serializer and stringifier maps without Object.prototype (#2457)"
+    },
+    {
+      "index": 26,
+      "sha": "ab18ad9c",
+      "full_sha": "ab18ad9c32fa41ba04390f63b4a53e802ae829fb",
+      "subject": "fix: build the redaction shape without Object.prototype (#2495)"
+    },
+    {
+      "index": 27,
+      "sha": "e63966d0",
+      "full_sha": "e63966d01126d4c7d0d5d2f0783ddc7a5fd52451",
+      "subject": "ci: add Node.js 26 to test matrix (#2480)"
+    },
+    {
+      "index": 28,
+      "sha": "b394c2c1",
+      "full_sha": "b394c2c16ac6a8919cd33d7f5684a01baca1096f",
+      "subject": "fix(multistream): fix clone add crash and missing end/remove methods (#2493)"
+    },
+    {
+      "index": 29,
+      "sha": "2ffe576a",
+      "full_sha": "2ffe576ab7f3a48d80bd59b6177b790c53840606",
+      "subject": "ci: check pull requests target main (#2500)"
+    },
+    {
+      "index": 30,
+      "sha": "6f5af07f",
+      "full_sha": "6f5af07f122a74044afb50b208491b79255a0ef2",
+      "subject": "build(deps-dev): bump docsify-cli from 4.4.4 to 5.0.0 (#2513)"
+    },
+    {
+      "index": 31,
+      "sha": "5aa62305",
+      "full_sha": "5aa62305c57709ebd6f6b7c328e8830eeb29b297",
+      "subject": "build(deps-dev): bump eslint-plugin-n from 18.2.2 to 18.3.0 (#2515)"
+    },
+    {
+      "index": 32,
+      "sha": "af2fe10c",
+      "full_sha": "af2fe10c73182d63310c61393ecd7ed4031ad1d7",
+      "subject": "Delete .github/dependabot.yml (#2517)"
+    },
+    {
+      "index": 33,
+      "sha": "1de1212b",
+      "full_sha": "1de1212b31f569c50bb14ca11e13a8f8bb2b2407",
+      "subject": "docs: document the APIs that are unavailable in the browser (#2521)"
+    },
+    {
+      "index": 34,
+      "sha": "b557f727",
+      "full_sha": "b557f727237ddc4c246b1798c543c35f7bf21ac1",
+      "subject": "ci: pin lock-threads to upstream v6.0.2 to fix token validation failure (#2525)"
+    },
+    {
+      "index": 35,
+      "sha": "6c71bc98",
+      "full_sha": "6c71bc98ff17dfb7b12de18c6b48cd465acfa6fc",
+      "subject": "Add bindings method to browser logger (#2504)"
+    },
+    {
+      "index": 36,
+      "sha": "6429c14b",
+      "full_sha": "6429c14b02ca0253a3a961cfc34ab96790d504f7",
+      "subject": "docs: Note that serializers run on child bindings at creation time (#2518)"
+    },
+    {
+      "index": 37,
+      "sha": "6ba157b1",
+      "full_sha": "6ba157b1a6727399f9dc01a584d2e08d5094ea57",
+      "subject": "docs: fix the pino-pretty flush explanation after thread-stream#198 (#2524)"
+    },
+    {
+      "index": 38,
+      "sha": "b29dbe97",
+      "full_sha": "b29dbe97820630e7128e464c50263b427965ec99",
+      "subject": "Bumped v10.4.0"
+    },
+    {
+      "index": 39,
+      "sha": "874dd08c",
+      "full_sha": "874dd08c19200aa591400e049e00c6b2e0436748",
+      "subject": "fix: do not crash on process.exit when destination stream is unready (#2326) (#2549)"
+    },
+    {
+      "index": 40,
+      "sha": "01b320a1",
+      "full_sha": "01b320a1d26f109094b0352418a7455c0cf3ed15",
+      "subject": "docs: add Next.js setup and pino-pretty warning to bundling guide (#2536)"
+    },
+    {
+      "index": 41,
+      "sha": "259e80e4",
+      "full_sha": "259e80e4ac5f285ea2edb872f2a1ace97ea2d013",
+      "subject": "docs(types): mark removed safe and levelVal options as having no effect (#2552)"
+    },
+    {
+      "index": 42,
+      "sha": "ba0849c7",
+      "full_sha": "ba0849c7460fd9fd831696e203d6f62ef2e5e3e2",
+      "subject": "fix(types): export namespace types hidden by named default export (#2532)"
+    },
+    {
+      "index": 43,
+      "sha": "8d6927c2",
+      "full_sha": "8d6927c29777882516339d9ccd509869ca3f295e",
+      "subject": "fix: omit msg when it serializes to undefined (#2548)"
+    },
+    {
+      "index": 44,
+      "sha": "211c61a8",
+      "full_sha": "211c61a84eb15fcca4e383696ff3dd7c51c1c1f4",
+      "subject": "perf: skip format() when there are no format arguments (#2557)"
+    },
+    {
+      "index": 45,
+      "sha": "ad9e3f85",
+      "full_sha": "ad9e3f85e464c857a91866a7953f588611f6d4a0",
+      "subject": "fix(multistream): guard stream.end() and support dedupe at level 0 (#2559)"
+    },
+    {
+      "index": 46,
+      "sha": "a9393934",
+      "full_sha": "a93939344ab976d49fd66d42ca461dafdbd3cd69",
+      "subject": "fix(browser): support custom levels with numeric value 0 in setLevel and isLevelEnabled (#2560)"
+    },
+    {
+      "index": 47,
+      "sha": "3fc33816",
+      "full_sha": "3fc33816592ed423e6d9bb889666f1447ce14daf",
+      "subject": "fix(child): support numeric level 0 and null-prototype options (#2561)"
+    },
+    {
+      "index": 48,
+      "sha": "b5fac264",
+      "full_sha": "b5fac264351ca662b0961becc657743a23feb0c4",
+      "subject": "docs: update pino-telegram-webhook in transports (#2546)"
+    },
+    {
+      "index": 49,
+      "sha": "e63c31af",
+      "full_sha": "e63c31af2ea4ff839ea4d31d18f657dc6d2c318c",
+      "subject": "fix: avoid source-map parsing in caller() and skip when no transport is configured (#2567)"
+    },
+    {
+      "index": 50,
+      "sha": "8faeddc5",
+      "full_sha": "8faeddc588a19343ddd4e901c99de6809d5d4dab",
+      "subject": "fix(child): give a child redactor the safe stringifier (#2507)"
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+# RealRepoBench .land/tests for Effect-TS/effect (v4 monorepo on main)
+# All lines run the root vitest.config.ts, which routes each file to its owning project
+# (effect, effect-isolated, @effect/* packages, examples/ui). Package exports and tsconfig paths
+# resolve to src/*.ts, so no build step is needed.
+# Not covered: *.integration.test.ts (Docker testcontainers: pg, mysql2, mssql, libsql, DNS; excluded by
+# vitest.config.ts unless EFFECT_INTEGRATION_TESTS=1; the few that match a glob below are no-op units),
+# test/cluster-integration (Docker), platform-bun/platform-deno and sql-sqlite-bun-only paths, tools/bundle (excluded upstream).
+effect           .  packages/effect/test/**/*.test.{ts,tsx}                                ./node_modules/.bin/vitest run --testTimeout 30000 {file}  ;; cpu=2
+ai-chat          .  packages/{ai,chat}/*/test/**/*.test.{ts,tsx}                            ./node_modules/.bin/vitest run {file}
+atom             .  packages/atom/*/test/**/*.test.{ts,tsx}                                 ./node_modules/.bin/vitest run {file}
+platform         .  packages/platform/{browser,cloudflare,node-shared}/test/**/*.test.{ts,tsx}  ./node_modules/.bin/vitest run {file}
+platform-node    .  packages/platform/node/test/{*,cluster/*}.test.{ts,tsx}                 ./node_modules/.bin/vitest run {file}  ;; cpu=2
+sql              .  packages/sql/{client,d1,drizzle,libsql,sqlite-bun,sqlite-do,sqlite-node,sqlite-react-native,sqlite-wasm}/test/**/*.test.{ts,tsx}                                  ./node_modules/.bin/vitest run {file}
+tools            .  packages/tools/{ai-codegen,api-diff,doctest,docgen,graphql-generator,jsdocs,npm-promote,openapi-generator,oxc,utils}/test/**/*.test.{ts,tsx}  ./node_modules/.bin/vitest run {file}
+misc             .  {packages/opentelemetry,packages/vitest}/test/**/*.test.{ts,tsx}         ./node_modules/.bin/vitest run {file}
+scripts          .  scripts/**/*.test.ts                                                    ./node_modules/.bin/vitest run {file}
+ui               .  packages/ui/{devtools,native,opentui}/test/**/*.test.{ts,tsx}           ./node_modules/.bin/vitest run {file}  ;; cpu=2
+examples-ui      .  examples/ui/*/src/**/*.test.ts                                          ./node_modules/.bin/vitest run {file}  ;; cpu=2

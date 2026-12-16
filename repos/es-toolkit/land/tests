@@ -1,0 +1,7 @@
+# RealRepoBench .land/tests for toss/es-toolkit
+# Mirrors ci.yml `test` job (`yarn vitest`) across all 711 independent src/**/*.spec.ts unit specs.
+# Uses /etc/vitest.config.mjs (written in setup.sh) with `server.deps.inline: [/^es-toolkit(\/.*)?$/]` instead of
+# root vitest.config.mts's eager `deps.optimizer.ssr.include: ['es-toolkit', 'es-toolkit/compat']`, so each spec
+# only loads its own direct source module (no upfront pre-bundle of all 700+ src files).
+# Excludes tests/check-dist.spec.ts (packs tarball + runs online npm install), tests/types, benchmarks/, and lint/tsc.
+spec  .  src/**/*.spec.ts  sh -c 'cp /etc/vitest.config.mjs /tmp/vitest.config.mjs && exec ./node_modules/.bin/vitest run --root . --config /tmp/vitest.config.mjs "$1"' _ {file}

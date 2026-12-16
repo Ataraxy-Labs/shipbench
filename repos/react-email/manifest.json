@@ -1,0 +1,312 @@
+{
+  "name": "react-email",
+  "display_name": "resend/react-email",
+  "upstream_url": "https://github.com/resend/react-email.git",
+  "default_branch": "canary",
+  "ecosystem": "TypeScript / Vitest pnpm + turbo monorepo",
+  "upstream_ci_file": ".github/workflows/tests.yml",
+  "scope_note": "Runs 151 Vitest files on Node 24.24.0: packages/react-email (49; CLI, components, tailwind utils), packages/editor `unit` project (60), packages/ui (21), apps/web (10; check-spam is describe.skip upstream), packages/render (9), and the 2 root release-script specs that tests.yml runs explicitly. A single tsdown build of render, react-email and editor stands in for turbo's ^build dependency. Excluded: render and react-email tailwind e2e integration specs, editor's 5 Playwright browser-mode specs, the describe.skip'd create-email spec, the full `pnpm build` (including `next build` of apps/web), and the e2e.yml workflow.",
+  "base_sha": "c901746d",
+  "commits": [
+    {
+      "index": 1,
+      "sha": "2c18e3ed",
+      "full_sha": "2c18e3ed5108a83cf6bda396b5ac1fc169ea6d0d",
+      "subject": "chore(root): bump pnpm to 12.18.0 (#3899)"
+    },
+    {
+      "index": 2,
+      "sha": "ca0e6cbf",
+      "full_sha": "ca0e6cbf7396bbd1fbcb1c0b3624711616c3511c",
+      "subject": "chore(ci): pin workflow images and delay new dependency versions (#3898)"
+    },
+    {
+      "index": 3,
+      "sha": "a5e19fdb",
+      "full_sha": "a5e19fdb6c221142880b2bf3e7bbbd4ac60b343e",
+      "subject": "chore(ci): split the release job so the npm token never runs dependency code (#3900)"
+    },
+    {
+      "index": 4,
+      "sha": "071b65a0",
+      "full_sha": "071b65a08e6940a74f7ada0660d90d4d80c33777",
+      "subject": "chore(root): version packages (#3894)"
+    },
+    {
+      "index": 5,
+      "sha": "494c43fd",
+      "full_sha": "494c43fdb700189f71ff9cf635506b11b8fc643b",
+      "subject": "chore(ci): pin the build and publish job images (#3902)"
+    },
+    {
+      "index": 6,
+      "sha": "c2b937f6",
+      "full_sha": "c2b937f66dd2d68222f9d17046c0d3d01b1fba89",
+      "subject": "fix(react-email): nested CSS from <Tailwind> variants makes Gmail drop the whole <style> (#3901)"
+    },
+    {
+      "index": 7,
+      "sha": "bd2ca021",
+      "full_sha": "bd2ca021c506ce64c0c12978879815914c450a06",
+      "subject": "fix(react-email): convert border radius and max width to px in pixelBasedPreset (#3846)"
+    },
+    {
+      "index": 8,
+      "sha": "1c0a117c",
+      "full_sha": "1c0a117c6e9153c716d3648892cb3faff6202632",
+      "subject": "fix(editor): add uppercase mark to inspector text panel (#3850)"
+    },
+    {
+      "index": 9,
+      "sha": "a9123f31",
+      "full_sha": "a9123f315e3fb32bfc7e906c9fce43c49809a7a7",
+      "subject": "fix(editor): keep bubble menu styles in production builds (#3905)"
+    },
+    {
+      "index": 10,
+      "sha": "7d275555",
+      "full_sha": "7d27555545ce493f961511662602f7b75464acfa",
+      "subject": "chore(root): version packages (#3903)"
+    },
+    {
+      "index": 11,
+      "sha": "bd19ba3c",
+      "full_sha": "bd19ba3c6bf5b0f955f9c864611f924133bdcf34",
+      "subject": "chore(root): improving AI contribution guidelines (#3906)"
+    },
+    {
+      "index": 12,
+      "sha": "f27d9e20",
+      "full_sha": "f27d9e20825233cf7152053590b8dbd9bcf848ad",
+      "subject": "chore(root): simplify external contributor section in AGENTS.md (#3908)"
+    },
+    {
+      "index": 13,
+      "sha": "a560d38b",
+      "full_sha": "a560d38bc90d8494e6a9ebdee90358edbb91d70c",
+      "subject": "fix(react-email): email export overwrites templates with the same filename across build batches (#3910)"
+    },
+    {
+      "index": 14,
+      "sha": "b56d7abe",
+      "full_sha": "b56d7abe7efd0edde8ff0aac9fec2c441a8279a9",
+      "subject": "chore(root): version packages (#3915)"
+    },
+    {
+      "index": 15,
+      "sha": "63a03dce",
+      "full_sha": "63a03dce3e78f40ea424212f9cd0fa501f125c0c",
+      "subject": "chore(create-email): replace ora with picospinner (#3891)"
+    },
+    {
+      "index": 16,
+      "sha": "07931a7c",
+      "full_sha": "07931a7c3aa3b63efec9ef74f417f344273b9b2c",
+      "subject": "chore(react-email): remove glob dependency and update export logic (#3887)"
+    },
+    {
+      "index": 17,
+      "sha": "f8849fdf",
+      "full_sha": "f8849fdf57640b11628b84a5a0841d37a3f88f2b",
+      "subject": "chore(docs): link to eusend in the eusend setup step (#3914)"
+    },
+    {
+      "index": 18,
+      "sha": "72fd75e2",
+      "full_sha": "72fd75e27169b18fb202610a78de47e5fe0fe849",
+      "subject": "chore(root): version packages (#3917)"
+    },
+    {
+      "index": 19,
+      "sha": "95301c43",
+      "full_sha": "95301c437f162083d5bcdc027c9694a257771ed7",
+      "subject": "chore(ui): bump next to 16.4.6 (#3918)"
+    },
+    {
+      "index": 20,
+      "sha": "beda35bb",
+      "full_sha": "beda35bb12cad36c202534601591cc98c651c8c9",
+      "subject": "chore(root): version packages (#3919)"
+    },
+    {
+      "index": 21,
+      "sha": "9372b893",
+      "full_sha": "9372b893dd4689462ca7a7a69f731bf83fb36083",
+      "subject": "feat(integrations): add Rasket docs and example (#3927)"
+    },
+    {
+      "index": 22,
+      "sha": "20695c66",
+      "full_sha": "20695c660ac06422ccdf5450d4f8977fb4ea2f87",
+      "subject": "fix(editor): even out nested list item spacing (#3879)"
+    },
+    {
+      "index": 23,
+      "sha": "4d5e4a1e",
+      "full_sha": "4d5e4a1e52fe6c3c6d624dd89ee30945a70d65ca",
+      "subject": "chore(root): version packages (#3934)"
+    },
+    {
+      "index": 24,
+      "sha": "742923e7",
+      "full_sha": "742923e73b0440902d092a956b2a7e60022a05a8",
+      "subject": "fix(button): keep calc and var padding instead of writing 0 (#3930)"
+    },
+    {
+      "index": 25,
+      "sha": "ec221a59",
+      "full_sha": "ec221a599c8c4eaf5e394d1c097a3757d6d8613c",
+      "subject": "fix(heading): keep units and auto in margin shortcut props (#3932)"
+    },
+    {
+      "index": 26,
+      "sha": "e1c0044a",
+      "full_sha": "e1c0044ade09030902730f4bc504ad755fc68ad9",
+      "subject": "chore(root): version packages (#3935)"
+    },
+    {
+      "index": 27,
+      "sha": "f468f95e",
+      "full_sha": "f468f95e531a6facc7064c0a62e46f32d06578d7",
+      "subject": "fix(react-email): export Tailwind templates to an outDir outside the project (#3913)"
+    },
+    {
+      "index": 28,
+      "sha": "e77461cb",
+      "full_sha": "e77461cb89cf3c1a1d72a109214b13b71a3d791d",
+      "subject": "fix(editor): resolve theme font sizes against the parent size (#3938)"
+    },
+    {
+      "index": 29,
+      "sha": "5c5b476e",
+      "full_sha": "5c5b476e2540cae0e5d5cbab432d8c58e1442923",
+      "subject": "chore(root): version packages (#3952)"
+    },
+    {
+      "index": 30,
+      "sha": "16c633f4",
+      "full_sha": "16c633f42235858381b611415d36aa9bd6a4a7aa",
+      "subject": "fix(editor): forward appendTo and options from BubbleMenu.Root (#3956)"
+    },
+    {
+      "index": 31,
+      "sha": "02cbb444",
+      "full_sha": "02cbb444c3a8ba1d338ea20ad82fdfada0852b46",
+      "subject": "chore(root): version packages (#3957)"
+    },
+    {
+      "index": 32,
+      "sha": "2781ba89",
+      "full_sha": "2781ba89467324a3d52d8e8b4f33f938f781b064",
+      "subject": "chore(editor): remove hast-util-from-html dependency (#3922)"
+    },
+    {
+      "index": 33,
+      "sha": "378f75ee",
+      "full_sha": "378f75ee5014a0af88104f5800abc748d6b0dc7c",
+      "subject": "feat(integrations): add Sendora docs and example (#3928)"
+    },
+    {
+      "index": 34,
+      "sha": "5615c4df",
+      "full_sha": "5615c4df277659ba98c18f7f2c44b0a5624b26ed",
+      "subject": "chore(ui): bump next to 16.5.0 (#3964)"
+    },
+    {
+      "index": 35,
+      "sha": "5281e8b5",
+      "full_sha": "5281e8b5af2ba4c887219f20753d3b0897205c8a",
+      "subject": "chore(react-email): add changeset for the next 16.5.0 bump (#3965)"
+    },
+    {
+      "index": 36,
+      "sha": "2c466877",
+      "full_sha": "2c4668778403c8b2f99593a27098d9a415cfc73b",
+      "subject": "chore(root): version packages (#3961)"
+    },
+    {
+      "index": 37,
+      "sha": "19525159",
+      "full_sha": "1952515961956dcb5f9fa5ea7d644459f65e87b9",
+      "subject": "fix(ui): stop flagging relative images as broken in built previews (#3966)"
+    },
+    {
+      "index": 38,
+      "sha": "f1b90ce0",
+      "full_sha": "f1b90ce0fc59800ac7cd8a6c30c417e3a30c406e",
+      "subject": "chore(root): ask for short changeset summaries (#3968)"
+    },
+    {
+      "index": 39,
+      "sha": "49632067",
+      "full_sha": "4963206780b3d747beec86d0c8d4f97fe5187d95",
+      "subject": "fix(text): keep CSS functions intact in the margin shorthand (#3940)"
+    },
+    {
+      "index": 40,
+      "sha": "48e223b8",
+      "full_sha": "48e223b8f86483e3b11a28241039873eef7f045d",
+      "subject": "fix(tailwind): keep nested selector variants out of inline styles (#3945)"
+    },
+    {
+      "index": 41,
+      "sha": "7ca4be4c",
+      "full_sha": "7ca4be4ce38f2e9c8446ad5241772f9c2abe3bc2",
+      "subject": "fix(tailwind): parse nested variant rules that do not start with & (#3948)"
+    },
+    {
+      "index": 42,
+      "sha": "98723e44",
+      "full_sha": "98723e444d47df16583f76a8b48d25044bb0310c",
+      "subject": "fix(tailwind): inline shadow colors with an opacity as a plain rgb() (#3951)"
+    },
+    {
+      "index": 43,
+      "sha": "efafe187",
+      "full_sha": "efafe187e6f8534021e804cff7ffe5cde733ed39",
+      "subject": "fix(tailwind): use a value another class defines instead of the fallback (#3933)"
+    },
+    {
+      "index": 44,
+      "sha": "aa766657",
+      "full_sha": "aa766657850b4c0c7cca8d5d36b5723699a7ccaa",
+      "subject": "fix(tailwind): resolve var(--tw-*) fallbacks in <style> rules (#3954)"
+    },
+    {
+      "index": 45,
+      "sha": "12bc64ce",
+      "full_sha": "12bc64ce8f9b6952708e5015f2441a8df0ba1cac",
+      "subject": "fix(render): leave the <title> out of plain text (#3946)"
+    },
+    {
+      "index": 46,
+      "sha": "da5924f3",
+      "full_sha": "da5924f34a87a3a10fe30e71dab74da26a8d0908",
+      "subject": "fix(hr): apply a custom borderColor to the divider (#3942)"
+    },
+    {
+      "index": 47,
+      "sha": "135f817a",
+      "full_sha": "135f817a820d271ef4ed4e112ebb21b405720afd",
+      "subject": "fix(editor): name Inspector controls (#3959)"
+    },
+    {
+      "index": 48,
+      "sha": "d36b4f47",
+      "full_sha": "d36b4f479df554e60d112bd3a786b50b698d2c6c",
+      "subject": "chore(root): link workspace packages so the version bump can install (#3979)"
+    },
+    {
+      "index": 49,
+      "sha": "bc25053d",
+      "full_sha": "bc25053d1a304a5bb959871c634e04f8d58882fb",
+      "subject": "chore(root): version packages (#3967)"
+    },
+    {
+      "index": 50,
+      "sha": "923ea5c7",
+      "full_sha": "923ea5c71b5b7917027d2ac8cbdbc09d17e88b53",
+      "subject": "chore(deps): bump vite to 7.3.8 (#3980)"
+    }
+  ]
+}

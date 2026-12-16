@@ -1,0 +1,312 @@
+{
+  "name": "fastify",
+  "display_name": "fastify/fastify",
+  "upstream_url": "https://github.com/fastify/fastify.git",
+  "default_branch": "main",
+  "ecosystem": "JavaScript / node:test (borp) single package",
+  "upstream_ci_file": ".github/workflows/ci.yml",
+  "scope_note": "Runs all 201 node:test files matched by .borp.yaml (test/**/*.test.js + test/**/*.test.mjs: core, internals, http-methods, diagnostics-channel, logger, http2, https, esm), matching `npm run unit` in ci.yml's test-unit job on ubuntu with Node 24.24.0. Excludes macOS/Windows and Node 26 matrix legs, tstyche type tests (test/types), the pino-compat matrix, the webpack/esbuild bundler jobs, lint, and the separate integration/alternative-runtime workflows. Caveat: fastify has no lockfile (package-lock=false), so dependency versions float exactly as they do in upstream CI.",
+  "base_sha": "36a67047",
+  "commits": [
+    {
+      "index": 1,
+      "sha": "825d7722",
+      "full_sha": "825d7722e4932a39193729997c76535d0a963b6b",
+      "subject": "docs(request): state that runtime-compiled schemas skip header-name normalization (#7227)"
+    },
+    {
+      "index": 2,
+      "sha": "6de5abed",
+      "full_sha": "6de5abedb24424f0e8fa3612035d212d580f8d90",
+      "subject": "fix: use \"URI Too Long\" as the error label for FST_ERR_MAX_PARAM_LENGTH (#7233)"
+    },
+    {
+      "index": 3,
+      "sha": "eb087582",
+      "full_sha": "eb0875825a3924abc8283cfaaaf8ea7a00cd22a4",
+      "subject": "fix(logger): route all internal log lines through LogController (#7243)"
+    },
+    {
+      "index": 4,
+      "sha": "2ada4bea",
+      "full_sha": "2ada4bea78ebeab3aec075cc3d104c2811bb7823",
+      "subject": "fix: reject a handlerTimeout above the Node.js timer limit (#7217)"
+    },
+    {
+      "index": 5,
+      "sha": "ea4311c9",
+      "full_sha": "ea4311c9988e585abd697bfd21cdfc06972e2048",
+      "subject": "docs(ecosystem): remove deprecated @thecodepace/fastify-http-query (#7259)"
+    },
+    {
+      "index": 6,
+      "sha": "f5757f12",
+      "full_sha": "f5757f12298e95210a3e35d81559961b284ad6f1",
+      "subject": "docs(ecosystem): remove plugins declared for Fastify ^3 or older (#7261)"
+    },
+    {
+      "index": 7,
+      "sha": "485f1d8e",
+      "full_sha": "485f1d8eb2eb315e93bfc433cf92080e1fc380c6",
+      "subject": "docs(ecosystem): remove plugins declared for Fastify ^4 only (#7265)"
+    },
+    {
+      "index": 8,
+      "sha": "a94dc370",
+      "full_sha": "a94dc370a08975eeb41597e4aa7f4202bcf8942c",
+      "subject": "fix: configure the router with the validated boolean router options (#7250)"
+    },
+    {
+      "index": 9,
+      "sha": "3b2e9188",
+      "full_sha": "3b2e91883bbb6f2b1859c3f84464c275cf835e35",
+      "subject": "docs(ecosystem): add validonce"
+    },
+    {
+      "index": 10,
+      "sha": "c38830f1",
+      "full_sha": "c38830f1c658e11d0599ad15cf226f4f7ace7091",
+      "subject": "fix(server): do not crash when the interface list cannot be enumerated (#7270)"
+    },
+    {
+      "index": 11,
+      "sha": "804b8d60",
+      "full_sha": "804b8d601d80aefe844f2a43e020a9c1c7310d7e",
+      "subject": "docs: explain favicon route matching pitfall with dynamic routes (#7106)"
+    },
+    {
+      "index": 12,
+      "sha": "a319fa2d",
+      "full_sha": "a319fa2dfcfa03452a555c621afb867634946b23",
+      "subject": "docs: mention @fastify/autoload in Getting Started (#7077)"
+    },
+    {
+      "index": 13,
+      "sha": "34402707",
+      "full_sha": "34402707b7743e11e58de0c05f03b455ae7cee41",
+      "subject": "fix: key the serialization cache by httpStatus and contentType (#6990)"
+    },
+    {
+      "index": 14,
+      "sha": "9af89077",
+      "full_sha": "9af89077925be67efad88efb2e2171eeceecb465",
+      "subject": "docs: require return reply in async hooks unconditionally (#7271)"
+    },
+    {
+      "index": 15,
+      "sha": "45a7975d",
+      "full_sha": "45a7975dd39237ec7c129564d6dc5248d3422f08",
+      "subject": "docs(ecosystem): remove archived and deleted plugins, update moved repo links (#7301)"
+    },
+    {
+      "index": 16,
+      "sha": "89ec1068",
+      "full_sha": "89ec1068e1a4f4e8442c80456bc317a13c77daa2",
+      "subject": "feat!: move the ajv option to schemaController.validatorOptions (#7273)"
+    },
+    {
+      "index": 17,
+      "sha": "7a9310cd",
+      "full_sha": "7a9310cdc6f231587ed79c2e28b82b198fb80ae5",
+      "subject": "docs(ecosystem): add @paymos/fastify (#7310)"
+    },
+    {
+      "index": 18,
+      "sha": "288dc0d3",
+      "full_sha": "288dc0d3a913822f25d29efe46c10b9a51060dc6",
+      "subject": "docs(ecosystem): add @agentregistrar/fastify-wag (#7314)"
+    },
+    {
+      "index": 19,
+      "sha": "a0bcded7",
+      "full_sha": "a0bcded718ba84d7a1f2191340ba251a98ba5092",
+      "subject": "docs: fix typos in Routes reference (#7311)"
+    },
+    {
+      "index": 20,
+      "sha": "724c9f9b",
+      "full_sha": "724c9f9b05a6edd1c700e2cb771bad0505750b7d",
+      "subject": "fix(content-type): reject malformed parameter sections (#7295)"
+    },
+    {
+      "index": 21,
+      "sha": "558019b1",
+      "full_sha": "558019b1d9748113d46a90a1ecdd72875c6987ec",
+      "subject": "build(deps-dev): Bump autocannon from 8.0.0 to 9.0.0 in the dev-dependencies group (#7289)"
+    },
+    {
+      "index": 22,
+      "sha": "705c3997",
+      "full_sha": "705c39972acafec216f3c534ca5629ca8ab0d528",
+      "subject": "docs: add @ulisesGascon to security team (#7305)"
+    },
+    {
+      "index": 23,
+      "sha": "4d4cf3f7",
+      "full_sha": "4d4cf3f727b90ee323280ace61fb86cbc7ab3159",
+      "subject": "docs: use querystring for validationContext (#7245)"
+    },
+    {
+      "index": 24,
+      "sha": "063db349",
+      "full_sha": "063db349c36f04067e281e4ec79050807ccd6fe4",
+      "subject": "docs: update contributing guide with v5 and v6 branch references (#7313)"
+    },
+    {
+      "index": 25,
+      "sha": "b7e4b84c",
+      "full_sha": "b7e4b84c2da3f90754907ca86f03b5b224214b38",
+      "subject": "docs(typescript): fix broken link to @fastify/swagger type definitions (#7200)"
+    },
+    {
+      "index": 26,
+      "sha": "54af3f2a",
+      "full_sha": "54af3f2ad67ef21a19049837d87d558e00c85c1f",
+      "subject": "Merge commit from fork"
+    },
+    {
+      "index": 27,
+      "sha": "6866f50c",
+      "full_sha": "6866f50c18db58aed40043ae4870076f2581a840",
+      "subject": "Merge commit from fork"
+    },
+    {
+      "index": 28,
+      "sha": "a92dac38",
+      "full_sha": "a92dac38387be27e9bee23108bfaf57738f34e93",
+      "subject": "docs: fix typo in Hooks docs (#7322)"
+    },
+    {
+      "index": 29,
+      "sha": "38053500",
+      "full_sha": "38053500aeeb245ecccbcd8cf2d217353f5c7ceb",
+      "subject": "docs(routes): fix host constraint example domain (#7212)"
+    },
+    {
+      "index": 30,
+      "sha": "21abb157",
+      "full_sha": "21abb157a9c44955255b403cb0f3f195dd6449f0",
+      "subject": "docs(server): document named ranges accepted by trustProxy (#7228)"
+    },
+    {
+      "index": 31,
+      "sha": "ac21a4c8",
+      "full_sha": "ac21a4c86d3cb750571918ba0fc7f852dbf0e478",
+      "subject": "docs(security): clarify that headers forwarded from a Response are trusted (#7286)"
+    },
+    {
+      "index": 32,
+      "sha": "92a68f26",
+      "full_sha": "92a68f2697d453c4e256c95d1f19405f5f7b4d2f",
+      "subject": "test: cover the coalesced body reader paths (#7327)"
+    },
+    {
+      "index": 33,
+      "sha": "7beeccfb",
+      "full_sha": "7beeccfb44f6608aeb21e307e29acbb2a80c8504",
+      "subject": "fix(reply): do not forward hop-by-hop and stale framing headers from a Response (#7287)"
+    },
+    {
+      "index": 34,
+      "sha": "a1aa5e0b",
+      "full_sha": "a1aa5e0b7586fb746a29708ccc196f210de5577d",
+      "subject": "chore(deps): move to the v6 majors of the org dependencies (#7315)"
+    },
+    {
+      "index": 35,
+      "sha": "9132a24c",
+      "full_sha": "9132a24c558607a6b1f555c857265dcd01e486b1",
+      "subject": "Merge commit from fork"
+    },
+    {
+      "index": 36,
+      "sha": "237b5e77",
+      "full_sha": "237b5e77cbffb1f1ff74a32ff03fe135cc6401a9",
+      "subject": "Bumped 6.0.0-alpha.7"
+    },
+    {
+      "index": 37,
+      "sha": "60a02dc6",
+      "full_sha": "60a02dc6f6215cacd232748e1179fff6ac734ac8",
+      "subject": "feat!: move the serializerOpts option to schemaController.serializerOptions (#7299)"
+    },
+    {
+      "index": 38,
+      "sha": "979444f6",
+      "full_sha": "979444f67fc5fc206d9c738e2ab6a3c65c36d56a",
+      "subject": "chore(sponsor): remove cloudways (#7331)"
+    },
+    {
+      "index": 39,
+      "sha": "a0d49ea1",
+      "full_sha": "a0d49ea1329ba3e080ece5da81cbd4545211c1fe",
+      "subject": "docs(request): document that request.url is the raw request target (#7338)"
+    },
+    {
+      "index": 40,
+      "sha": "99693a60",
+      "full_sha": "99693a601e85493b50c6589066de7339f6479942",
+      "subject": "docs(reply): use lowercase link in the writeEarlyHints example (#7359)"
+    },
+    {
+      "index": 41,
+      "sha": "ae078e91",
+      "full_sha": "ae078e91aed15d680bdcf6fa61ec1afd3a0bfb0e",
+      "subject": "perf: cache the normalized media type on first access (#7358)"
+    },
+    {
+      "index": 42,
+      "sha": "4533d76f",
+      "full_sha": "4533d76f7ad4ed619a3c135eea8eb6966cc46f3f",
+      "subject": "perf(route): batch route initialization in one preReady listener (#7357)"
+    },
+    {
+      "index": 43,
+      "sha": "854a500a",
+      "full_sha": "854a500a4c1ff1e525e238566e55682bf59bb069",
+      "subject": "perf: keep route contexts on a single hidden class (#7356)"
+    },
+    {
+      "index": 44,
+      "sha": "21c4f7d9",
+      "full_sha": "21c4f7d9e935e369cb12123f25de1f4bd2b74483",
+      "subject": "perf(request): resolve the host once per hostname lookup (#7365)"
+    },
+    {
+      "index": 45,
+      "sha": "cb07046b",
+      "full_sha": "cb07046b8a75f6ad6708e737e8a5b87b4e9d522d",
+      "subject": "perf(reply): reuse payload byte length for HTTP/2 chunking (#7366)"
+    },
+    {
+      "index": 46,
+      "sha": "e8d54326",
+      "full_sha": "e8d543262a2b56e7e03ce892b31a249a99a6da30",
+      "subject": "docs(server): correct genReqId default (#7312)"
+    },
+    {
+      "index": 47,
+      "sha": "a0df7ee5",
+      "full_sha": "a0df7ee5594d4df507220a3a1ba88c5340607bba",
+      "subject": "docs: use an absolute URL in the style guide link example (#7185)"
+    },
+    {
+      "index": 48,
+      "sha": "4412a34c",
+      "full_sha": "4412a34ce3a0993c2680205fa14c8d85e30c5caa",
+      "subject": "fix(schema): allow `false` as a body content type schema (#7367)"
+    },
+    {
+      "index": 49,
+      "sha": "9b5f08b5",
+      "full_sha": "9b5f08b599a9ac319dbfe20fba30364e207f355f",
+      "subject": "docs(security): list decoded route params used as paths as out of scope (#7324)"
+    },
+    {
+      "index": 50,
+      "sha": "7cd35164",
+      "full_sha": "7cd35164c1fc71eac0f42178a6ef017dde8383f7",
+      "subject": "fix: omit response body for 205 and 304 responses (#7027)"
+    }
+  ]
+}

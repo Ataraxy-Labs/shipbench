@@ -1,0 +1,23 @@
+# RealRepoBench .land/tests for date-fns/date-fns
+# Mirrors node_tests.yaml (`mise //pkgs/core:test/node` -> scripts/test/node.sh) for one Node version: the vitest `main`
+# project (`pnpm vitest run --project main`, every pkgs/core/src/**/test.ts) plus scripts/test/tz.sh, the 15 DST /
+# formatISO / formatRFC3339 scripts that each run under a fixed TZ. Tests import ../index.ts source directly and the
+# @date-fns/tz / @date-fns/utc workspace deps export ./src, so there is no build gate.
+# vitest `main`: one Land unit per function's test.ts.
+main                 pkgs/core  src/**/test.ts  ./node_modules/.bin/vitest run --project main {file}
+# scripts/test/tz.sh: plain `node <file>.ts` assertion scripts (native type stripping), one unit per invocation.
+dst-parseiso-sp      pkgs/core  -  TZ=America/Sao_Paulo NODE_ENV=test node ./test/dst/parseISO/basic.ts
+dst-parseiso-syd     pkgs/core  -  TZ=Australia/Sydney NODE_ENV=test node ./test/dst/parseISO/sydney.ts
+dst-parseiso-samoa   pkgs/core  -  TZ=Pacific/Apia NODE_ENV=test node ./test/dst/parseISO/samoa.ts
+dst-eachday          pkgs/core  -  TZ=Asia/Damascus NODE_ENV=test node ./test/dst/eachDayOfInterval/basic.ts
+dst-addbusinessdays  pkgs/core  -  TZ=America/Santiago NODE_ENV=test node ./test/dst/addBusinessDays/basic.ts
+dst-fds-melbourne    pkgs/core  -  TZ=Australia/Melbourne NODE_ENV=test node ./test/dst/formatDistanceStrict/melbourne.ts
+dst-fds-cairo        pkgs/core  -  TZ=Africa/Cairo NODE_ENV=test node ./test/dst/formatDistanceStrict/cairo.ts
+dst-overlap-sg       pkgs/core  -  TZ=Asia/Singapore NODE_ENV=test node ./test/dst/getOverlappingDaysInIntervals/basic.ts
+dst-overlap-chita    pkgs/core  -  TZ=Asia/Chita NODE_ENV=test node ./test/dst/getOverlappingDaysInIntervals/basic.ts
+formatiso-india      pkgs/core  -  TZ=Asia/Kolkata NODE_ENV=test node ./test/formatISO/india.ts
+rfc3339-india        pkgs/core  -  TZ=Asia/Kolkata NODE_ENV=test node ./test/formatRFC3339/india.ts
+rfc3339-stjohns      pkgs/core  -  TZ=America/St_Johns NODE_ENV=test node ./test/formatRFC3339/newfoundland.ts
+rfc3339-eucla        pkgs/core  -  TZ=Australia/Eucla NODE_ENV=test node ./test/formatRFC3339/australia.ts
+rfc3339-chatham      pkgs/core  -  TZ=Pacific/Chatham NODE_ENV=test node ./test/formatRFC3339/newzealand.ts
+rfc3339-warsaw       pkgs/core  -  TZ=Europe/Warsaw NODE_ENV=test node ./test/formatRFC3339/poland.ts

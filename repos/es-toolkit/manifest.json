@@ -1,0 +1,312 @@
+{
+  "name": "es-toolkit",
+  "display_name": "toss/es-toolkit",
+  "upstream_url": "https://github.com/toss/es-toolkit.git",
+  "default_branch": "main",
+  "ecosystem": "TypeScript / Vitest (Yarn 4) single package",
+  "upstream_ci_file": ".github/workflows/ci.yml",
+  "scope_note": "Runs all 711 independent Vitest unit specs under src/**/*.spec.ts (404 core + 307 compat) directly against TS source on Node 24.13.0 (matching .nvmrc and ci.yml's `test` job). Uses a minimal /etc/vitest.config.mjs with `server.deps.inline: [/^es-toolkit(\\/.*)?$/]` instead of root vitest.config.mts's eager `deps.optimizer.ssr.include` so each spec loads only its own source module without pre-bundling all 700+ files upfront. Excludes tests/check-dist.spec.ts (packs tarball and runs online npm install), tests/types (separate type-tests.yml), benchmarks/, oxlint/oxfmt/tsc, and compat-node6.",
+  "base_sha": "c04a0fbd",
+  "commits": [
+    {
+      "index": 1,
+      "sha": "4fb8c4e1",
+      "full_sha": "4fb8c4e1e89c9009b887e5d917d65e42a9a16626",
+      "subject": "test[check-dist]: fix entrypoint list and verify the packed tarball end-to-end (#2182)"
+    },
+    {
+      "index": 2,
+      "sha": "61e8bb79",
+      "full_sha": "61e8bb79d11a38c0c886b978d973409caf4ab677",
+      "subject": "docs(compat): fix incorrect example outputs in random, keysIn, setWith, and curryRight (#2183)"
+    },
+    {
+      "index": 3,
+      "sha": "261f0131",
+      "full_sha": "261f01319fdbe7b4d8874b1c1e68ed1751620855",
+      "subject": "chore: replace ESLint with oxlint (#2189)"
+    },
+    {
+      "index": 4,
+      "sha": "c9869576",
+      "full_sha": "c9869576446361e0f7be870fdcd9b5439ee38491",
+      "subject": "chore: forbid circular imports with import/no-cycle (#2190)"
+    },
+    {
+      "index": 5,
+      "sha": "93d507b1",
+      "full_sha": "93d507b1783e6ef1eb7f5487c2031ed1f0124c60",
+      "subject": "test: update bundle size snapshots (#2191)"
+    },
+    {
+      "index": 6,
+      "sha": "728a6266",
+      "full_sha": "728a62667f87fee8bd4b18a9085bfc7d8a67d9c4",
+      "subject": "fix[serialize]: remove circular module dependencies (#2187)"
+    },
+    {
+      "index": 7,
+      "sha": "91156c4e",
+      "full_sha": "91156c4ea1f293a4322e4f031dc1e22a3d4fb479",
+      "subject": "fix[isError]: match lodash for DOMException and error-like objects (#2188)"
+    },
+    {
+      "index": 8,
+      "sha": "be3ad037",
+      "full_sha": "be3ad0372e1ea760a187b1520aa8da91d6fd3f89",
+      "subject": "test(browser-compat): harvest examples only from exported declarations (#2192)"
+    },
+    {
+      "index": 9,
+      "sha": "1913a762",
+      "full_sha": "1913a7627a2995b095249d6b0b6453b900cdd4bc",
+      "subject": "v1.53.2"
+    },
+    {
+      "index": 10,
+      "sha": "c70e15ea",
+      "full_sha": "c70e15eab45a4b6e34a3c29041ded945266a20d7",
+      "subject": "fix[compat/memoize]: export MemoizedFunction, MapCache, and MapCacheConstructor types (#2194)"
+    },
+    {
+      "index": 11,
+      "sha": "67e18241",
+      "full_sha": "67e1824187753457132a01e8a99877e7ace846ad",
+      "subject": "fix[merge]: check the kind of each source value once (#2197)"
+    },
+    {
+      "index": 12,
+      "sha": "cb812b2a",
+      "full_sha": "cb812b2a7ec15c213f6f318b3370029a0024683e",
+      "subject": "fix(map/set): treat nullish initialValue as a real accumulator (#2196)"
+    },
+    {
+      "index": 13,
+      "sha": "a0f359a3",
+      "full_sha": "a0f359a36c8afb26d1483e9a2b06507d0fe3e8fe",
+      "subject": "chore: keep src loadable by Node.js type stripping (#2202)"
+    },
+    {
+      "index": 14,
+      "sha": "ff8b9c0a",
+      "full_sha": "ff8b9c0aaa21ec7759b59dbd6cc33f7c3b1986c7",
+      "subject": "chore: run benchmarks with mitata on plain Node.js (#2204)"
+    },
+    {
+      "index": 15,
+      "sha": "4d5963eb",
+      "full_sha": "4d5963eb2df129021efdba0de5a3a16bbb3c7bec",
+      "subject": "fix[compat/debounce]: match lodash timing for maxWait, flush and throttle (#2201)"
+    },
+    {
+      "index": 16,
+      "sha": "24e7a7b8",
+      "full_sha": "24e7a7b8cb8035fae1ea2e7b507aab96698a38b9",
+      "subject": "fix(invoke): return undefined when an intermediate path is missing (#2217)"
+    },
+    {
+      "index": 17,
+      "sha": "2241b5ff",
+      "full_sha": "2241b5ff48d98e10fbdd7b213e4c22ed85e5034c",
+      "subject": "docs: align reference section headings across the four languages and fix mismatched examples (#2235)"
+    },
+    {
+      "index": 18,
+      "sha": "7f415e9c",
+      "full_sha": "7f415e9cf9088b4bee560dae73ed5743a0807c40",
+      "subject": "build(deps): bump the github-actions group with 5 updates (#2234)"
+    },
+    {
+      "index": 19,
+      "sha": "1d6247e8",
+      "full_sha": "1d6247e8058ec8a2b52eb317e9da5c097dae3b0c",
+      "subject": "fix(compat/rest): clamp negative and NaN start to 0 (#2200)"
+    },
+    {
+      "index": 20,
+      "sha": "62525d0f",
+      "full_sha": "62525d0f4dba95099ffb2eeccb9dee09a0536d7c",
+      "subject": "fix(compat/keysIn, compat/defaults): match lodash for inherited keys (#2203)"
+    },
+    {
+      "index": 21,
+      "sha": "fc3e87c5",
+      "full_sha": "fc3e87c5f5c0d5f58d35a1a7ffb855821b736611",
+      "subject": "fix[camelCase, kebabCase, snakeCase, pascalCase, words]: build case strings with for loops (#2233)"
+    },
+    {
+      "index": 22,
+      "sha": "48403387",
+      "full_sha": "4840338762ed6b23220b72315243822ddb8bb01e",
+      "subject": "docs: add the missing Examples sections in all languages and fix the uniqBy examples (#2240)"
+    },
+    {
+      "index": 23,
+      "sha": "22ca9074",
+      "full_sha": "22ca90747a6616d053aa34c2c8dd0ee8ed6e1128",
+      "subject": "fix[isJSONValue]: return false for NaN and Infinity (#2241)"
+    },
+    {
+      "index": 24,
+      "sha": "9ff0e67c",
+      "full_sha": "9ff0e67cde2704d980597f0350cb0f4a5d38d33d",
+      "subject": "fix[matchesProperty]: avoid false matches for undefined values (#2220)"
+    },
+    {
+      "index": 25,
+      "sha": "bf3c97c5",
+      "full_sha": "bf3c97c51075aa1a70a8b4b5c8b77a057d87dc02",
+      "subject": "chore: lint reference docs translations against the English pages (#2245)"
+    },
+    {
+      "index": 26,
+      "sha": "c6e9b7c5",
+      "full_sha": "c6e9b7c5f44d6584a15b693169772e709b123bfa",
+      "subject": "fix[before, after]: preserve this context (#2246)"
+    },
+    {
+      "index": 27,
+      "sha": "3fa33c95",
+      "full_sha": "3fa33c95a942b9837f8940487a4ce0055015b09b",
+      "subject": "fix[round]: round decimals as they are written (#2248)"
+    },
+    {
+      "index": 28,
+      "sha": "d9ff20c1",
+      "full_sha": "d9ff20c17ee4e9d66f9bc95a6062f871a59e0d19",
+      "subject": "fix[throttle, compat/debounce, compat/throttle]: fire trailing calls at the end of each window (#2247)"
+    },
+    {
+      "index": 29,
+      "sha": "a3445cd9",
+      "full_sha": "a3445cd9c0d76a149e20389b14e287d1aebfef35",
+      "subject": "docs: forbid reusing mutable state across iterations in CONTRIBUTING.md (#2249)"
+    },
+    {
+      "index": 30,
+      "sha": "dd01f8ff",
+      "full_sha": "dd01f8ff7d944358d7d3869e34fe928670a4661b",
+      "subject": "fix(compat/capitalize): lowercase before capitalizing to match lodash (#2199)"
+    },
+    {
+      "index": 31,
+      "sha": "65a85324",
+      "full_sha": "65a85324d1132fb064e41926df07974344c7d86f",
+      "subject": "docs[debounce, throttle]: add timing diagrams (#2250)"
+    },
+    {
+      "index": 32,
+      "sha": "f85cb30c",
+      "full_sha": "f85cb30c3a3b249b39afcb5343a15a1f3151f87a",
+      "subject": "fix[negate]: preserve this context (#2251)"
+    },
+    {
+      "index": 33,
+      "sha": "294f94fc",
+      "full_sha": "294f94fc88714001b3a3fc5966a89ec317b75886",
+      "subject": "fix(compat/truncate): treat explicit undefined length as 0 (#2205)"
+    },
+    {
+      "index": 34,
+      "sha": "799fff4e",
+      "full_sha": "799fff4eb9f80268affc816264eaddbb543acfda",
+      "subject": "fix[bind, bindKey, curry, curryRight]: accept `_` as the placeholder like lodash (#2230)"
+    },
+    {
+      "index": 35,
+      "sha": "6b053cf5",
+      "full_sha": "6b053cf54796b40b0d18525738c6d3e72857e3fa",
+      "subject": "fix[curry, curryRight]: preserve this context (#2253)"
+    },
+    {
+      "index": 36,
+      "sha": "c2b0ee66",
+      "full_sha": "c2b0ee66362d40759ecc5847a57b646bf7d03004",
+      "subject": "fix[bind, bindKey, curry, curryRight]: type placeholders to accept `_` (#2254)"
+    },
+    {
+      "index": 37,
+      "sha": "f54c0080",
+      "full_sha": "f54c00804ee0dbf4c2565bbc50d139edf0f1084f",
+      "subject": "test: update bundle size snapshots (#2255)"
+    },
+    {
+      "index": 38,
+      "sha": "5d0c9e30",
+      "full_sha": "5d0c9e30bbed5868ef3a0bddbf9c651d518e6e46",
+      "subject": "fix[retry]: stop waiting for the delay when the signal is aborted (#2223)"
+    },
+    {
+      "index": 39,
+      "sha": "0c2a1857",
+      "full_sha": "0c2a18579dc6a0410a05c2192d6b17331a5d237c",
+      "subject": "chore[retry]: flatten the nested try/catch (#2256)"
+    },
+    {
+      "index": 40,
+      "sha": "a5611b0b",
+      "full_sha": "a5611b0b617b462afad64ef0eef4515c5b56ccdc",
+      "subject": "test[compat/debounce]: widen timing margins to fix flaky tests (#2257)"
+    },
+    {
+      "index": 41,
+      "sha": "7a60c332",
+      "full_sha": "7a60c332e2f5a69667d8d03661136350f3ed746f",
+      "subject": "v1.54.0"
+    },
+    {
+      "index": 42,
+      "sha": "c34dcf0d",
+      "full_sha": "c34dcf0d122386e9572724908426c1e5a7082d89",
+      "subject": "fix[assign, assignIn, assignWith, assignInWith]: coerce nullish and primitive targets like lodash (#2198)"
+    },
+    {
+      "index": 43,
+      "sha": "907e2d47",
+      "full_sha": "907e2d472dd6b4f8cf45013d6e88da94bc984b99",
+      "subject": "fix(compat/mergeWith): treat a trailing non-function argument as a source (#2070)"
+    },
+    {
+      "index": 44,
+      "sha": "cf080895",
+      "full_sha": "cf0808956ffa0cdcf3c2e41a9a4d4d1e072c96fe",
+      "subject": "fix[compat/debounce, compat/throttle]: handle undefined options the same as lodash (#2229)"
+    },
+    {
+      "index": 45,
+      "sha": "634eefa8",
+      "full_sha": "634eefa8dc78564e9bff87ed99b3bb0672452706",
+      "subject": "docs: explain examples in prose instead of colon labels in reference docs (#2265)"
+    },
+    {
+      "index": 46,
+      "sha": "b34f92c9",
+      "full_sha": "b34f92c9bc0b7a185ade01fbe23cb5d6e916e37e",
+      "subject": "fix[compat/get, has, hasIn, unset, omit]: treat leading/trailing dots as deep paths (#2261)"
+    },
+    {
+      "index": 47,
+      "sha": "d1d1a4e9",
+      "full_sha": "d1d1a4e964e087425f386ea04ebebfc6e034c775",
+      "subject": "fix[compat/toPath, get, has, hasIn, unset, omit, pick, matchesProperty, invoke, invokeMap]: match lodash path handling ("
+    },
+    {
+      "index": 48,
+      "sha": "566a9f54",
+      "full_sha": "566a9f54a77fc57b69c1a3e04f2fbe937713fa69",
+      "subject": "fix(compat/conformsTo): invoke predicates in reverse key order (#2206)"
+    },
+    {
+      "index": 49,
+      "sha": "5216bb18",
+      "full_sha": "5216bb181a803fe46af5dc2848c19463cd6e7067",
+      "subject": "fix(compat/assignWith, compat/assignInWith, compat/extendWith): preserve null customizer results (#2207)"
+    },
+    {
+      "index": 50,
+      "sha": "6c285e18",
+      "full_sha": "6c285e1866940c52bef3b69db70cfc05cb20331b",
+      "subject": "fix[isEqual, isEqualWith]: compare the bytes of DataViews (#2267)"
+    }
+  ]
+}

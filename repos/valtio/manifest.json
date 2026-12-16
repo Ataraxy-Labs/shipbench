@@ -1,0 +1,312 @@
+{
+  "name": "valtio",
+  "display_name": "pmndrs/valtio",
+  "upstream_url": "https://github.com/pmndrs/valtio.git",
+  "default_branch": "main",
+  "ecosystem": "TypeScript / React / Vitest (jsdom)",
+  "upstream_ci_file": ".github/workflows/test.yml",
+  "scope_note": "Mirrors test.yml's `test:spec` (`vitest run`) across all 16-39 React and vanilla proxy specs in tests/**/*.test.{ts,tsx} on Node 24 directly against src/ via vitest.config.mts aliases (no build step). Guards out tests/perf/* benchmark specs. Excludes prettier, tsc, eslint, and rollup build.",
+  "base_sha": "127a9ff7",
+  "commits": [
+    {
+      "index": 1,
+      "sha": "a259bb3c",
+      "full_sha": "a259bb3c628aee578d841618c369b9dad4b59bd5",
+      "subject": "Update how-to-avoid-rerenders-manually.mdx"
+    },
+    {
+      "index": 2,
+      "sha": "ec614ada",
+      "full_sha": "ec614ada195a55c5fa105a2f0197ce9687fb8f75",
+      "subject": "test: add basic optimization test (#1162)"
+    },
+    {
+      "index": 3,
+      "sha": "b2e756de",
+      "full_sha": "b2e756de50aec16dab05ed8d5e84dba259cad31d",
+      "subject": "chore: strict unused check (#1163)"
+    },
+    {
+      "index": 4,
+      "sha": "cadbd8a6",
+      "full_sha": "cadbd8a65f45c6a9114c26eeaacd77d6a24f6c56",
+      "subject": "chore: upgrade pnpm to v10.15.0 (#1164)"
+    },
+    {
+      "index": 5,
+      "sha": "30d837c7",
+      "full_sha": "30d837c708f121856aaf2af04eb6a3b312cb24a8",
+      "subject": "ci(.github/workflows): update 'actions/checkout' and 'actions/setup-node' to v5 (#1166)"
+    },
+    {
+      "index": 6,
+      "sha": "a1dbe075",
+      "full_sha": "a1dbe075a8e759917ca18013951ec8724f18e16c",
+      "subject": "chore(eslint.config): replace deprecated 'tseslint.config' with 'defineConfig' (#1168)"
+    },
+    {
+      "index": 7,
+      "sha": "8a057d5d",
+      "full_sha": "8a057d5d628f972329dab8cc892824b86a89ba9e",
+      "subject": "changed deepClone back to original and added deepProxy (#1169)"
+    },
+    {
+      "index": 8,
+      "sha": "e3e3d2b4",
+      "full_sha": "e3e3d2b489536e7a2814b3fd57354f1ab7a72e2f",
+      "subject": "chore: update dev dependencies (#1170)"
+    },
+    {
+      "index": 9,
+      "sha": "1db66a39",
+      "full_sha": "1db66a39c7f9112e61698d2562705901964c3cb5",
+      "subject": "2.1.8"
+    },
+    {
+      "index": 10,
+      "sha": "c1029dcc",
+      "full_sha": "c1029dcc99eeb97327bcc73a2cda57111f141634",
+      "subject": "ci(.github/workflows): update 'actions/setup-node' to v6 (#1172)"
+    },
+    {
+      "index": 11,
+      "sha": "ecc51340",
+      "full_sha": "ecc5134018ce3597fbfe284cb67eaebbc5042d9e",
+      "subject": "chore: update dev dependencies (#1173)"
+    },
+    {
+      "index": 12,
+      "sha": "f05bc4bc",
+      "full_sha": "f05bc4bc6a8408434c30c38509b314bdd39f9b88",
+      "subject": "refactor(utils): changes to proxySet for new typescript impl (#1175)"
+    },
+    {
+      "index": 13,
+      "sha": "88352d01",
+      "full_sha": "88352d018a4276bc2a6fa99bb9582947cb9d7146",
+      "subject": "refactor(react): avoid eslint exception (#1176)"
+    },
+    {
+      "index": 14,
+      "sha": "bae362e4",
+      "full_sha": "bae362e4b2b6dcaccab9e71ca892bae5f25ba1b4",
+      "subject": "chore: update dev dependencies (#1178)"
+    },
+    {
+      "index": 15,
+      "sha": "048e4d90",
+      "full_sha": "048e4d908e12b87713e18b48abbe4299b871f474",
+      "subject": "2.2.0"
+    },
+    {
+      "index": 16,
+      "sha": "4b8a5fe3",
+      "full_sha": "4b8a5fe3c607cd6f6311f3d8f96e90eb34e813ce",
+      "subject": "Removed jsdoc types (#1181)"
+    },
+    {
+      "index": 17,
+      "sha": "a9c53351",
+      "full_sha": "a9c53351a8a2f076a283658cc5e742b6a822495c",
+      "subject": "docs: add gotcha on controlled inputs and cursor position without sync: true (#1182)"
+    },
+    {
+      "index": 18,
+      "sha": "c40ccde5",
+      "full_sha": "c40ccde5f5186718c5a0696a0db4cc34431346eb",
+      "subject": "chore: bump actions/checkout (#1184)"
+    },
+    {
+      "index": 19,
+      "sha": "75a07f7f",
+      "full_sha": "75a07f7f8af58c0b933ca890309e46d6f2642dca",
+      "subject": "chore: publish.yml (#1185)"
+    },
+    {
+      "index": 20,
+      "sha": "2fc6d3be",
+      "full_sha": "2fc6d3befdac97b0178fcf889a75ee82498044b8",
+      "subject": "chore: compress-sized workflow (#1186)"
+    },
+    {
+      "index": 21,
+      "sha": "9ad5228e",
+      "full_sha": "9ad5228edb0077825c61ba6c308086f2ed947ed0",
+      "subject": "feat(vanilla): make ops callback opt-in with unstable_enableOp (#1189)"
+    },
+    {
+      "index": 22,
+      "sha": "ae430bb0",
+      "full_sha": "ae430bb0968d880f83c8bffa3ebc6582449445e0",
+      "subject": "deprecate watch and derive (#1190)"
+    },
+    {
+      "index": 23,
+      "sha": "10e24dc2",
+      "full_sha": "10e24dc2e801541659aefc0fa51a7249b2e809d6",
+      "subject": "chore: update dev dependencies (#1191)"
+    },
+    {
+      "index": 24,
+      "sha": "6d34cd62",
+      "full_sha": "6d34cd62693c7bc6d4571ceb3d5b3fae8e43686e",
+      "subject": "2.3.0"
+    },
+    {
+      "index": 25,
+      "sha": "61c5422a",
+      "full_sha": "61c5422a82959224871941c2a02617396483a338",
+      "subject": "docs: add how to update values inside arrays (#1193)"
+    },
+    {
+      "index": 26,
+      "sha": "b387fa02",
+      "full_sha": "b387fa02a2bfd24d7b8e734543d5badf181c022f",
+      "subject": "docs: fixed broken link, fixes #1194 (#1197)"
+    },
+    {
+      "index": 27,
+      "sha": "38f8d1b4",
+      "full_sha": "38f8d1b4c94c0e42503246c53b575953b5485a57",
+      "subject": "chore(eslint.config): use 'globalIgnores' for ignored directories (#1200)"
+    },
+    {
+      "index": 28,
+      "sha": "503d866b",
+      "full_sha": "503d866b30ef91cec3dff4735395945eac84cc0c",
+      "subject": "feat: Add subscribe-ops documentation, include a Node.js 25+ compatibility fix for Next.js. (#1201)"
+    },
+    {
+      "index": 29,
+      "sha": "9223dd2d",
+      "full_sha": "9223dd2dc22c5f8810900750854328983e5afa9e",
+      "subject": "docs: fix README build status badge link (#1202)"
+    },
+    {
+      "index": 30,
+      "sha": "2622a275",
+      "full_sha": "2622a2759fa9bc3d066fa74ca0a9715e7652587f",
+      "subject": "ci(.github/workflows): pin GitHub Actions to commit hashes (#1203)"
+    },
+    {
+      "index": 31,
+      "sha": "0d40bfc2",
+      "full_sha": "0d40bfc298ab382bfc12d09f15103205df9ad376",
+      "subject": "fix: regression in #1176 (#1206)"
+    },
+    {
+      "index": 32,
+      "sha": "f77daab1",
+      "full_sha": "f77daab17d52ffaae95804e93288a02bf850a9b4",
+      "subject": "chore(deps): update dev dependencies (#1207)"
+    },
+    {
+      "index": 33,
+      "sha": "0f88bf12",
+      "full_sha": "0f88bf123c3fbe5b8e64301c9d7c276af7b7c511",
+      "subject": "2.3.1"
+    },
+    {
+      "index": 34,
+      "sha": "975fb17d",
+      "full_sha": "975fb17d5ebc10b86e957ff815ffaa4625a909b8",
+      "subject": "test(useProxy): add tests for read, mutate, nested objects, multiple mutations, and 'sync' option (#1208)"
+    },
+    {
+      "index": 35,
+      "sha": "383ccf18",
+      "full_sha": "383ccf185997cd6ec69ea136bcaccece9d6a7eb7",
+      "subject": "test(proxyMap): add test for non-iterable initial entries error (#1210)"
+    },
+    {
+      "index": 36,
+      "sha": "2cbc84c5",
+      "full_sha": "2cbc84c55ee4a34115074a75abadcb6643e0c5a4",
+      "subject": "fix(vanilla): remove Object.preventExtensions from createSnapshotDefault for Hermes compatibility (#1220)"
+    },
+    {
+      "index": 37,
+      "sha": "5c63ee14",
+      "full_sha": "5c63ee14ed22bc5965714ca365a16f5c451e305b",
+      "subject": "chore(deps): update dev dependencies (#1224)"
+    },
+    {
+      "index": 38,
+      "sha": "15c64d4d",
+      "full_sha": "15c64d4d7a7a9bd55d750fa6a317b440978a2b25",
+      "subject": "2.3.2"
+    },
+    {
+      "index": 39,
+      "sha": "02709697",
+      "full_sha": "0270969738b8e27766e1319d801be2cd65d7cb6c",
+      "subject": "workflow: stricter permissions"
+    },
+    {
+      "index": 40,
+      "sha": "706350c2",
+      "full_sha": "706350c29948eb9f59ff6219b229365737218cd8",
+      "subject": "workflow: stricter permissions 2"
+    },
+    {
+      "index": 41,
+      "sha": "e81ae301",
+      "full_sha": "e81ae301ba20789819a81fec39d443d136690b2e",
+      "subject": "fix website deployment (#1221)"
+    },
+    {
+      "index": 42,
+      "sha": "38e9a878",
+      "full_sha": "38e9a8786dcce2566ae30ddedca83ce99e5c2038",
+      "subject": "update pnpm etc (#1228)"
+    },
+    {
+      "index": 43,
+      "sha": "c24a93a1",
+      "full_sha": "c24a93a1b62d1fb95a7fa78c840d32cf95bef348",
+      "subject": "fix(utils): prevent watch context leak across async callbacks (#1229)"
+    },
+    {
+      "index": 44,
+      "sha": "18151128",
+      "full_sha": "181511285803122337ecdcc6ab0065efd5dc2d88",
+      "subject": "chore(tests): reorganize (#1231)"
+    },
+    {
+      "index": 45,
+      "sha": "670845b6",
+      "full_sha": "670845b6f7a196cc714b666e4b07ca3379804188",
+      "subject": "fix(tests): more coverage (#1232)"
+    },
+    {
+      "index": 46,
+      "sha": "a6ad5058",
+      "full_sha": "a6ad5058579d70fd3bb1d80b36d99fd46d29aec1",
+      "subject": "fix(tests): add more test (#1233)"
+    },
+    {
+      "index": 47,
+      "sha": "4689e794",
+      "full_sha": "4689e794def74e02cc23373353df3a8613749aef",
+      "subject": "docs: clarify ref semantics for existing proxies (#1234)"
+    },
+    {
+      "index": 48,
+      "sha": "0face2ba",
+      "full_sha": "0face2ba533aa88051399206cfbba6135d8b7fa1",
+      "subject": "test: add v2-compatible regression coverage (#1246)"
+    },
+    {
+      "index": 49,
+      "sha": "6c4af4ba",
+      "full_sha": "6c4af4ba642b959e86e698c495176fdce8646c05",
+      "subject": "docs: update contributing PR policy (#1255)"
+    },
+    {
+      "index": 50,
+      "sha": "26d8ca8c",
+      "full_sha": "26d8ca8cb6e5bb3b9516d429e50bc5aab1f42e0d",
+      "subject": "docs: remove codesandbox demo sections (#1254)"
+    }
+  ]
+}

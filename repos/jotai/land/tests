@@ -1,0 +1,4 @@
+# RealRepoBench .land/tests for pmndrs/jotai
+# 1 line covering all 43 Vitest spec files in tests/ (== `pnpm run test:spec` in test.yml).
+# vitest.config.mts aliases jotai/* -> src/*.ts, so no build step is needed.
+spec  .  tests/**/*.test.{ts,tsx}  ./node_modules/.bin/vitest run {file}

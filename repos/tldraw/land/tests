@@ -1,0 +1,37 @@
+# RealRepoBench .land/tests for tldraw/tldraw
+# Mirrors checks.yml `unit` (`pnpm test-ci` = root `vitest run`, whose projects are every {apps,packages,internal}/**/vitest.config.ts).
+# Every workspace package's main/exports point at ./src/index.ts, so tests run against source with no build gate.
+# One line per vitest project: each runs from its own directory (= its project root/config, as under the root
+# config) with one Land unit per test file, using the include each project's vitest.config.ts declares
+# (internal/config/vitest/node-preset default: src/**/*.{test,spec}.{js,ts,jsx,tsx}).
+# CI=1 matches checks.yml `env: CI: 1` (snapshots are read-only, CI reporter behaviour).
+# Projects with zero test files (analytics-worker, asset-upload-worker, image-resize-worker, collaboration, driver) are omitted.
+tldraw              packages/tldraw              src/**/*.{test,spec}.{ts,tsx}             CI=1 ../../node_modules/.bin/vitest run {file}
+editor              packages/editor              src/**/*.{test,spec}.{ts,tsx}             CI=1 ../../node_modules/.bin/vitest run {file}
+libraries           packages/libraries           src/**/*.{test,spec}.{ts,tsx}             CI=1 ../../node_modules/.bin/vitest run {file}
+utils               packages/utils               src/**/*.{test,spec}.{ts,tsx}             CI=1 ../../node_modules/.bin/vitest run {file}
+commenting          packages/commenting          src/**/*.{test,spec}.{ts,tsx}             CI=1 ../../node_modules/.bin/vitest run {file}
+sync-core           packages/sync-core           src/**/*.{test,spec}.{ts,tsx}             CI=1 ../../node_modules/.bin/vitest run {file}
+store               packages/store               src/**/*.{test,spec}.{ts,tsx}             CI=1 ../../node_modules/.bin/vitest run {file}
+validate            packages/validate            src/**/*.{test,spec}.{ts,tsx}             CI=1 ../../node_modules/.bin/vitest run {file}
+state               packages/state               src/**/*.{test,spec}.{ts,tsx}             CI=1 ../../node_modules/.bin/vitest run {file}
+tlschema            packages/tlschema            src/**/*.{test,spec}.{ts,tsx}             CI=1 ../../node_modules/.bin/vitest run {file}
+state-react         packages/state-react         src/**/*.{test,spec}.{ts,tsx}             CI=1 ../../node_modules/.bin/vitest run {file}
+mermaid             packages/mermaid             src/**/*.{test,spec}.{ts,tsx}             CI=1 ../../node_modules/.bin/vitest run {file}
+dotcom-shared       packages/dotcom-shared       src/**/*.{test,spec}.{ts,tsx}             CI=1 ../../node_modules/.bin/vitest run {file}
+worker-shared       packages/worker-shared       src/**/*.{test,spec}.{ts,tsx}             CI=1 ../../node_modules/.bin/vitest run {file}
+create-tldraw       packages/create-tldraw       src/**/*.{test,spec}.{ts,tsx}             CI=1 ../../node_modules/.bin/vitest run {file}
+mentions            packages/mentions            src/**/*.{test,spec}.{ts,tsx}             CI=1 ../../node_modules/.bin/vitest run {file}
+namespaced-tldraw   packages/namespaced-tldraw   src/**/*.{test,spec}.{ts,tsx}             CI=1 ../../node_modules/.bin/vitest run {file}
+sync                packages/sync                src/**/*.{test,spec}.{ts,tsx}             CI=1 ../../node_modules/.bin/vitest run {file}
+sync-collaboration  packages/sync-collaboration  src/**/*.{test,spec}.{ts,tsx}             CI=1 ../../node_modules/.bin/vitest run {file}
+sync-worker         apps/dotcom/sync-worker      src/**/*.{test,spec}.{ts,tsx}             CI=1 ../../../node_modules/.bin/vitest run --testTimeout 30000 {file}  ;; cpu=2
+dotcom-client       apps/dotcom/client           {*.test.ts,scripts/*.test.ts,src/**/*.{test,spec}.{ts,tsx}}  CI=1 ../../../node_modules/.bin/vitest run {file}
+render-worker       apps/dotcom/render-worker    src/**/*.{test,spec}.{ts,tsx}             CI=1 ../../../node_modules/.bin/vitest run {file}
+zero-cache          apps/dotcom/zero-cache       *.test.ts                                 CI=1 ../../../node_modules/.bin/vitest run {file}
+analytics           apps/analytics               src/**/*.{test,spec}.{ts,tsx}             CI=1 ../../node_modules/.bin/vitest run {file}
+bemo-worker         apps/bemo-worker             src/**/*.{test,spec}.{ts,tsx}             CI=1 ../../node_modules/.bin/vitest run {file}
+docs                apps/docs                    utils/**/*.{test,spec}.{ts,tsx}           CI=1 ../../node_modules/.bin/vitest run {file}
+examples            apps/examples                bench/**/*.test.ts                        CI=1 ../../node_modules/.bin/vitest run {file}
+mcp-app             apps/mcp-app                 src/**/*.test.ts                          CI=1 ../../node_modules/.bin/vitest run {file}
+internal-scripts    internal/scripts             **/*.test.ts                              CI=1 ../../node_modules/.bin/vitest run {file}

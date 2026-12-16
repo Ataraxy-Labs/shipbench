@@ -1,0 +1,312 @@
+{
+  "name": "opencode",
+  "display_name": "anomalyco/opencode",
+  "upstream_url": "https://github.com/anomalyco/opencode.git",
+  "default_branch": "dev",
+  "ecosystem": "TypeScript / Bun monorepo",
+  "upstream_ci_file": ".github/workflows/check-test.yml",
+  "scope_note": "Runs all 37 TypeScript/Bun workspace package unit & browser-DOM test suites (~2,025 test files across core, app, tui, gui-plugins, ai, session-ui, desktop, server, cli, ui, util, services, and plugins). Matches upstream check-test.yml unit (linux) test scope; excludes Playwright E2E, Windows runners, Rust crates, and lint/typecheck jobs.",
+  "base_sha": "1a158cd9",
+  "commits": [
+    {
+      "index": 1,
+      "sha": "0145b9a9",
+      "full_sha": "0145b9a97133675b0e43acc9816846a96f254597",
+      "subject": "feat(ai): send audio input on OpenAI Responses (#70188)"
+    },
+    {
+      "index": 2,
+      "sha": "f4ea3f35",
+      "full_sha": "f4ea3f357b6ce2751c09f0cc4866747ab35a16e6",
+      "subject": "fix(ai): forward body and HTTP query params on media prepare uploads (#70187)"
+    },
+    {
+      "index": 3,
+      "sha": "70779bdc",
+      "full_sha": "70779bdcf4c6d3011536994f70db44e02aeb1d5a",
+      "subject": "fix(ai-rs): set MSRV rust-version to 1.88 for let-chains (#70160)"
+    },
+    {
+      "index": 4,
+      "sha": "df5134bd",
+      "full_sha": "df5134bd551fb7c618f33b00abd51756d5320035",
+      "subject": "fix(core): compress and decompress REPL snapshots off the main thread (#70216)"
+    },
+    {
+      "index": 5,
+      "sha": "4e1f6a88",
+      "full_sha": "4e1f6a887fd94444f66c8b748f5d4f3fee549d4e",
+      "subject": "refactor(ai): derive Cohere known events and make addUsage exhaustive (#70171)"
+    },
+    {
+      "index": 6,
+      "sha": "8d978f58",
+      "full_sha": "8d978f58c2c1cd28d42c056bbb5ff019dc4ac982",
+      "subject": "refactor(ai-rs): remove dead native_keys and native_field lists (#70235)"
+    },
+    {
+      "index": 7,
+      "sha": "3db2609c",
+      "full_sha": "3db2609c0ae54ce8df5301ec43bc7d99aa80d17a",
+      "subject": "fix(core): keep the saved REPL when one of its blobs can't be read (#70217)"
+    },
+    {
+      "index": 8,
+      "sha": "b2bee70c",
+      "full_sha": "b2bee70c239c6e6a38ec3c4f8fe09f5d16a661d0",
+      "subject": "docs(ai): update changelogs for launch (#70240)"
+    },
+    {
+      "index": 9,
+      "sha": "130bb4bd",
+      "full_sha": "130bb4bd68bc340e931b4c37aa14ddea1d15a98b",
+      "subject": "fix(site): publish the theme schemas at the URLs themes name (#68887)"
+    },
+    {
+      "index": 10,
+      "sha": "1fecea40",
+      "full_sha": "1fecea40225fc9fb5914f07e96e275ecaf9103e8",
+      "subject": "fix(desktop): give the macOS main executable its own LC_UUID (#66546)"
+    },
+    {
+      "index": 11,
+      "sha": "eb1a7045",
+      "full_sha": "eb1a704506a34d95435bc27edcf5cd1511358ac2",
+      "subject": "feat(ai): move Muse tool-result audio to a user message (#70234)"
+    },
+    {
+      "index": 12,
+      "sha": "727d613f",
+      "full_sha": "727d613f7c15ef769b86784cfae5baac6c74a75d",
+      "subject": "refactor(ai-rs): remove dead code and gate feature-only internals (#70241)"
+    },
+    {
+      "index": 13,
+      "sha": "2bc2d04e",
+      "full_sha": "2bc2d04ec409231e85474f284e1fd5abaecbd895",
+      "subject": "chore(process-daemon): release 0.6.1 (#70245)"
+    },
+    {
+      "index": 14,
+      "sha": "721af07d",
+      "full_sha": "721af07d7eb96ad1d3359764074401a3c510165a",
+      "subject": "fix(core): refuse child sessions in a deleted parent folder (#70244)"
+    },
+    {
+      "index": 15,
+      "sha": "933a2e31",
+      "full_sha": "933a2e313f92eb607d6c8bc4b294f20fe7b91a0f",
+      "subject": "fix(ai): unwrap array-wrapped Google error bodies (#70259)"
+    },
+    {
+      "index": 16,
+      "sha": "0cbe785f",
+      "full_sha": "0cbe785f4f5087778389265cac782475df9a18fb",
+      "subject": "chore(core): refresh models.dev snapshot (#70239)"
+    },
+    {
+      "index": 17,
+      "sha": "776e530c",
+      "full_sha": "776e530c29ba074bcce9f35e903f28a7b59b9ef1",
+      "subject": "fix(ai-rs): unwrap array-wrapped Google error bodies (#70258)"
+    },
+    {
+      "index": 18,
+      "sha": "cce5bbb7",
+      "full_sha": "cce5bbb7694a3f99356f95cd7f6e2ea7c3f8f2d2",
+      "subject": "fix(core): don't let malformed models.dev pricing crash catalog loading (#70253)"
+    },
+    {
+      "index": 19,
+      "sha": "39900f49",
+      "full_sha": "39900f49edc26738bf0d2f89ce9e32bdbf1cfc51",
+      "subject": "chore: bump @opencode/pty to 0.6.1 (#70256)"
+    },
+    {
+      "index": 20,
+      "sha": "63b3fa09",
+      "full_sha": "63b3fa093b022cc16b9ed0d528ee56633c84e0fd",
+      "subject": "docs(ai-rs): date the 0.1.0 changelog entry (#70269)"
+    },
+    {
+      "index": 21,
+      "sha": "74caeeb1",
+      "full_sha": "74caeeb1f1b4e1f784161ce09dd6c4f843ae1264",
+      "subject": "feat(ai): support OpenAI's video_read tool (#70277)"
+    },
+    {
+      "index": 22,
+      "sha": "7a5e6ab1",
+      "full_sha": "7a5e6ab1ac1a3465e77ffca05d25bc5725ff2a48",
+      "subject": "chore(ai-rs): pin tear-pbt to a fixed commit (#70280)"
+    },
+    {
+      "index": 23,
+      "sha": "0530f796",
+      "full_sha": "0530f79670873085504d043f068d3cab5b2133ce",
+      "subject": "fix(core): recover from a corrupt cached models.dev catalog (#70271)"
+    },
+    {
+      "index": 24,
+      "sha": "c45f9fc6",
+      "full_sha": "c45f9fc67cbd73ce30e68cd3e6ffa8ccd9f8e8d6",
+      "subject": "fix(ai-rs): include root .gitignore in the publish job's sparse checkout (#70275)"
+    },
+    {
+      "index": 25,
+      "sha": "6fa486bf",
+      "full_sha": "6fa486bf67c11209a03037a067bab51069af8e43",
+      "subject": "fix(ai-rs): ship the MIT license file in the crate (#70285)"
+    },
+    {
+      "index": 26,
+      "sha": "fc84643a",
+      "full_sha": "fc84643a8af6b9370e703e8787a99958b0fa59fd",
+      "subject": "docs(ai-rs): make README quick-start snippets compile as written (#70286)"
+    },
+    {
+      "index": 27,
+      "sha": "f47ea316",
+      "full_sha": "f47ea316e981dfc4f3952524df40bd12f6b11366",
+      "subject": "chore(ai-rs): release 0.1.1 (#70288)"
+    },
+    {
+      "index": 28,
+      "sha": "233559e0",
+      "full_sha": "233559e0a0e14243f794a4e1dacb51c4b49482ef",
+      "subject": "docs(console): add DeepSeek V4.1 Flash Fast to Go (#70292)"
+    },
+    {
+      "index": 29,
+      "sha": "d8e8b2ce",
+      "full_sha": "d8e8b2ce54e447dd33f31e06783966b7d482d9bd",
+      "subject": "chore(ai): generate the Rust catalog copies with the TS catalog (#70289)"
+    },
+    {
+      "index": 30,
+      "sha": "b42c3f01",
+      "full_sha": "b42c3f01157be41c53ce9ef3650b153e5ba1c0b2",
+      "subject": "fix(core): cap the shell tool's foreground wait at 10 minutes (#70287)"
+    },
+    {
+      "index": 31,
+      "sha": "7dfd486f",
+      "full_sha": "7dfd486f9b67ed75412aeb3cef82862217ca37d4",
+      "subject": "ci(ai-rs): run the Rust check when TS catalogs change (#70290)"
+    },
+    {
+      "index": 32,
+      "sha": "34a12906",
+      "full_sha": "34a129067e1b52a27da828d82765c9a88853fbcf",
+      "subject": "ci(ai): open a daily models.dev catalog refresh PR (#70293)"
+    },
+    {
+      "index": 33,
+      "sha": "39019dbc",
+      "full_sha": "39019dbcf1f75a28fab8d47a5f26e2684a61b5c2",
+      "subject": "fix(ai-rs): send Content-Length: 0 on bodiless POST requests (#70297)"
+    },
+    {
+      "index": 34,
+      "sha": "d9d9b72a",
+      "full_sha": "d9d9b72acb4ddef168a34a2b8926eb53744d532c",
+      "subject": "fix(ai): cancel queued generation on abort (#70298)"
+    },
+    {
+      "index": 35,
+      "sha": "a69d02da",
+      "full_sha": "a69d02dacf9604a2a3ecfbcf35e87457ab3b62a0",
+      "subject": "fix(core): don't retry image generations that start paid background jobs (#70299)"
+    },
+    {
+      "index": 36,
+      "sha": "62672f02",
+      "full_sha": "62672f02effe8a20358777fed90f792e01481b59",
+      "subject": "fix(core): save generated images with the extension of their MIME type (#70300)"
+    },
+    {
+      "index": 37,
+      "sha": "d994f562",
+      "full_sha": "d994f562a606aa5c317a6c9039cfd2f869b3f935",
+      "subject": "fix(ai-rs): cancel queued generation when poll is dropped (#70301)"
+    },
+    {
+      "index": 38,
+      "sha": "7acda5d2",
+      "full_sha": "7acda5d200d2d884772886adc98ccba9ad0ae7e0",
+      "subject": "fix(core): list every saved image format in the generate_image job message (#70303)"
+    },
+    {
+      "index": 39,
+      "sha": "e7832c4b",
+      "full_sha": "e7832c4b9e3b9538e07041e161eaaf35ec524028",
+      "subject": "test(core): await first HTTP request before advancing TestClock in image retry tests (#70306)"
+    },
+    {
+      "index": 40,
+      "sha": "941bcbe3",
+      "full_sha": "941bcbe34bb3022d0887ae3a38fdd7d1d73ef759",
+      "subject": "fix(core): don't retry transcriptions that start paid background jobs (#70304)"
+    },
+    {
+      "index": 41,
+      "sha": "44338bd4",
+      "full_sha": "44338bd4487e4ac61694d669d70398fc34074d15",
+      "subject": "ci(ai): run a lighter CI on catalog refresh PRs (#70296)"
+    },
+    {
+      "index": 42,
+      "sha": "6e3381f2",
+      "full_sha": "6e3381f210234778d6e0a339b9dc78746cc9bf57",
+      "subject": "fix(site): skip the docs view transition when leaving /docs (#70331)"
+    },
+    {
+      "index": 43,
+      "sha": "7255c7a8",
+      "full_sha": "7255c7a8aa59c198d76da8f0d6ded4bf0b75c289",
+      "subject": "docs(ai): add self-contained docs regions to examples (#70332)"
+    },
+    {
+      "index": 44,
+      "sha": "07a1a43e",
+      "full_sha": "07a1a43eb8454276548cb488ce31b852154319b6",
+      "subject": "feat(core): re-land the real globalThis in the Code Mode REPL on psychoscript 0.18 (#70294)"
+    },
+    {
+      "index": 45,
+      "sha": "c0f80679",
+      "full_sha": "c0f80679b017ee1b6d35dca4f8b5d18fc10eedab",
+      "subject": "fix(tui): keep the last good config when a reload fails (#70336)"
+    },
+    {
+      "index": 46,
+      "sha": "7c90933e",
+      "full_sha": "7c90933ed70bcd7f17e052d367928f862f98e1f6",
+      "subject": "docs(ai): make the Effect docs regions valid as top-level snippets (#70342)"
+    },
+    {
+      "index": 47,
+      "sha": "f690ff30",
+      "full_sha": "f690ff30c68bbabd616fa80795016a47474e24de",
+      "subject": "feat(core): add a wait tool for background work in Code Mode (#69949)"
+    },
+    {
+      "index": 48,
+      "sha": "81bb96af",
+      "full_sha": "81bb96af3a75c45f5e2b2feb5623466f7e67b54f",
+      "subject": "docs(ai): add a bash tool agent example (#70346)"
+    },
+    {
+      "index": 49,
+      "sha": "0f52f58c",
+      "full_sha": "0f52f58cd783ebd5894b177da632263c95fad8c7",
+      "subject": "feat(core): add scope and conciseness prompt for Muse Ember (#70347)"
+    },
+    {
+      "index": 50,
+      "sha": "09a97b99",
+      "full_sha": "09a97b9973cd4d9e5fd576d112182e58ec84d090",
+      "subject": "fix: check out text files with LF on every platform (#70348)"
+    }
+  ]
+}

@@ -1,0 +1,312 @@
+{
+  "name": "ruff",
+  "display_name": "astral-sh/ruff",
+  "upstream_url": "https://github.com/astral-sh/ruff.git",
+  "default_branch": "main",
+  "ecosystem": "Rust / cargo workspace (ruff linter+formatter + ty type checker)",
+  "upstream_ci_file": ".github/workflows/ci.yaml",
+  "scope_note": "Covers the Linux `cargo test (linux)` job's Rust tests for 42 workspace crates in 5 build groups (syntax/parser/formatter, ruff_linter + server, ty libraries + server, ruff CLI, ty CLI): all lib unit tests, parser/formatter datatest fixtures, ruff_linter rule snapshots (bucketed by rule family), ty mdtests (bucketed by directory), ty corpus, ruff/ty CLI integration suites and LSP e2e. Runs plain libtest instead of nextest/cargo-insta, --all-features minus `test-uv` (needs a pinned uv + Python) and without MDTEST_EXTERNAL=1 (external mdtests need PyPI). Excludes doctests, wasm32-only ruff_wasm/ty_wasm `api` tests, toml_wasm (absent at base), ruff_dev/ruff_benchmark/ty_completion_* tooling, release-profile job, Windows/macOS, fuzzers, ecosystem checks, clippy/fmt/docs, and ty dogfooding runs.",
+  "base_sha": "d63c0e20",
+  "commits": [
+    {
+      "index": 1,
+      "sha": "837f0775",
+      "full_sha": "837f0775b208d83ddde56a9c18d143798ac3918c",
+      "subject": "[ty] Use CPU simulation for the folding ranges benchmark (#31688)"
+    },
+    {
+      "index": 2,
+      "sha": "2c06fb1f",
+      "full_sha": "2c06fb1ff2a3a16a004e4580507c70674bb3d1ce",
+      "subject": "[ty] Record `TypedDict` options in the class header (#31684)"
+    },
+    {
+      "index": 3,
+      "sha": "2562244b",
+      "full_sha": "2562244b108365db6d66b3f45e897beae095022b",
+      "subject": "[ty] Solve independent lower bounds with external type variables directly (#31663)"
+    },
+    {
+      "index": 4,
+      "sha": "7858a624",
+      "full_sha": "7858a624e5a404b193bd368436d407c0d118b9e9",
+      "subject": "Fix dropped keystrokes in the Ruff playground (#31693)"
+    },
+    {
+      "index": 5,
+      "sha": "9cf43b8e",
+      "full_sha": "9cf43b8e5f04ca115bc9a60162454f2db170cc3a",
+      "subject": "[`pycodestyle`] Use the `indent-width` setting in `E111` and `E114` (#28305)"
+    },
+    {
+      "index": 6,
+      "sha": "6d697dd6",
+      "full_sha": "6d697dd63480e2072b2d5bddbaa56c83d1905427",
+      "subject": "[`ruff`] Honor `noqa` suppressions for `needless-else` (`RUF047`) (#29671)"
+    },
+    {
+      "index": 7,
+      "sha": "8481c126",
+      "full_sha": "8481c12682f17bf8415517ac0214e341e3ba502c",
+      "subject": "[ty] Reuse filtered unions during type inference (#31706)"
+    },
+    {
+      "index": 8,
+      "sha": "2caa5f2b",
+      "full_sha": "2caa5f2bb33261f007fa8844fbab96961654c831",
+      "subject": "[`pylint`] Allow `global` statements that skip an enclosing binding (`PLW0602`) (#29832)"
+    },
+    {
+      "index": 9,
+      "sha": "a1c96055",
+      "full_sha": "a1c960559189ba03636407f4f36a991e480a1737",
+      "subject": "[ty] Respect `diagnosticMode` when publishing configuration diagnostics at startup (#31685)"
+    },
+    {
+      "index": 10,
+      "sha": "4d34ce45",
+      "full_sha": "4d34ce45da25a9b4a740f5453f7d0dc26161e235",
+      "subject": "[ty] Skip redundant type normalization during cycle recovery (#31719)"
+    },
+    {
+      "index": 11,
+      "sha": "75668c7c",
+      "full_sha": "75668c7c41891fc43e0e041fae96b5f5513fe974",
+      "subject": "[ty] Check more collection arguments in Pydantic lax mode (#31715)"
+    },
+    {
+      "index": 12,
+      "sha": "5ead3e62",
+      "full_sha": "5ead3e6289002019d594afe7e379c823b544c835",
+      "subject": "[ty] Infer return types for async functions (#31718)"
+    },
+    {
+      "index": 13,
+      "sha": "4157836d",
+      "full_sha": "4157836d5763e54bd9b187874d436a37b0f081d8",
+      "subject": "Reuse the Ruff playground workspace across Python edits (#31722)"
+    },
+    {
+      "index": 14,
+      "sha": "68ee7e86",
+      "full_sha": "68ee7e86ace3143d849d0b76b1e62da668a8dc91",
+      "subject": "Bump version to 0.17.7 (#31720)"
+    },
+    {
+      "index": 15,
+      "sha": "dcd28a1e",
+      "full_sha": "dcd28a1ee0c1a52e3a8a9be8733e45535ce3c378",
+      "subject": "[ty] Add TOML completions, hovers and validation to the playground (#31602)"
+    },
+    {
+      "index": 16,
+      "sha": "587bee4d",
+      "full_sha": "587bee4d0c3af055360a83d5e53c91f22ac0229b",
+      "subject": "Add ruff.toml completions, hovers and validation to the Ruff playground (#31637)"
+    },
+    {
+      "index": 17,
+      "sha": "9d55a798",
+      "full_sha": "9d55a798c9d4befec504ca24840ae571cca393d8",
+      "subject": "[ty] Preserve `datetime` subclasses when calling constructors and factory methods (#31728)"
+    },
+    {
+      "index": 18,
+      "sha": "6f53a757",
+      "full_sha": "6f53a7574715a1e69fbe869ee1ab7cd720a38168",
+      "subject": "[ty] Detect unused coroutines returned through aliases and `Coroutine` annotations (#31645)"
+    },
+    {
+      "index": 19,
+      "sha": "cc7541cd",
+      "full_sha": "cc7541cd3743cf7bf3a89ab3154a876d22b3d754",
+      "subject": "Fix warnings about unused dependencies and yanked crates in `cargo publish` (#31740)"
+    },
+    {
+      "index": 20,
+      "sha": "fb2ae978",
+      "full_sha": "fb2ae9781c1c9d9643748c34512f0ccd09b656b2",
+      "subject": "[ty] Preserve positional types when unpacking aliased tuple unions (#31733)"
+    },
+    {
+      "index": 21,
+      "sha": "f983ef1a",
+      "full_sha": "f983ef1aee4d7afc4b86dbdec049bf32b6dba8f6",
+      "subject": "Share pattern capture lookup across binding and naming checks (#31749)"
+    },
+    {
+      "index": 22,
+      "sha": "68579f26",
+      "full_sha": "68579f262f547bab345090be5fb40b5c26ebc3b9",
+      "subject": "Use parser tokens to place comments around a mapping capture (#31750)"
+    },
+    {
+      "index": 23,
+      "sha": "0b93f1c7",
+      "full_sha": "0b93f1c7e4ee0e4be7fc719819ae6f92760d7a33",
+      "subject": "[ty] Fix signature help before a newline or comment (#31618)"
+    },
+    {
+      "index": 24,
+      "sha": "55d44856",
+      "full_sha": "55d448568dc9048b52bff3909ac0920e1e170916",
+      "subject": "[ty] Warm uv's interpreter cache before measuring `simple_script` (#31762)"
+    },
+    {
+      "index": 25,
+      "sha": "53b93766",
+      "full_sha": "53b93766cac231b31494588bee4187d3b20ef03c",
+      "subject": "[ty] Fix the display of enum members whose names aren't valid identifiers (#31736)"
+    },
+    {
+      "index": 26,
+      "sha": "4903f3b7",
+      "full_sha": "4903f3b7d9819939be429201ec417bde982fd806",
+      "subject": "[ty] Skip metaclass lookups for names missing from `type` (#31649)"
+    },
+    {
+      "index": 27,
+      "sha": "4b56c3a7",
+      "full_sha": "4b56c3a79e31294b307c0fbce1e64f651d2ed7c2",
+      "subject": "Fix build warning when running ty file-watching tests (#31771)"
+    },
+    {
+      "index": 28,
+      "sha": "cbeceb98",
+      "full_sha": "cbeceb98466d91ab09e0a690c3a36f34abaddd44",
+      "subject": "[ty] Ignore uv version requirements when generating memory reports (#31773)"
+    },
+    {
+      "index": 29,
+      "sha": "caa4acca",
+      "full_sha": "caa4acca4334411c1fccee39da8d21158b98498b",
+      "subject": "[ty] Format the full receiver type once per subscript assignment or deletion (#31778)"
+    },
+    {
+      "index": 30,
+      "sha": "b2758cbc",
+      "full_sha": "b2758cbc6d9bcebb04e5d32ea59ce84c708fe328",
+      "subject": "[`flake8-comprehensions`] Split `sum`, `min`, and `max` out of `C419` (#31731)"
+    },
+    {
+      "index": 31,
+      "sha": "4dad4210",
+      "full_sha": "4dad4210f3da02cb4b89fecd43d90c64b8616db7",
+      "subject": "[`flake8-comprehensions`] Split `reversed(sorted(...))` out of `C413` in preview (#31727)"
+    },
+    {
+      "index": 32,
+      "sha": "eab264d0",
+      "full_sha": "eab264d0b1cb40537f1f45ab4ca09e240a2cd60f",
+      "subject": "[ty] Skip unrelated scopes when updating lazy snapshots (#31781)"
+    },
+    {
+      "index": 33,
+      "sha": "19a26bfd",
+      "full_sha": "19a26bfd58d1788a70d57f8c4b84ff71f93a56cd",
+      "subject": "[ty] Read literal `__all__` without parsing the entire dependency (#31779)"
+    },
+    {
+      "index": 34,
+      "sha": "5303b3b1",
+      "full_sha": "5303b3b1efb8a33c1b645f8a4867c0638873bf95",
+      "subject": "Move unnecessary collection and sorting rules to `performance` (#31689)"
+    },
+    {
+      "index": 35,
+      "sha": "aa767877",
+      "full_sha": "aa767877ceec82cce3b8359929443b0496303934",
+      "subject": "Update the categories of 17 rules (#31690)"
+    },
+    {
+      "index": 36,
+      "sha": "50e13fc0",
+      "full_sha": "50e13fc04174c80b253cda9dccdf2aa5ba1a58d1",
+      "subject": "[ty] Avoid a stack overflow for a capture after many match cases (#31745)"
+    },
+    {
+      "index": 37,
+      "sha": "93cce734",
+      "full_sha": "93cce734297dd055b0c5892e463065ae040aaac0",
+      "subject": "[ty] Fix attribute completion inside existing names (#30015)"
+    },
+    {
+      "index": 38,
+      "sha": "e1b133a6",
+      "full_sha": "e1b133a61edcf51ea7f1f09d984dd92043d7646c",
+      "subject": "[ty] Suppress parenthesis completions for enum classes (#30441)"
+    },
+    {
+      "index": 39,
+      "sha": "d285f54c",
+      "full_sha": "d285f54c232e6f9e8d10c37f348db309c974cf0b",
+      "subject": "[ty] Skip return constraints when argument constraints are unsatisfiable (#31783)"
+    },
+    {
+      "index": 40,
+      "sha": "91da9cef",
+      "full_sha": "91da9cefa4ea5c9582a03ee75846139db9425e34",
+      "subject": "[ty] Skip instance attribute inference when ruling out a descriptor (#31787)"
+    },
+    {
+      "index": 41,
+      "sha": "4d7145bf",
+      "full_sha": "4d7145bf00500f7bdb8349464d2b60976dfeadbc",
+      "subject": "[ty] Skip speculative calls ruled out by a TypedDict tag (#31802)"
+    },
+    {
+      "index": 42,
+      "sha": "5f27e0a4",
+      "full_sha": "5f27e0a442c9d68a0bbf51c4f2d08c98e8c520f1",
+      "subject": "[ty] Reduce memory use for small intersections (#31806)"
+    },
+    {
+      "index": 43,
+      "sha": "bab77822",
+      "full_sha": "bab77822f0922be81b6a7eb80601c5638b75a3aa",
+      "subject": "[ty] Reuse generic call solutions when only a fixed operand varies (#31628)"
+    },
+    {
+      "index": 44,
+      "sha": "91fe6ce3",
+      "full_sha": "91fe6ce3f2c4b0e3a819c0831651e5b279ce93a9",
+      "subject": "[ty] Skip specializing parameter types that can't affect argument inference (#31678)"
+    },
+    {
+      "index": 45,
+      "sha": "e417be5a",
+      "full_sha": "e417be5a9cdf2b6c3d938c0af034a9c9dcb3dfa7",
+      "subject": "[ty] Fix a language server deadlock when deleting a directory (#31811)"
+    },
+    {
+      "index": 46,
+      "sha": "56fa04b1",
+      "full_sha": "56fa04b14a2e392f63f1e1fc52f45020d5b13ac9",
+      "subject": "Discard stale lexer errors when re-lexing a logical line (#31671)"
+    },
+    {
+      "index": 47,
+      "sha": "d2d83ab1",
+      "full_sha": "d2d83ab1b059d55a9e2a9255ed14d1ef5ac19b55",
+      "subject": "[`flake8-annotations`] Move missing annotation rules from `pedantic` to `restriction` (#31694)"
+    },
+    {
+      "index": 48,
+      "sha": "6fad35fc",
+      "full_sha": "6fad35fc4b3919b13f8899615061a3a301aca0ea",
+      "subject": "[`flake8-datetimez`] Move seven datetime checks to `restriction` (#31756)"
+    },
+    {
+      "index": 49,
+      "sha": "ce9f029f",
+      "full_sha": "ce9f029f18878bdec80b33793df232614874b320",
+      "subject": "Enable `PLW1514` by default in preview for targets before Python 3.15 (#31700)"
+    },
+    {
+      "index": 50,
+      "sha": "7155852b",
+      "full_sha": "7155852bb06a3f85aff7feff7899e28f7ab82cc1",
+      "subject": "Move `RUF105` and `RUF201` to `style` (#31701)"
+    }
+  ]
+}

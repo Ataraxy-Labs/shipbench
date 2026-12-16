@@ -1,0 +1,38 @@
+# RealRepoBench .land/tests for mitsuhiko/minijinja (mirrors tests.yml test-latest -> `make test`: minijinja --all-features, minijinja-contrib --all-features, minijinja-cli).
+# Each build unit compiles and hardlinks its test binaries into target/debug/deps/land_*; each test unit executes the
+# compiled binary directly (triggers RustLlvmCov with zero Cargo.toml/Cargo.lock reads).
+build-minijinja          .  -  RUSTFLAGS="-Cinstrument-coverage" sh .land/build-bins.sh cargo test --locked --no-run -p minijinja --all-features --lib --tests  ;; cpu=4 keep
+mj-lib                   .  -  INSTA_UPDATE=no CARGO_MANIFEST_DIR=./minijinja ./target/debug/deps/land_minijinja_lib  ;; after=build-minijinja cpu=2
+mj-compiler              .  -  INSTA_UPDATE=no CARGO_MANIFEST_DIR=./minijinja ./target/debug/deps/land_minijinja_test_compiler  ;; after=build-minijinja cpu=2
+mj-deserialization       .  -  INSTA_UPDATE=no CARGO_MANIFEST_DIR=./minijinja ./target/debug/deps/land_minijinja_test_deserialization  ;; after=build-minijinja cpu=2
+mj-environment           .  -  INSTA_UPDATE=no CARGO_MANIFEST_DIR=./minijinja ./target/debug/deps/land_minijinja_test_environment  ;; after=build-minijinja cpu=2
+mj-failing-iteration     .  -  INSTA_UPDATE=no CARGO_MANIFEST_DIR=./minijinja ./target/debug/deps/land_minijinja_test_failing_iteration  ;; after=build-minijinja cpu=2
+mj-filters               .  -  INSTA_UPDATE=no CARGO_MANIFEST_DIR=./minijinja ./target/debug/deps/land_minijinja_test_filters  ;; after=build-minijinja cpu=2
+mj-format-filter         .  -  INSTA_UPDATE=no CARGO_MANIFEST_DIR=./minijinja ./target/debug/deps/land_minijinja_test_format_filter  ;; after=build-minijinja cpu=2
+mj-fuel                  .  -  INSTA_UPDATE=no CARGO_MANIFEST_DIR=./minijinja ./target/debug/deps/land_minijinja_test_fuel  ;; after=build-minijinja cpu=2
+mj-fuel-limits           .  -  INSTA_UPDATE=no CARGO_MANIFEST_DIR=./minijinja ./target/debug/deps/land_minijinja_test_fuel_limits  ;; after=build-minijinja cpu=2
+mj-lexer                 .  -  INSTA_UPDATE=no CARGO_MANIFEST_DIR=./minijinja ./target/debug/deps/land_minijinja_test_lexer  ;; after=build-minijinja cpu=2
+mj-loader                .  -  INSTA_UPDATE=no CARGO_MANIFEST_DIR=./minijinja ./target/debug/deps/land_minijinja_test_loader  ;; after=build-minijinja cpu=2
+mj-macros                .  -  INSTA_UPDATE=no CARGO_MANIFEST_DIR=./minijinja ./target/debug/deps/land_minijinja_test_macros  ;; after=build-minijinja cpu=2
+mj-output-spans          .  -  INSTA_UPDATE=no CARGO_MANIFEST_DIR=./minijinja ./target/debug/deps/land_minijinja_test_output_spans  ;; after=build-minijinja cpu=2
+mj-parser                .  -  INSTA_UPDATE=no CARGO_MANIFEST_DIR=./minijinja ./target/debug/deps/land_minijinja_test_parser  ;; after=build-minijinja cpu=2
+mj-regressions           .  -  INSTA_UPDATE=no CARGO_MANIFEST_DIR=./minijinja ./target/debug/deps/land_minijinja_test_regressions  ;; after=build-minijinja cpu=2
+mj-set-unpacking         .  -  INSTA_UPDATE=no CARGO_MANIFEST_DIR=./minijinja ./target/debug/deps/land_minijinja_test_set_unpacking  ;; after=build-minijinja cpu=2
+mj-state                 .  -  INSTA_UPDATE=no CARGO_MANIFEST_DIR=./minijinja ./target/debug/deps/land_minijinja_test_state  ;; after=build-minijinja cpu=2
+mj-templates             .  -  INSTA_UPDATE=no CARGO_MANIFEST_DIR=./minijinja ./target/debug/deps/land_minijinja_test_templates  ;; after=build-minijinja cpu=2
+mj-tests                 .  -  INSTA_UPDATE=no CARGO_MANIFEST_DIR=./minijinja ./target/debug/deps/land_minijinja_test_tests  ;; after=build-minijinja cpu=2
+mj-tuples                .  -  INSTA_UPDATE=no CARGO_MANIFEST_DIR=./minijinja ./target/debug/deps/land_minijinja_test_tuples  ;; after=build-minijinja cpu=2
+mj-undefined             .  -  INSTA_UPDATE=no CARGO_MANIFEST_DIR=./minijinja ./target/debug/deps/land_minijinja_test_undefined  ;; after=build-minijinja cpu=2
+mj-untrusted-size-hints  .  -  INSTA_UPDATE=no CARGO_MANIFEST_DIR=./minijinja ./target/debug/deps/land_minijinja_test_untrusted_size_hints  ;; after=build-minijinja cpu=2
+mj-value                 .  -  INSTA_UPDATE=no CARGO_MANIFEST_DIR=./minijinja ./target/debug/deps/land_minijinja_test_value  ;; after=build-minijinja cpu=2
+mj-vm                    .  -  INSTA_UPDATE=no CARGO_MANIFEST_DIR=./minijinja ./target/debug/deps/land_minijinja_test_vm  ;; after=build-minijinja cpu=2
+build-contrib            .  -  RUSTFLAGS="-Cinstrument-coverage" sh .land/build-bins.sh cargo test --locked --no-run -p minijinja-contrib --all-features --lib --tests  ;; cpu=4 keep
+contrib-lib              .  -  INSTA_UPDATE=no CARGO_MANIFEST_DIR=./minijinja-contrib ./target/debug/deps/land_minijinja-contrib_lib  ;; after=build-contrib cpu=2
+contrib-datetime         .  -  INSTA_UPDATE=no CARGO_MANIFEST_DIR=./minijinja-contrib ./target/debug/deps/land_minijinja-contrib_datetime  ;; after=build-contrib cpu=2
+contrib-filters          .  -  INSTA_UPDATE=no CARGO_MANIFEST_DIR=./minijinja-contrib ./target/debug/deps/land_minijinja-contrib_filters  ;; after=build-contrib cpu=2
+contrib-globals          .  -  INSTA_UPDATE=no CARGO_MANIFEST_DIR=./minijinja-contrib ./target/debug/deps/land_minijinja-contrib_globals  ;; after=build-contrib cpu=2
+contrib-pycompat         .  -  INSTA_UPDATE=no CARGO_MANIFEST_DIR=./minijinja-contrib ./target/debug/deps/land_minijinja-contrib_pycompat  ;; after=build-contrib cpu=2
+contrib-str-format       .  -  INSTA_UPDATE=no CARGO_MANIFEST_DIR=./minijinja-contrib ./target/debug/deps/land_minijinja-contrib_str_format  ;; after=build-contrib cpu=2
+build-cli                .  -  RUSTFLAGS="-Cinstrument-coverage" sh .land/build-bins.sh cargo test --locked --no-run -p minijinja-cli --bins --tests  ;; cpu=4 keep
+cli-bin                  .  -  INSTA_UPDATE=no CARGO_MANIFEST_DIR=./minijinja-cli ./target/debug/deps/land_minijinja-cli_bin_minijinja-cli  ;; after=build-cli cpu=2
+cli-basic                .  -  INSTA_UPDATE=no CARGO_MANIFEST_DIR=./minijinja-cli ./target/debug/deps/land_minijinja-cli_test_basic  ;; after=build-cli cpu=2

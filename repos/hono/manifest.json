@@ -1,0 +1,312 @@
+{
+  "name": "hono",
+  "display_name": "honojs/hono",
+  "upstream_url": "https://github.com/honojs/hono.git",
+  "default_branch": "main",
+  "ecosystem": "TypeScript / Vitest (vite-plus) + Bun",
+  "upstream_ci_file": ".github/workflows/ci.yml",
+  "scope_note": "Runs ci.yml's Linux `main` job test scope (111 src test files under the main + jsx-runtime-default + jsx-runtime-dom projects, 2 of them no-op *.case.test.* fixtures, plus 3 build/ declaration tests after `pnpm run build`), the `node` runtime-tests project and the `bun` job's runtime-tests/bun (117 matched files, 115 real suites). Excludes `pnpm run check`/editorconfig/tsc spec typecheck, Deno and deno-jsx jobs (deno test), workerd (wrangler unstable_dev) and Fastly Compute (Viceroy) runtime projects, the Node 22/26 matrix legs, bun-windows, JSR dry-run, perf-measures and the separate ci-adapters.yml adapter suites. vitest.config.ts sets coverage.enabled: true, so every vitest unit passes --coverage.enabled=false (not an opt-out flag for Land) to keep upstream's coverage-v8 from competing with Land's NodeV8 witness; bunfig.toml's [test] coverage/coverageReporter/coverageDir keys are replaced by Land's own merged bunfig (runner_wrap.rs merge_bunfig_toml) for the 2 bun suites, so no flag is needed there.",
+  "base_sha": "8cf08ffa",
+  "commits": [
+    {
+      "index": 1,
+      "sha": "2bd851c8",
+      "full_sha": "2bd851c8489d80f6f03412217793cbcfd9450c86",
+      "subject": "ci: pass a token to editorconfig-checker (#5671)"
+    },
+    {
+      "index": 2,
+      "sha": "7d3fc310",
+      "full_sha": "7d3fc31045e95ed01b4aa02bd0514175436f5d02",
+      "subject": "fix(client): remove trailing slashes of the base URL without a regular expression (#5672)"
+    },
+    {
+      "index": 3,
+      "sha": "c59d3dda",
+      "full_sha": "c59d3ddad4dc07ac16e3fb796d511ee29be0c98b",
+      "subject": "fix(jwt): accept only the canonical encoding of a signature (#5673)"
+    },
+    {
+      "index": 4,
+      "sha": "9075031e",
+      "full_sha": "9075031ea46533ae3b6e5b6c11f8333d67a7d6c2",
+      "subject": "4.13.21"
+    },
+    {
+      "index": 5,
+      "sha": "5704c751",
+      "full_sha": "5704c751370ebbdbb7d34587db0696277982274e",
+      "subject": "fix(mount): keep the malformed path guard in the built output (#5675)"
+    },
+    {
+      "index": 6,
+      "sha": "dd30c11e",
+      "full_sha": "dd30c11ee00db2c4712735de9f31287a92d4b852",
+      "subject": "fix(basic-auth): throw an error if the username or the password is not a string (#5676)"
+    },
+    {
+      "index": 7,
+      "sha": "979ebdfd",
+      "full_sha": "979ebdfd7a62000fabfdd7aafd5e1901a700d2aa",
+      "subject": "fix(utils/mime): return undefined for an extension that is an inherited property name (#5677)"
+    },
+    {
+      "index": 8,
+      "sha": "a4b4e934",
+      "full_sha": "a4b4e9344f54afec23e9b653807485d4418e0731",
+      "subject": "fix(jsx): do not treat a plain object child as an array (#5678)"
+    },
+    {
+      "index": 9,
+      "sha": "79f23af6",
+      "full_sha": "79f23af6080ad49f35f9e4fd1a4d9becb63c552f",
+      "subject": "fix(sse): reject line breaks in `retry` (#5679)"
+    },
+    {
+      "index": 10,
+      "sha": "d867b9de",
+      "full_sha": "d867b9deb6a75907e57651fe8d615a8789355ce5",
+      "subject": "fix(streaming): accept a sync onError callback (#5680)"
+    },
+    {
+      "index": 11,
+      "sha": "a325a491",
+      "full_sha": "a325a49160682f5ada172f9f02a96627eef3987c",
+      "subject": "fix(utils/body): skip keys with `constructor.prototype` in `parseBody()` (#5681)"
+    },
+    {
+      "index": 12,
+      "sha": "9c2f2948",
+      "full_sha": "9c2f2948498434506f9ebc77a213bf67a2da5603",
+      "subject": "4.13.22"
+    },
+    {
+      "index": 13,
+      "sha": "d6e48048",
+      "full_sha": "d6e480481384a04ae2404a40243caebb5b2344ab",
+      "subject": "Merge commit from fork"
+    },
+    {
+      "index": 14,
+      "sha": "0c91d4e7",
+      "full_sha": "0c91d4e72099e5698a04a105b790c6250f23acd9",
+      "subject": "Merge commit from fork"
+    },
+    {
+      "index": 15,
+      "sha": "19069e71",
+      "full_sha": "19069e711d0411a36595526234ad1c57a3f9b00d",
+      "subject": "Merge commit from fork"
+    },
+    {
+      "index": 16,
+      "sha": "717dc17c",
+      "full_sha": "717dc17cb80bff270ddc557614fe3c3e1b916a1f",
+      "subject": "4.13.23"
+    },
+    {
+      "index": 17,
+      "sha": "78e7667f",
+      "full_sha": "78e7667fc4d10599b5bdcb513a9f8039fdb80be9",
+      "subject": "fix(utils/types): end a recursive type of `JSONParsed` with a strict JSON value (#5705)"
+    },
+    {
+      "index": 18,
+      "sha": "2b188b91",
+      "full_sha": "2b188b91c732fd347cb05708d7f0002cf316c80f",
+      "subject": "4.13.24"
+    },
+    {
+      "index": 19,
+      "sha": "ade16fef",
+      "full_sha": "ade16fef0ec849049ccb44bd07d6df16e65b0441",
+      "subject": "Merge pull request #5708 from honojs/v5"
+    },
+    {
+      "index": 20,
+      "sha": "f2d18687",
+      "full_sha": "f2d18687692ee6300620f80f392f9eaea2c1ab29",
+      "subject": "5.0.0"
+    },
+    {
+      "index": 21,
+      "sha": "ef4f6637",
+      "full_sha": "ef4f663760e353fe3695bda08199e05bea5947c2",
+      "subject": "fix(linear-router): do not throw on an optional regex parameter in the middle (#5732)"
+    },
+    {
+      "index": 22,
+      "sha": "1821a1c1",
+      "full_sha": "1821a1c1624d177dd2fc1e371dec00af0e2ded48",
+      "subject": "fix(jsx/dom): take only a function returned by a ref callback as its cleanup (#5709)"
+    },
+    {
+      "index": 23,
+      "sha": "79bd2775",
+      "full_sha": "79bd2775db214be949e258783caed80ac1e11d06",
+      "subject": "fix(linear-router): match a regex parameter with a lazy quantifier (#5733)"
+    },
+    {
+      "index": 24,
+      "sha": "26084dbd",
+      "full_sha": "26084dbd0522fbd3dcaba550b8f345254e504e74",
+      "subject": "fix(middleware): resolve the module augmentation of middleware under NodeNext (#5734)"
+    },
+    {
+      "index": 25,
+      "sha": "397574c1",
+      "full_sha": "397574c1a3839429e322e489f9ef4a7b4e4b2fa5",
+      "subject": "fix(linear-router): match a regex parameter that matches zero characters (#5735)"
+    },
+    {
+      "index": 26,
+      "sha": "e04b4f2f",
+      "full_sha": "e04b4f2fd72bf9f91b124ad6d422bc7eee39a074",
+      "subject": "fix(linear-router): reject a literal suffix after a regex parameter (#5736)"
+    },
+    {
+      "index": 27,
+      "sha": "408dd6b2",
+      "full_sha": "408dd6b24538c3d4c58b25d8a1ce4347de6bc675",
+      "subject": "fix(router): pass the route path to UnsupportedPathError in LinearRouter and PatternRouter (#5737)"
+    },
+    {
+      "index": 28,
+      "sha": "3df015d5",
+      "full_sha": "3df015d5a915268135baa95f744fa07c8a0ac2d7",
+      "subject": "fix(router): reject a regex parameter that starts with ^ in RegExpRouter and PatternRouter (#5738)"
+    },
+    {
+      "index": 29,
+      "sha": "528c479b",
+      "full_sha": "528c479b63adac93f403633915be864ea9a80626",
+      "subject": "fix(client): escape the parameter name in replaceUrlParam (#5739)"
+    },
+    {
+      "index": 30,
+      "sha": "ee089794",
+      "full_sha": "ee089794347e66f4925db1419c1ee0844ffe33e0",
+      "subject": "fix(method-override): compare the Content-Type media type without regard to case (#5740)"
+    },
+    {
+      "index": 31,
+      "sha": "4768f666",
+      "full_sha": "4768f6665e5f5d3ed9c6dfe6ed80760669305fcc",
+      "subject": "5.0.1"
+    },
+    {
+      "index": 32,
+      "sha": "03358245",
+      "full_sha": "03358245b7398ee121e9262d4df60465358ff85c",
+      "subject": "fix(router): reject a regex parameter with a backreference or a named group (#5745)"
+    },
+    {
+      "index": 33,
+      "sha": "9ead0de6",
+      "full_sha": "9ead0de624652381b9d2ecb2826f645b3bae3970",
+      "subject": "fix(router): reject a parameter named __proto__ in all routers (#5746)"
+    },
+    {
+      "index": 34,
+      "sha": "292f7462",
+      "full_sha": "292f7462a2e2e4469110469f2428227413eaafa5",
+      "subject": "fix(jwk): add jwtPayload to ContextVariableMap (#5747)"
+    },
+    {
+      "index": 35,
+      "sha": "499d7950",
+      "full_sha": "499d795013ff1c10fdd033d1a1c09a0b13796686",
+      "subject": "fix(aws-lambda,lambda-edge): base64 encode a body with a charset other than UTF-8 (#5749)"
+    },
+    {
+      "index": 36,
+      "sha": "60b63c79",
+      "full_sha": "60b63c794efef0f87824e4d8d00480df3010b01d",
+      "subject": "fix(aws-lambda): cancel the response body when the destination fails (#5750)"
+    },
+    {
+      "index": 37,
+      "sha": "dac2420f",
+      "full_sha": "dac2420fa00e7fdc586e739b9e31ad7ad0267896",
+      "subject": "Merge commit from fork"
+    },
+    {
+      "index": 38,
+      "sha": "884c270f",
+      "full_sha": "884c270f41759b5712b8adfd11d9634413642bb9",
+      "subject": "chore(adapters): release @hono/aws-lambda@1.0.3"
+    },
+    {
+      "index": 39,
+      "sha": "748682ce",
+      "full_sha": "748682ce2b1dfbb7df56951dd6610e860d2b5243",
+      "subject": "chore(adapters): release @hono/lambda-edge@1.0.3"
+    },
+    {
+      "index": 40,
+      "sha": "f6e5ce14",
+      "full_sha": "f6e5ce1473781ffa1fa245c78c4767a78988515c",
+      "subject": "5.0.2"
+    },
+    {
+      "index": 41,
+      "sha": "e15d4f63",
+      "full_sha": "e15d4f63d2335a62be249f9e5c315047ff5ac5dc",
+      "subject": "fix(serve-static): check the path returned by rewriteRequestPath (#5756)"
+    },
+    {
+      "index": 42,
+      "sha": "958f00c0",
+      "full_sha": "958f00c0e328142117b438905275e9d4e23b0892",
+      "subject": "fix(ssg): do not write through a symlink that points outside the output directory (#5757)"
+    },
+    {
+      "index": 43,
+      "sha": "05239fd2",
+      "full_sha": "05239fd2e7e457281601164603ae5454541b5de7",
+      "subject": "Merge commit from fork"
+    },
+    {
+      "index": 44,
+      "sha": "dd26925b",
+      "full_sha": "dd26925bd633b32a93ef6bb194e5fa89e5b8244e",
+      "subject": "Merge commit from fork"
+    },
+    {
+      "index": 45,
+      "sha": "04660060",
+      "full_sha": "046600606d8022e313104beba4afcc04a25ec2d3",
+      "subject": "5.0.3"
+    },
+    {
+      "index": 46,
+      "sha": "3f592ceb",
+      "full_sha": "3f592cebbc0762d81bb8ae27ae06ba9603d02740",
+      "subject": "chore(adapters): release @hono/bun@1.0.2"
+    },
+    {
+      "index": 47,
+      "sha": "8dbc02ab",
+      "full_sha": "8dbc02ab9cd4979290198c863ee9de905b69fce3",
+      "subject": "chore(adapters): release @hono/deno@1.0.4"
+    },
+    {
+      "index": 48,
+      "sha": "0c906aa1",
+      "full_sha": "0c906aa1e4c7de9a72f77181f7b7ddbe66ed8fe9",
+      "subject": "chore(adapters): release @hono/ant@1.0.1"
+    },
+    {
+      "index": 49,
+      "sha": "1ed37d25",
+      "full_sha": "1ed37d254f61f8023ff49efd54b6a53cd2db615b",
+      "subject": "fix(deno): type-check realpath in denoFileSystemModule with hono 4.13 (#5758)"
+    },
+    {
+      "index": 50,
+      "sha": "aa9467bc",
+      "full_sha": "aa9467bcdbb4fc82e2b94c12d6d7cf2692c432d6",
+      "subject": "chore(adapters): release @hono/deno@1.0.5"
+    }
+  ]
+}

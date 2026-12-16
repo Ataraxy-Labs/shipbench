@@ -1,0 +1,3 @@
+# RealRepoBench .land/tests for pmndrs/zustand
+# Mirrors test.yml `vitest run` directly against src/ via vitest.config.mts.
+unit  .  tests/**/*.test.{ts,tsx}  ./node_modules/.bin/vitest run --passWithNoTests {file}

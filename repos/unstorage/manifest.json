@@ -1,0 +1,312 @@
+{
+  "name": "unstorage",
+  "display_name": "unjs/unstorage",
+  "upstream_url": "https://github.com/unjs/unstorage.git",
+  "default_branch": "main",
+  "ecosystem": "TypeScript / Vitest",
+  "upstream_ci_file": ".github/workflows/ci.yml",
+  "scope_note": "Mirrors ci.yml's Vitest suite across all 39-41 storage & driver specs in test/**/*.test.ts on Node 26 directly against src/ with --typecheck.enabled=false and --passWithNoTests (cloud drivers without credentials auto-skip via describe.skipIf). Excludes obuild, eslint, and tsc.",
+  "base_sha": "cffa9c58",
+  "commits": [
+    {
+      "index": 1,
+      "sha": "d72c1e5a",
+      "full_sha": "d72c1e5a5676e7557a507c27416a5235a3721a9e",
+      "subject": "feat(fs): opt-in atomic writes via `atomic` option (#798)"
+    },
+    {
+      "index": 2,
+      "sha": "590a9ac0",
+      "full_sha": "590a9ac0dd70aaf9381b5417329afb2d75e86062",
+      "subject": "refactor(prefixStorage): prefix keys alias (#655)"
+    },
+    {
+      "index": 3,
+      "sha": "88f8e43b",
+      "full_sha": "88f8e43b40ea5533a96118770784ecb58d945243",
+      "subject": "fix(s3): implement pagination and fix prefix filtering in listObjects (#729)"
+    },
+    {
+      "index": 4,
+      "sha": "c9361afa",
+      "full_sha": "c9361afa5833d601cf262d137f068e3907fd8c9d",
+      "subject": "fix(s3): respect prefix parameter and add pagination for getKeys() (#760)"
+    },
+    {
+      "index": 5,
+      "sha": "2392119c",
+      "full_sha": "2392119c3393dea1b332b87213944754d492020b",
+      "subject": "docs(azure): complete azure table storage documentation (#682)"
+    },
+    {
+      "index": 6,
+      "sha": "a6c4c2e3",
+      "full_sha": "a6c4c2e321b0ea0184b9f34712ea3aafe45b265c",
+      "subject": "chore: update undocs"
+    },
+    {
+      "index": 7,
+      "sha": "869bcf89",
+      "full_sha": "869bcf8961824ebd52f812ca64e3537982004edc",
+      "subject": "chore: update undocs"
+    },
+    {
+      "index": 8,
+      "sha": "b0016327",
+      "full_sha": "b0016327a26f5d9d07d33917de4cea4cd460a67a",
+      "subject": "chore: update deps"
+    },
+    {
+      "index": 9,
+      "sha": "5e8caa80",
+      "full_sha": "5e8caa807bc877530146d6ca6a10b30d0ae6020c",
+      "subject": "chore: sync netlify blob dep range"
+    },
+    {
+      "index": 10,
+      "sha": "d557b5c1",
+      "full_sha": "d557b5c1796c469a9c8c9e46254a1c5c4e72fa78",
+      "subject": "lint"
+    },
+    {
+      "index": 11,
+      "sha": "61b2df1e",
+      "full_sha": "61b2df1eeed92717c1873382c2c4fb83f3022635",
+      "subject": "refactor(server): rewrite with web apis"
+    },
+    {
+      "index": 12,
+      "sha": "6f809961",
+      "full_sha": "6f8099612649c643e54dd8ccb831a6d9f7579691",
+      "subject": "build: bundle driver entries"
+    },
+    {
+      "index": 13,
+      "sha": "53510a90",
+      "full_sha": "53510a90c80da535b49e940691cd57b4055d6539",
+      "subject": "chore: fix cf tests"
+    },
+    {
+      "index": 14,
+      "sha": "1e4adfac",
+      "full_sha": "1e4adfac24f42c8e6c1ad68c74f252b9f624d58b",
+      "subject": "chore(release): v2.0.0-alpha.8"
+    },
+    {
+      "index": 15,
+      "sha": "ef4b73c0",
+      "full_sha": "ef4b73c00099333bf9a34ffa4c6e0f2b4af7a2b3",
+      "subject": "chore: update release script"
+    },
+    {
+      "index": 16,
+      "sha": "afbb66ec",
+      "full_sha": "afbb66ec266e0cec613cb087b49f75bf4deaaa41",
+      "subject": "build: bundle destr"
+    },
+    {
+      "index": 17,
+      "sha": "11697161",
+      "full_sha": "116971616dc972d20c99d548251fc17e0a8b56fd",
+      "subject": "chore: update release script"
+    },
+    {
+      "index": 18,
+      "sha": "9f957a34",
+      "full_sha": "9f957a3444cd368660377e5edea6fbecd68ed860",
+      "subject": "chore(release): v2.0.0-alpha.9"
+    },
+    {
+      "index": 19,
+      "sha": "057e60be",
+      "full_sha": "057e60be06f93a6e0cc6eadb0f5904ea9d737ff4",
+      "subject": "feat(drivers): declare `import` specifier in driver dependencies"
+    },
+    {
+      "index": 20,
+      "sha": "51f91ec8",
+      "full_sha": "51f91ec8737251a0f5a3834d4df2cdf980b2e3e2",
+      "subject": "chore: update release script"
+    },
+    {
+      "index": 21,
+      "sha": "7f773be1",
+      "full_sha": "7f773be19216ee28790f00ae51c74ba06169c2ec",
+      "subject": "chore(release): v2.0.0-alpha.10"
+    },
+    {
+      "index": 22,
+      "sha": "ccddb868",
+      "full_sha": "ccddb868aaf1fa63c7477c648023a0d2f11eb307",
+      "subject": "refactor(cloudflare): remove legacy `globalThis.__env__`"
+    },
+    {
+      "index": 23,
+      "sha": "0dfd172e",
+      "full_sha": "0dfd172efbe8d4375ee749b7a528b174111f7881",
+      "subject": "feat(cloudflare)!: resolve binding names from `cloudflare:workers` env only"
+    },
+    {
+      "index": 24,
+      "sha": "fe5e549b",
+      "full_sha": "fe5e549b7f65f1ca6cdaea55ce2114ff797009fc",
+      "subject": "fix(drivers): import optional dependencies without static specifiers (#840)"
+    },
+    {
+      "index": 25,
+      "sha": "2d72e7a3",
+      "full_sha": "2d72e7a30e588f6b8593335b6a1185e7c1b1d90a",
+      "subject": "docs: correct stale jest reference in contribution guide (#839)"
+    },
+    {
+      "index": 26,
+      "sha": "3f7db233",
+      "full_sha": "3f7db23348bd318837e0fef642a941c00dc79017",
+      "subject": "chore(deps): update codecov/codecov-action digest to 303a32d (#834)"
+    },
+    {
+      "index": 27,
+      "sha": "d2202056",
+      "full_sha": "d2202056e575bad195cf118c28e6e1c60c314234",
+      "subject": "chore(deps): update all non-major dependencies (#841)"
+    },
+    {
+      "index": 28,
+      "sha": "d1debd9a",
+      "full_sha": "d1debd9addfabc16b1186f369a1cfbf840f20e02",
+      "subject": "feat: support `getItem(key, { type })` (#610)"
+    },
+    {
+      "index": 29,
+      "sha": "f36828b4",
+      "full_sha": "f36828b42f799b219522223afebe75392b7db630",
+      "subject": "chore: update deps"
+    },
+    {
+      "index": 30,
+      "sha": "bab8ad89",
+      "full_sha": "bab8ad894c24ca997a05a2254160df913b83f792",
+      "subject": "chore: apply automated updates"
+    },
+    {
+      "index": 31,
+      "sha": "130b5298",
+      "full_sha": "130b529879c0009f2d11759a64c52d9459029193",
+      "subject": "chore: update deps"
+    },
+    {
+      "index": 32,
+      "sha": "aba7648b",
+      "full_sha": "aba7648bc6313b776310b05af7b2cd4db87ae463",
+      "subject": "chore: lint"
+    },
+    {
+      "index": 33,
+      "sha": "86557889",
+      "full_sha": "865578891edb58d27526ce6be07a9e833633bf9f",
+      "subject": "fix(http, s3, cloudflare-kv-http): encode key segments in urls"
+    },
+    {
+      "index": 34,
+      "sha": "7bb46df1",
+      "full_sha": "7bb46df1acd78a2f42813ff7634a301b1ab2efad",
+      "subject": "fix(netlify-blobs, vercel-runtime-cache, redis, upstash): validate or escape keys used in urls and patterns"
+    },
+    {
+      "index": 35,
+      "sha": "a81c4c1c",
+      "full_sha": "a81c4c1c1182c6b06372222d0996e489265edf2a",
+      "subject": "fix(cloudflare-kv-binding, cloudflare-r2-binding, cloudflare-kv-http, vercel-blob): use trailing separator for list pref"
+    },
+    {
+      "index": 36,
+      "sha": "8595e68f",
+      "full_sha": "8595e68fa36a25302715904d765ab45b2561d95c",
+      "subject": "fix(netlify-blobs): reject control characters and leading/trailing spaces in keys"
+    },
+    {
+      "index": 37,
+      "sha": "e2a6747f",
+      "full_sha": "e2a6747fe0724aa16f2100239f50a00d909dc325",
+      "subject": "fix: reject empty keys and dot segments in storage, prefixStorage and server"
+    },
+    {
+      "index": 38,
+      "sha": "f2377ab6",
+      "full_sha": "f2377ab6022a1dba992b45115ba0d56a93e2a891",
+      "subject": "fix(prefixStorage): reject bases containing `?`"
+    },
+    {
+      "index": 39,
+      "sha": "5ab2f71f",
+      "full_sha": "5ab2f71f5ddfa7b0a5da54806b769e686f05ea03",
+      "subject": "fix(server): ignore query for base keys and reject HEAD/PUT on base keys"
+    },
+    {
+      "index": 40,
+      "sha": "884502a9",
+      "full_sha": "884502a9b468612d19f6613cf8282a79fa9ab361",
+      "subject": "fix(cloudflare-cache-binding): encode key segments in cache urls"
+    },
+    {
+      "index": 41,
+      "sha": "419921ce",
+      "full_sha": "419921cefb352f571ab2d067eb217e5c645b2a6c",
+      "subject": "fix(server): decode paths returned by `resolvePath`"
+    },
+    {
+      "index": 42,
+      "sha": "09740a85",
+      "full_sha": "09740a85ce7188f271b413eaca05640201be916e",
+      "subject": "fix(vercel-runtime-cache): resolve the request cache on every call (#844)"
+    },
+    {
+      "index": 43,
+      "sha": "71ce5b42",
+      "full_sha": "71ce5b42dd7af426bc92e5519aa5c89f933957e8",
+      "subject": "chore(deps): lock file maintenance (#846)"
+    },
+    {
+      "index": 44,
+      "sha": "2ce0e232",
+      "full_sha": "2ce0e2323c14db2ff4953fd3d456be2dfb56df69",
+      "subject": "chore(deps): update all non-major dependencies (#842)"
+    },
+    {
+      "index": 45,
+      "sha": "a69b4d39",
+      "full_sha": "a69b4d39cf72c888b389e68712df71a1af56f59d",
+      "subject": "fix(memory): preserve TTLs beyond the native timer limit (#845)"
+    },
+    {
+      "index": 46,
+      "sha": "b33715a4",
+      "full_sha": "b33715a431e9aa29d0a46e9ba0f2353821c12272",
+      "subject": "chore(release): v2.0.0-alpha.11"
+    },
+    {
+      "index": 47,
+      "sha": "9b9f9977",
+      "full_sha": "9b9f9977972102cd27fe047ec58f922757c47935",
+      "subject": "chore(deps): update actions/setup-node digest to 949feb2 (#855)"
+    },
+    {
+      "index": 48,
+      "sha": "5c947b8e",
+      "full_sha": "5c947b8e68a536e784ba81ecdcf49ce77b55fee0",
+      "subject": "chore(deps): lock file maintenance (#856)"
+    },
+    {
+      "index": 49,
+      "sha": "7dfbe68f",
+      "full_sha": "7dfbe68f5756e882b854f2154e7f5dfe29adfec2",
+      "subject": "chore: prepare for beta"
+    },
+    {
+      "index": 50,
+      "sha": "5781aae9",
+      "full_sha": "5781aae96f7f34820a99e447df29ceead97e9210",
+      "subject": "chore(deps): update all non-major dependencies (#851)"
+    }
+  ]
+}

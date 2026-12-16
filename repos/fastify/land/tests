@@ -1,0 +1,4 @@
+# RealRepoBench .land/tests for fastify/fastify
+# 1 line covering all 201 node:test files matched by .borp.yaml (test/**/*.test.{js,mjs}).
+# `npm run unit` is just `borp`, a thin wrapper that spawns `node --test` per file; call node --test directly.
+unit  .  test/**/*.test.{js,mjs}  node --test {file}

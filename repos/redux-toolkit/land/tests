@@ -1,0 +1,9 @@
+# RealRepoBench .land/tests for reduxjs/redux-toolkit
+# Mirrors root `pnpm test` (= each @reduxjs/* / @rtk-query/* package's `test` script): packages/toolkit
+# `vitest --typecheck --run`, rtk-codemods and rtk-query-graphql-request-base-query. Toolkit runs on TS source through
+# vite-tsconfig-paths aliases, so no build. Vitest's typechecker runs one whole-program `tsc -p` per invocation, so the
+# 40 *.test-d.ts(x) type tests run once as a `--typecheck.only` unit and the runtime files run per file without tsc.
+toolkit       packages/toolkit                               src/**/*.{test,spec}.{ts,tsx}  ../../node_modules/.bin/vitest run {file}  ;; cpu=2
+toolkit-types packages/toolkit                               -                              ../../node_modules/.bin/vitest run --typecheck.only  ;; cpu=4
+codemods      packages/rtk-codemods                          transforms/**/*.test.ts        ../../node_modules/.bin/vitest run {file}
+graphql-bq    packages/rtk-query-graphql-request-base-query  src/**/*.test.ts               ../../node_modules/.bin/vitest run {file}

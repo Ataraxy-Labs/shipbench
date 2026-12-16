@@ -1,0 +1,312 @@
+{
+  "name": "ariakit",
+  "display_name": "ariakit/ariakit",
+  "upstream_url": "https://github.com/ariakit/ariakit.git",
+  "default_branch": "main",
+  "ecosystem": "TypeScript / Vitest (happy-dom, React + Solid projects) pnpm monorepo",
+  "upstream_ci_file": ".github/workflows/main.yml",
+  "scope_note": "Runs all 480 Vitest files matched by the root vitest.config.ts (`**/*test.{ts,tsx}`) on Node 26.15.0 (package.json devEngines), matching `pnpm test` in main.yml's Test job. The files span app/src sandbox (248) and recipe (142) preview tests driven through @ariakit/test, app/src/lib (25), app/src/docs (1), and 61 package unit tests (test, scripts, components, utils, react-components, ui, store, react-utils, solid-utils), plus 2 website/build-pages tests and 1 .changeset script test. Excluded: the React 18 re-run job (`test-react18`), Playwright browser tests (app `test-chrome/firefox/safari`), lint, tsc, package build, and the website build.",
+  "base_sha": "3fe0921b",
+  "commits": [
+    {
+      "index": 1,
+      "sha": "4f22324a",
+      "full_sha": "4f22324a3ab377d7fd563daa340f54c502752049",
+      "subject": "Update dependency vite to v8.4.2 (#8778)"
+    },
+    {
+      "index": 2,
+      "sha": "641b3cae",
+      "full_sha": "641b3cae30ba1b6a07553164dd62cd921c0c99a2",
+      "subject": "Remove obsolete peerDependencyRules from pnpm workspace (#8779)"
+    },
+    {
+      "index": 3,
+      "sha": "78103b1c",
+      "full_sha": "78103b1ca286c7beec681e8a128d4a0e4470d112",
+      "subject": "Update dependency glob to v15.0.3 (#8780)"
+    },
+    {
+      "index": 4,
+      "sha": "4ad05bc0",
+      "full_sha": "4ad05bc0a00ee4da3202b0d547445817b8871dcb",
+      "subject": "Use square page shell corners and the option radius for nav rows (#8782)"
+    },
+    {
+      "index": 5,
+      "sha": "443101f5",
+      "full_sha": "443101f5ac63216868ecd93910b93cf714b46eb5",
+      "subject": "Update dependency stripe to v23.3.0 (#8781)"
+    },
+    {
+      "index": 6,
+      "sha": "d97e549e",
+      "full_sha": "d97e549e7bce697e40bf6e5d33af28991b0c89bd",
+      "subject": "Update dependency wrangler to v4.172.0 (#8783)"
+    },
+    {
+      "index": 7,
+      "sha": "2b2c17ca",
+      "full_sha": "2b2c17ca605566edc4d6b1fb4908218e1b6cd1ee",
+      "subject": "Update dependency @tanstack/react-query to v5.108.7 (#8775)"
+    },
+    {
+      "index": 8,
+      "sha": "289bfaf7",
+      "full_sha": "289bfaf7f47dc371968f6a710be56dc0c007c476",
+      "subject": "Keep the radius of top-level frames at any frame margin (#8784)"
+    },
+    {
+      "index": 9,
+      "sha": "3a4ec467",
+      "full_sha": "3a4ec467f1f212a5e1a76980c123b02f6212b1b6",
+      "subject": "Update dependency wrangler to v4.172.1 (#8785)"
+    },
+    {
+      "index": 10,
+      "sha": "d8341b88",
+      "full_sha": "d8341b8823d5f196f64a1b31b4234e4cd6b2645d",
+      "subject": "Add ak-frame-inner to set a frame radius from its items (#8786)"
+    },
+    {
+      "index": 11,
+      "sha": "93a00656",
+      "full_sha": "93a006561387a7b33964cedd799b411de16bb808",
+      "subject": "Keep inline examples from stalling sidebar toggles in Chrome (#8787)"
+    },
+    {
+      "index": 12,
+      "sha": "16e699e6",
+      "full_sha": "16e699e6581830ec5d99b692670a0d0d2a99800b",
+      "subject": "Add FloatingFrame with the look of a popover (#8789)"
+    },
+    {
+      "index": 13,
+      "sha": "94807dba",
+      "full_sha": "94807dbad5ce1e0c285597bc909e9d3dde36d3fe",
+      "subject": "Add $selectedInvert and $selectedLayer for pressed toggle buttons (#8790)"
+    },
+    {
+      "index": 14,
+      "sha": "774d8368",
+      "full_sha": "774d83683ad04dc398fc7dd061cbd784e192f83d",
+      "subject": "Wait for the article to settle in the gallery tiles test (#8793)"
+    },
+    {
+      "index": 15,
+      "sha": "b42667bf",
+      "full_sha": "b42667bfee08f4a7f17564abefcec51a733785b2",
+      "subject": "Check sidebar folds without a layout time limit (#8792)"
+    },
+    {
+      "index": 16,
+      "sha": "a451789b",
+      "full_sha": "a451789bf45e2351a206cd5a5fce0c4b44c91346",
+      "subject": "Keep inline examples from stalling the first layout in Chrome (#8791)"
+    },
+    {
+      "index": 17,
+      "sha": "822dfa74",
+      "full_sha": "822dfa74395dc199e402f86267829b670f8c0cea",
+      "subject": "Stop filled selected controls in a group from growing in forced colors (#8795)"
+    },
+    {
+      "index": 18,
+      "sha": "df4805df",
+      "full_sha": "df4805dfca30fe64f323818b8d582779ea50a3a7",
+      "subject": "Remove leftovers of the stacked merge of #8791 and #8792 (#8796)"
+    },
+    {
+      "index": 19,
+      "sha": "8874c5af",
+      "full_sha": "8874c5afcc535fb90315b1fdd0c21585718ddd5d",
+      "subject": "Update dependency react-router to v8.5.4 (#8797)"
+    },
+    {
+      "index": 20,
+      "sha": "b6bf9140",
+      "full_sha": "b6bf91400f09c9514a0379804e1634ad47026e15",
+      "subject": "Render three gallery examples inline again (#8788)"
+    },
+    {
+      "index": 21,
+      "sha": "ab922754",
+      "full_sha": "ab92275405e0fa25f98e3a81fafeb9ae6ef508df",
+      "subject": "Count the gallery columns without :has() on the shell sidebars (#8798)"
+    },
+    {
+      "index": 22,
+      "sha": "cb1d5727",
+      "full_sha": "cb1d5727a98bd30829fded8d1e37059debd21312",
+      "subject": "Update pnpm to v12.29.0 (#8799)"
+    },
+    {
+      "index": 23,
+      "sha": "7b21f8c1",
+      "full_sha": "7b21f8c10551b8f941109de388b05b7c226cb2e1",
+      "subject": "Add a perf case for the settings dialog (#8803)"
+    },
+    {
+      "index": 24,
+      "sha": "3acaeaeb",
+      "full_sha": "3acaeaeb72366edb87966564bfe5b3f00d5ae4ac",
+      "subject": "Update dependency @types/node to v24.19.5 (#8806)"
+    },
+    {
+      "index": 25,
+      "sha": "b5cf5ad9",
+      "full_sha": "b5cf5ad95e8e73e86adafa800a07f49294a4cdf0",
+      "subject": "Wait for WebKit to apply the scroll lock in the dialog-4345 test (#8807)"
+    },
+    {
+      "index": 26,
+      "sha": "5c393850",
+      "full_sha": "5c393850a866b606660a68d5e9c1b89bbebfe533",
+      "subject": "Test Escape outside a non-modal dialog in the dialog-5179 capture test (#8808)"
+    },
+    {
+      "index": 27,
+      "sha": "2631db03",
+      "full_sha": "2631db03b9593123fab2e76712b3a8a63b6cd9d8",
+      "subject": "Keep preview frames at their size during sidebar folds (#8802)"
+    },
+    {
+      "index": 28,
+      "sha": "c4c559ed",
+      "full_sha": "c4c559ededc7a335e7de2b881e3f6cbd8e46a559",
+      "subject": "Make closing content inert after the first frame (#8804)"
+    },
+    {
+      "index": 29,
+      "sha": "b5aa5e13",
+      "full_sha": "b5aa5e1398d32c167e7f2a65a4cf686be0af6ce0",
+      "subject": "Update dependency chokidar to v6.0.1 (#8809)"
+    },
+    {
+      "index": 30,
+      "sha": "efafa64b",
+      "full_sha": "efafa64be213d283ecc0cc6220a2c97b9851ae5b",
+      "subject": "Update astro (#8805)"
+    },
+    {
+      "index": 31,
+      "sha": "53d3fe81",
+      "full_sha": "53d3fe81d835657537b92a7f897e34869b9610c5",
+      "subject": "Stop a closing shell sidebar from restyling its whole panel (#8800)"
+    },
+    {
+      "index": 32,
+      "sha": "11e6b7c6",
+      "full_sha": "11e6b7c6a9454eb9f31a608c98401e22f99cebe4",
+      "subject": "Take closed content off the page as soon as Ariakit hides it (#8801)"
+    },
+    {
+      "index": 33,
+      "sha": "5bdeb420",
+      "full_sha": "5bdeb42079f01f9ceea3dcdf333603a258b41f86",
+      "subject": "Update dependency jsdom to v31.1.0 (#8810)"
+    },
+    {
+      "index": 34,
+      "sha": "8522c04d",
+      "full_sha": "8522c04d91129ddaddaf40ab0641e01c07fb16bb",
+      "subject": "Update dependency rolldown to v1.5.0 (#8811)"
+    },
+    {
+      "index": 35,
+      "sha": "19fa5c69",
+      "full_sha": "19fa5c6921be4ab827fb43046046046b8e1cd1b3",
+      "subject": "Update dependency rolldown-plugin-dts to v0.31.0 (#8812)"
+    },
+    {
+      "index": 36,
+      "sha": "edac10d0",
+      "full_sha": "edac10d0506462a7b80721bae87a25e2669d800e",
+      "subject": "Update dependency wrangler to v4.173.1 (#8813)"
+    },
+    {
+      "index": 37,
+      "sha": "8fb81cd4",
+      "full_sha": "8fb81cd4dd07387efb89bdbd9a33780528c4e653",
+      "subject": "Reduce table of contents restyles when the current link moves (#8816)"
+    },
+    {
+      "index": 38,
+      "sha": "f440131d",
+      "full_sha": "f440131d7355fe6f5835c4574aeb7b3b90603c80",
+      "subject": "Remove the last whole-subtree :has() rules from Ariakit UI (#8818)"
+    },
+    {
+      "index": 39,
+      "sha": "1714680f",
+      "full_sha": "1714680ffa52f3809f00f006c9cc5d59228641ba",
+      "subject": "Reduce table of contents restyles from marked parent links (#8819)"
+    },
+    {
+      "index": 40,
+      "sha": "3082ebfc",
+      "full_sha": "3082ebfc36d79f35dc8a2417de264b33fb480eae",
+      "subject": "Update Playwright to v1.66.0 (#8817)"
+    },
+    {
+      "index": 41,
+      "sha": "2de31265",
+      "full_sha": "2de31265e570adbe71b4835801b48cc2623f6269",
+      "subject": "Remove the Chromium restyle fallback from style tests (#8820)"
+    },
+    {
+      "index": 42,
+      "sha": "a92cc110",
+      "full_sha": "a92cc110f64b3a71309524c3f84db63805ce5906",
+      "subject": "Reduce WebKit restyles from shell sidebar toggles (#8821)"
+    },
+    {
+      "index": 43,
+      "sha": "d4eb2cb7",
+      "full_sha": "d4eb2cb72c3c067ca7e94ed50509bcc0bb05a6dc",
+      "subject": "Wait for preview cards before the site navigation restyle test (#8822)"
+    },
+    {
+      "index": 44,
+      "sha": "737d0937",
+      "full_sha": "737d0937181033d80878c2e1a2eb7989e5faf52d",
+      "subject": "Update dependency jsdom to v31.2.0 (#8823)"
+    },
+    {
+      "index": 45,
+      "sha": "c7702f58",
+      "full_sha": "c7702f58e24da9662e3efeda84269ea3512a4d0c",
+      "subject": "Reduce WebKit restyles from navigation toggles on gallery pages (#8825)"
+    },
+    {
+      "index": 46,
+      "sha": "5d76c3aa",
+      "full_sha": "5d76c3aa096fbd0fe389542212cb5e0fec2be0ba",
+      "subject": "Reduce the style cost of ak-layer offsets, pushes, and contrast floors (#8824)"
+    },
+    {
+      "index": 47,
+      "sha": "ba569d57",
+      "full_sha": "ba569d57426b10f5b131d1441c27490e15122b42",
+      "subject": "Update dependency lucide-react to v1.90.0 (#8827)"
+    },
+    {
+      "index": 48,
+      "sha": "2cd22ce5",
+      "full_sha": "2cd22ce5323b5d6122272ce299a26d5ac6da2d39",
+      "subject": "Update dependency @opennextjs/cloudflare to v1.21.0 (#8828)"
+    },
+    {
+      "index": 49,
+      "sha": "6f8bc881",
+      "full_sha": "6f8bc881686e128d6da82b8a01490e5cc4a48b86",
+      "subject": "Update dependency astro to v7.5.1 (#8829)"
+    },
+    {
+      "index": 50,
+      "sha": "5876d60d",
+      "full_sha": "5876d60d284700a547ae0589792be1cf1a49438c",
+      "subject": "Reduce the style cost of ak-state offsets and pushes (#8831)"
+    }
+  ]
+}

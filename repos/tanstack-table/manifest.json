@@ -1,0 +1,312 @@
+{
+  "name": "tanstack-table",
+  "display_name": "TanStack/table",
+  "upstream_url": "https://github.com/TanStack/table.git",
+  "default_branch": "main",
+  "ecosystem": "TypeScript / Vitest pnpm + nx monorepo (headless table core + 10 framework adapters, v9)",
+  "upstream_ci_file": ".github/workflows/pr.yml",
+  "scope_note": "Runs every nx `test:lib` Vitest file (120 files, one Land unit each): table-core (64, incl. tests/performance), match-sorter-utils, the alpine/angular/lit/octane/preact/react/solid/svelte/vue adapters and the table-devtools + 4 framework devtools packages. A `build` unit (tsdown for @tanstack/table-core + @tanstack/table-devtools) gates the adapter/devtools units because package exports resolve to dist/ (nx test:lib dependsOn ^build). Excludes ember-table (testem browser runner), octane-table tests/ssr (excluded in its vite config), angular *.test-d.ts, test:types/tsc, test:build (publint), eslint/knip/sherif, the React-compiler example check, and the Playwright tests/e2e suite that serves examples/.",
+  "base_sha": "ba704b4b",
+  "commits": [
+    {
+      "index": 1,
+      "sha": "61284a5b",
+      "full_sha": "61284a5bb8e22a51bf08523a82481756e2202f63",
+      "subject": "ci: Version Packages (#6550)"
+    },
+    {
+      "index": 2,
+      "sha": "d003d728",
+      "full_sha": "d003d72879a49e3713cf22bcaa10d8784c1d5afe",
+      "subject": "chore: delete beta issue trackers"
+    },
+    {
+      "index": 3,
+      "sha": "faa261b5",
+      "full_sha": "faa261b54c00ab4758861c1903bfce70a158f1c6",
+      "subject": "feat: support latest TanStack Devtools and refresh package versions (#6553)"
+    },
+    {
+      "index": 4,
+      "sha": "5304f72d",
+      "full_sha": "5304f72da8dd082aa37fc1ee79b09112b2a8264a",
+      "subject": "ci: Version Packages (#6554)"
+    },
+    {
+      "index": 5,
+      "sha": "ac4f1345",
+      "full_sha": "ac4f1345220649da3c60a24471b7f130fb159ab4",
+      "subject": "docs: add react compiler guide"
+    },
+    {
+      "index": 6,
+      "sha": "4533d1f4",
+      "full_sha": "4533d1f45a9f1552521232d7714c498dab2914c3",
+      "subject": "docs: grammar pass"
+    },
+    {
+      "index": 7,
+      "sha": "5c210bb3",
+      "full_sha": "5c210bb3bea1cced0702c77419d1794b3106a90d",
+      "subject": "perf(angular-table): improve flexRender reuse and reduce adapter allocations (#6562)"
+    },
+    {
+      "index": 8,
+      "sha": "9ebf8fc1",
+      "full_sha": "9ebf8fc1072086c375c6d4ade31f9e6199e8d569",
+      "subject": "ci: Version Packages (#6563)"
+    },
+    {
+      "index": 9,
+      "sha": "7dd6d48d",
+      "full_sha": "7dd6d48db228ee4abebef3cb07c69a203902e028",
+      "subject": "chore: remove logs"
+    },
+    {
+      "index": 10,
+      "sha": "adfc6c5a",
+      "full_sha": "adfc6c5adf2995a0485c37ad2032855f86926c4a",
+      "subject": "refactor(angular): simplify lazy table initialization (#6560)"
+    },
+    {
+      "index": 11,
+      "sha": "d3000515",
+      "full_sha": "d3000515c7172dc456665fe32ba671132a9d9280",
+      "subject": "ci: Version Packages (#6566)"
+    },
+    {
+      "index": 12,
+      "sha": "29e6fda2",
+      "full_sha": "29e6fda20de74159f213bab928d9663d41012bf1",
+      "subject": "docs: clarify contribution guidelines (#6574)"
+    },
+    {
+      "index": 13,
+      "sha": "1ce3f8fd",
+      "full_sha": "1ce3f8fde7b7398cd395cd3b2876226ed8b6ba4d",
+      "subject": "ci: complete Changesets v3 migration (#6572)"
+    },
+    {
+      "index": 14,
+      "sha": "468f2676",
+      "full_sha": "468f26768d6f7e31010e14c3363b54696cb6a1eb",
+      "subject": "fix(table-core): ensure getFilteredRowModel().flatRows uses pre-order traversal (#6568)"
+    },
+    {
+      "index": 15,
+      "sha": "3b946481",
+      "full_sha": "3b946481795b53a53d6d823cea0ab3e368befec7",
+      "subject": "fix(table-core): preserve grouped flatRows preorder (#6576)"
+    },
+    {
+      "index": 16,
+      "sha": "3bfc1bf6",
+      "full_sha": "3bfc1bf60b3f00218394b744939eda4699e9ca2b",
+      "subject": "ci: Version Packages (#6575)"
+    },
+    {
+      "index": 17,
+      "sha": "f72e5164",
+      "full_sha": "f72e5164bcfe749403ec173035c226f8719647fc",
+      "subject": "fix: Add realtime (w/ fake data) trading table example (#6561)"
+    },
+    {
+      "index": 18,
+      "sha": "d01c01be",
+      "full_sha": "d01c01bedbab0ff6c2641f18b2fc9a11545d9bf6",
+      "subject": "ci: Version Packages (#6580)"
+    },
+    {
+      "index": 19,
+      "sha": "704f8092",
+      "full_sha": "704f80924b04c0d5c7c175ed04a4896e58d0691f",
+      "subject": "chore: fix benchmark files"
+    },
+    {
+      "index": 20,
+      "sha": "36733a38",
+      "full_sha": "36733a38b6a77878eea616b25012c47a0f93d4da",
+      "subject": "chore: fix paused smoke tests"
+    },
+    {
+      "index": 21,
+      "sha": "ce123bc6",
+      "full_sha": "ce123bc6651bcbf188f3198627c6bb0b10588162",
+      "subject": "chore: remove e2e parellel for realtime trading"
+    },
+    {
+      "index": 22,
+      "sha": "0bdf588f",
+      "full_sha": "0bdf588f98e9c2655a8b68947a7aadde4c3893b7",
+      "subject": "chore: package upgrades (#6592)"
+    },
+    {
+      "index": 23,
+      "sha": "affb9e1d",
+      "full_sha": "affb9e1d601affd8e2478c07cf8595fac5d5f554",
+      "subject": "docs: disable generated page titles (#6588)"
+    },
+    {
+      "index": 24,
+      "sha": "21d713fc",
+      "full_sha": "21d713fc4947d2a08cc2136bb055889a61412ded",
+      "subject": "chore: stabilize example E2E runs in CI (#6593)"
+    },
+    {
+      "index": 25,
+      "sha": "23f21c19",
+      "full_sha": "23f21c194e6eba2e7f0321e817104d6e118d6141",
+      "subject": "chore: refresh Start example dependencies (#6605)"
+    },
+    {
+      "index": 26,
+      "sha": "e9158e7b",
+      "full_sha": "e9158e7be837525ab99abd78550266d7cdcc58b2",
+      "subject": "chore: package upgrades (#6609)"
+    },
+    {
+      "index": 27,
+      "sha": "1257a3f9",
+      "full_sha": "1257a3f9dd0e2127f11222075d03e026594b44ec",
+      "subject": "ci: Version Packages (#6610)"
+    },
+    {
+      "index": 28,
+      "sha": "b9b007fa",
+      "full_sha": "b9b007fa038328a795d1f3b5e8f80cea8a55a3b4",
+      "subject": "fix(skills): Add progressive disclosure to bundled skills (#6611)"
+    },
+    {
+      "index": 29,
+      "sha": "2df4cf36",
+      "full_sha": "2df4cf3673dc67fb903e5459ffa28ecfa15d88d4",
+      "subject": "ci: Version Packages (#6612)"
+    },
+    {
+      "index": 30,
+      "sha": "ce5b45c2",
+      "full_sha": "ce5b45c2f4f46fd994dd686be20a3b1f3972c220",
+      "subject": "fix(adapters): Deprecate Solid and Vue table.Subscribe (#6615)"
+    },
+    {
+      "index": 31,
+      "sha": "6aa0d749",
+      "full_sha": "6aa0d74946b393f4f316085998bb6ec31c2ef593",
+      "subject": "ci: Version Packages (#6617)"
+    },
+    {
+      "index": 32,
+      "sha": "f1c3409b",
+      "full_sha": "f1c3409bb4aae6c07ebb1cb0a0723372ed64223e",
+      "subject": "feat(table-core): Improve tree-shaking and show measured bundle sizes in devtools (#6623)"
+    },
+    {
+      "index": 33,
+      "sha": "d8ae30bc",
+      "full_sha": "d8ae30bcfe8665ef43d7557f4a492e0caa6f9c40",
+      "subject": "ci: Version Packages (#6625)"
+    },
+    {
+      "index": 34,
+      "sha": "47733cb2",
+      "full_sha": "47733cb2ca56398486d43d8d4724f8ac795666fb",
+      "subject": "chore(octane-table): Upgrade to octane 0.12 and octane-store 0.13 (#6627)"
+    },
+    {
+      "index": 35,
+      "sha": "6fc00058",
+      "full_sha": "6fc00058de45a54547781db668a55c4fc7311d33",
+      "subject": "fix(examples): Pass octane e2e on octane 0.12 (#6630)"
+    },
+    {
+      "index": 36,
+      "sha": "1446ddd5",
+      "full_sha": "1446ddd5ee3926f85e17281e7a53f617865349f9",
+      "subject": "chore(preact-table): Support Preact 11 (#6629)"
+    },
+    {
+      "index": 37,
+      "sha": "d7f485b3",
+      "full_sha": "d7f485b354f7e8fd519a4aff2775e649437e9f29",
+      "subject": "ci: Version Packages (#6628)"
+    },
+    {
+      "index": 38,
+      "sha": "87c6bcc5",
+      "full_sha": "87c6bcc52a5cd614d83d698c76048b4c1c2bb8f7",
+      "subject": "feat(table-core): Further improve tree-shaking across features (#6626)"
+    },
+    {
+      "index": 39,
+      "sha": "ef60ec59",
+      "full_sha": "ef60ec599479556db51c99a92d005282bd02afda",
+      "subject": "fix(svelte-table): set App* contexts in their own components (#6618)"
+    },
+    {
+      "index": 40,
+      "sha": "2d5f5b65",
+      "full_sha": "2d5f5b65a98350949ac9ce7397a29ee9bbe2fd5e",
+      "subject": "fix(table-core): add `export {}` to declaration files without an export statement (#6620)"
+    },
+    {
+      "index": 41,
+      "sha": "3d3648f7",
+      "full_sha": "3d3648f788310465e135c09fd3f803ef25a92c18",
+      "subject": "fix(react-table, preact-table): refresh AppTable context under cached elements (#6631)"
+    },
+    {
+      "index": 42,
+      "sha": "e26e988c",
+      "full_sha": "e26e988cba9864d678994bdabeb352b706a5d685",
+      "subject": "Fix outdated repository name in bug report template (#6606)"
+    },
+    {
+      "index": 43,
+      "sha": "67e8251a",
+      "full_sha": "67e8251a34edc96c3d68c3bbba88bf26f9103844",
+      "subject": "fix(svelte-table, vue-table): Keep App* wrappers in sync with new cells and headers (#6633)"
+    },
+    {
+      "index": 44,
+      "sha": "95c47684",
+      "full_sha": "95c4768496c07b45b1e65d8e33c3291ac66eae9b",
+      "subject": "ci: Version Packages (#6632)"
+    },
+    {
+      "index": 45,
+      "sha": "c14e0221",
+      "full_sha": "c14e0221b1e656c7bb35e7b3d4cdf188719a3599",
+      "subject": "ci: update TanStack config pins for Changesets v3 (#6637)"
+    },
+    {
+      "index": 46,
+      "sha": "38ade3a3",
+      "full_sha": "38ade3a375c782ff3bd264b77b718a31ea9859e9",
+      "subject": "chore: Upgrade packages within the release-age window (#6662)"
+    },
+    {
+      "index": 47,
+      "sha": "564a459b",
+      "full_sha": "564a459b74834c77631e0d6fdba7661383bbc1b4",
+      "subject": "ci: Version Packages (#6663)"
+    },
+    {
+      "index": 48,
+      "sha": "1cfb2e57",
+      "full_sha": "1cfb2e57cbfecf25e3d4ee1bda32fbd65e4e0327",
+      "subject": "docs: use stable sponsor image URLs in READMEs (#6664)"
+    },
+    {
+      "index": 49,
+      "sha": "6d48b56f",
+      "full_sha": "6d48b56fa6391526b9e38214e13b46e90d5e9501",
+      "subject": "docs: remove CodeRabbit sponsor logo (#6671)"
+    },
+    {
+      "index": 50,
+      "sha": "9fd5282b",
+      "full_sha": "9fd5282b5d7d62401a7b60bcef21e7d0675f49c8",
+      "subject": "Refresh Table v9 docs and README (#6694)"
+    }
+  ]
+}

@@ -1,0 +1,122 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Ataraxy-Labs/shipbench/blob/main/submissions/submission.schema.json",
+  "title": "ShipBench Provider Submission",
+  "description": "Per-repository benchmark submission for 50 consecutive real merged commits pinned in repos/<slug>/manifest.json.",
+  "type": "object",
+  "required": [
+    "provider",
+    "slug",
+    "display_name",
+    "upstream_url",
+    "ecosystem",
+    "base_sha",
+    "runner_spec",
+    "base",
+    "commits"
+  ],
+  "properties": {
+    "provider": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]*$",
+      "description": "Provider slug matching the parent directory name under submissions/<provider>/."
+    },
+    "slug": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]*$",
+      "description": "Repository slug matching repos/<slug>/manifest.json and the filename stem."
+    },
+    "tag": {
+      "type": "string",
+      "description": "Optional run tag or benchmark batch identifier."
+    },
+    "display_name": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Human-readable owner/repo name (e.g. expressjs/express)."
+    },
+    "upstream_url": {
+      "type": "string",
+      "format": "uri",
+      "pattern": "^https://github\\.com/[^/]+/[^/]+$",
+      "description": "Canonical GitHub repository URL without trailing .git."
+    },
+    "ecosystem": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Language and test runner stack matching repos/<slug>/manifest.json."
+    },
+    "base_sha": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{7,40}$",
+      "description": "Base commit SHA matching repos/<slug>/manifest.json (prefix of at least 7 hex chars)."
+    },
+    "runner_spec": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Hardware, OS, runner type, and execution methodology disclosure."
+    },
+    "methodology_note": {
+      "type": "string",
+      "description": "Optional note describing caching, test selection, or parallelism."
+    },
+    "recorded_at": {
+      "type": "string",
+      "description": "Optional ISO-8601 UTC timestamp when the run completed."
+    },
+    "pricing_usd_per_min": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Optional published per-minute list price in USD for cost estimation."
+    },
+    "base": {
+      "type": "object",
+      "required": ["ok", "wall_s", "units_total"],
+      "properties": {
+        "ok": { "type": "boolean" },
+        "wall_s": { "type": ["number", "null"], "minimum": 0 },
+        "units_total": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "commits": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "index",
+          "sha",
+          "subject",
+          "touches_manifest",
+          "ok",
+          "wall_s",
+          "units_total",
+          "units_ran",
+          "units_carried",
+          "carry_pct"
+        ],
+        "properties": {
+          "index": { "type": "integer", "minimum": 1 },
+          "sha": { "type": "string", "pattern": "^[0-9a-f]{7,40}$" },
+          "full_sha": { "type": "string", "pattern": "^[0-9a-f]{40}$" },
+          "subject": { "type": "string" },
+          "files_changed": { "type": "integer", "minimum": 0 },
+          "touches_manifest": { "type": "boolean" },
+          "ok": { "type": "boolean" },
+          "wall_s": { "type": "number", "minimum": 0 },
+          "srv_wall_s": { "type": ["number", "null"], "minimum": 0 },
+          "units_total": { "type": "integer", "minimum": 0 },
+          "units_ran": { "type": "integer", "minimum": 0 },
+          "units_carried": { "type": "integer", "minimum": 0 },
+          "carry_pct": { "type": "number", "minimum": 0, "maximum": 100 },
+          "saved_s": { "type": ["number", "null"], "minimum": 0 },
+          "install_ran": { "type": "boolean" },
+          "failing": {
+            "type": "array",
+            "items": { "type": "string" }
+          }
+        }
+      }
+    }
+  }
+}

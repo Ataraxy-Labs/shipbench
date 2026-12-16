@@ -1,0 +1,3 @@
+# RealRepoBench .land/tests for pinojs/pino-pretty
+# Mirrors ci.yml `borp` (`node --test`) across {lib,test}/**/*.test.js directly against source.
+unit  .  {lib,test}/**/*.test.js  node --test {file}

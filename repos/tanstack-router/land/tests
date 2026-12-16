@@ -1,0 +1,30 @@
+# RealRepoBench .land/tests for TanStack/router
+# 1 build + 24 test lines covering 487 Vitest files across 23 packages/* (nx test:unit + start-plugin-core test:integration).
+# Every package export resolves to dist/ and nx test:unit dependsOn ^build, so all packages/* are built once
+# (pnpm topological order, no nx/Nx Cloud) and kept for the test units.
+# router-core: tests/*.perf.test.ts is excluded by its vite config unless RUN_BACKPRESSURE_PERF=1 (passWithNoTests).
+# solid-router runs twice upstream (`vitest && vitest --mode server`): jsdom tests/*.test.* + node tests/server/**.
+# start-plugin-core: no --project, so each file runs in the project that owns it (unit, or integration for tests/integration/**).
+build                  .                                 -                             pnpm --recursive --workspace-concurrency=8 --filter "./packages/*" run build  ;; cpu=16 keep
+eslint-plugin-start    packages/eslint-plugin-start      src/**/*.test.{ts,tsx}        ./node_modules/.bin/vitest run {file}  ;; after=build
+history                packages/history                  tests/**/*.test.{ts,tsx}      ./node_modules/.bin/vitest run {file}  ;; after=build
+react-router           packages/react-router             tests/**/*.test.{ts,tsx}      ./node_modules/.bin/vitest run {file}  ;; after=build
+react-start-client     packages/react-start-client       src/**/*.test.{ts,tsx}        ./node_modules/.bin/vitest run {file}  ;; after=build
+react-start-rsc        packages/react-start-rsc          tests/**/*.test.{ts,tsx}      ./node_modules/.bin/vitest run {file}  ;; after=build
+router-core            packages/router-core              tests/**/*.test.{ts,tsx}      ./node_modules/.bin/vitest run --passWithNoTests {file}  ;; after=build
+router-devtools-core   packages/router-devtools-core     tests/**/*.test.{ts,tsx}      ./node_modules/.bin/vitest run {file}  ;; after=build
+router-generator       packages/router-generator         tests/**/*.test.{ts,tsx}      ./node_modules/.bin/vitest run {file}  ;; after=build
+router-plugin          packages/router-plugin            tests/**/*.test.{ts,tsx}      ./node_modules/.bin/vitest run {file}  ;; after=build
+router-ssr-query-core  packages/router-ssr-query-core    tests/**/*.test.{ts,tsx}      ./node_modules/.bin/vitest run {file}  ;; after=build
+router-utils           packages/router-utils             tests/**/*.test.{ts,tsx}      ./node_modules/.bin/vitest run {file}  ;; after=build
+solid-router           packages/solid-router             tests/*.test.{ts,tsx}         ./node_modules/.bin/vitest run {file}  ;; after=build
+solid-router-server    packages/solid-router             tests/server/**/*.test.{ts,tsx}  ./node_modules/.bin/vitest run --mode server {file}  ;; after=build
+solid-start            packages/solid-start              tests/**/*.test.{ts,tsx}      ./node_modules/.bin/vitest run {file}  ;; after=build
+solid-start-client     packages/solid-start-client       src/**/*.test.{ts,tsx}        ./node_modules/.bin/vitest run {file}  ;; after=build
+start-client-core      packages/start-client-core        tests/**/*.test.{ts,tsx}      ./node_modules/.bin/vitest run {file}  ;; after=build
+start-fn-stubs         packages/start-fn-stubs           tests/**/*.test.{ts,tsx}      ./node_modules/.bin/vitest run {file}  ;; after=build
+start-plugin-core      packages/start-plugin-core        tests/**/*.test.{ts,tsx}      ./node_modules/.bin/vitest run {file}  ;; after=build cpu=4
+start-server-core      packages/start-server-core        tests/**/*.test.{ts,tsx}      ./node_modules/.bin/vitest run {file}  ;; after=build
+valibot-adapter        packages/valibot-adapter          tests/**/*.test.{ts,tsx}      ./node_modules/.bin/vitest run {file}  ;; after=build
+vue-router             packages/vue-router               tests/**/*.test.{ts,tsx}      ./node_modules/.bin/vitest run {file}  ;; after=build
+zod-adapter            packages/zod-adapter              tests/**/*.test.{ts,tsx}      ./node_modules/.bin/vitest run {file}  ;; after=build

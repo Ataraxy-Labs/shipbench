@@ -1,0 +1,12 @@
+# RealRepoBench .land/tests for honojs/hono
+# Mirrors ci.yml `main` (`pnpm run build` + `vp test --run` over vitest.config.ts projects main / jsx-runtime-default /
+# jsx-runtime-dom), `node` (runtime-tests/node project) and `bun` (`bun test runtime-tests/bun`) on Linux.
+# Each src file runs from the root so every project that includes it runs it (jsx/dom files run under all three).
+# --coverage.enabled=false: vitest.config.ts sets coverage.enabled: true (v8 provider); turning it off keeps upstream's
+# coverage-v8 from fighting Land's injected NodeV8 witness (only --coverage / --coverage.enabled[=true] opt a unit out).
+# --passWithNoTests: the two shared *.case.test.* fixtures match the glob but are excluded by the main project.
+build    .  -                              VP_HOME=/opt/vp-home pnpm run build  ;; cpu=4 keep
+src      .  src/**/*.test.{ts,tsx}         ./node_modules/.bin/vitest run --coverage.enabled=false --passWithNoTests {file}
+dts      .  build/*.test.ts                ./node_modules/.bin/vitest run --coverage.enabled=false --testTimeout 60000 {file}  ;; after=build cpu=2
+node     .  runtime-tests/node/*.test.ts   ./node_modules/.bin/vitest run --coverage.enabled=false {file}
+bun      .  runtime-tests/bun/*.test.{ts,tsx}  bun test --jsx-import-source ../../src/jsx ./{file}

@@ -1,0 +1,3 @@
+# RealRepoBench .land/tests for tj/commander.js
+# Mirrors tests.yml `node --test` directly against lib/ with zero build step.
+unit  .  tests/*.test.js  node --test {file}

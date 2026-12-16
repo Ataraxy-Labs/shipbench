@@ -1,0 +1,312 @@
+{
+  "name": "date-fns",
+  "display_name": "date-fns/date-fns",
+  "upstream_url": "https://github.com/date-fns/date-fns.git",
+  "default_branch": "main",
+  "ecosystem": "TypeScript / Vitest (pnpm + mise monorepo, function-per-folder library)",
+  "upstream_ci_file": ".github/workflows/node_tests.yaml",
+  "scope_note": "Mirrors node_tests.yaml (`mise //pkgs/core:test/node`) for a single Node (26.15.0, CI's mise `node = \"26\"`): the vitest `main` project over all 253 pkgs/core/src/**/test.ts files (one Land unit each, run against source, no build) plus the 15 fixed-TZ DST/formatISO/formatRFC3339 assertion scripts from scripts/test/tz.sh (plain `node` scripts, so no coverage witness and they rerun every commit). Excludes node.sh's other Node versions (22/24/25), tz_tests.yaml (`date-fns-test-tz` reruns the whole main suite under ~380 IANA zones and UTC offsets, a whole-suite sweep), browser_tests.yaml (Playwright Chromium), coverage.yaml, code_quality.yaml (tsc, oxlint, locale snapshot check), smoke tests and the @date-fns/tz, @date-fns/utc and temporarily (test.tp.ts) suites that CI does not run in these jobs.",
+  "base_sha": "a6bc0217",
+  "commits": [
+    {
+      "index": 1,
+      "sha": "261db2c2",
+      "full_sha": "261db2c2404e78319ce3a367a71bf0ff5047a0fa",
+      "subject": "Replace tsx with native Node.js"
+    },
+    {
+      "index": 2,
+      "sha": "14e38daf",
+      "full_sha": "14e38daf43e9d1c25cdac5b000d21b73000c0795",
+      "subject": "Add separate publishConfig to core package.json, consume workspace date-fns from the tz package tests"
+    },
+    {
+      "index": 3,
+      "sha": "cd8b9fcd",
+      "full_sha": "cd8b9fcd8dd8756a88cc882dd5aabc2591f94e1d",
+      "subject": "Speed up Vitest tests"
+    },
+    {
+      "index": 4,
+      "sha": "98170e3b",
+      "full_sha": "98170e3bf90a6b80783d6378389a1acfa7a3de64",
+      "subject": "Rename date-fns-tz-test -> date-fns-test-tz bin"
+    },
+    {
+      "index": 5,
+      "sha": "7473497a",
+      "full_sha": "7473497aa75da0ba79660af1a61a56449805ac6f",
+      "subject": "(utc): Update tests, add time zone tests"
+    },
+    {
+      "index": 6,
+      "sha": "4fca707b",
+      "full_sha": "4fca707b7cca1fcad3980bb0fd08751b217c604a",
+      "subject": "(tz): Add more edge tests"
+    },
+    {
+      "index": 7,
+      "sha": "ae81dbf6",
+      "full_sha": "ae81dbf6514c80e28252892ad3d057bc55405350",
+      "subject": "(tz): Add Antarctica/Casey edge test"
+    },
+    {
+      "index": 8,
+      "sha": "a4460d89",
+      "full_sha": "a4460d892ae3550b96a81c5d3293c19f473d4e1b",
+      "subject": "(tz): Fix DST hour calculations in certain cases"
+    },
+    {
+      "index": 9,
+      "sha": "4bcbc595",
+      "full_sha": "4bcbc59511c46cc381ac828f8d5e1beba097abab",
+      "subject": "(tz): Clean up package.json when building package"
+    },
+    {
+      "index": 10,
+      "sha": "923b94f5",
+      "full_sha": "923b94f518528c2490191283c660c133547fdeef",
+      "subject": "Fix locale tests after transitioning from tsx to vanilla Node.js"
+    },
+    {
+      "index": 11,
+      "sha": "a1991b14",
+      "full_sha": "a1991b1455a5fcc5e6091f5e9c6319296bb3f19c",
+      "subject": "Fix browser tests workflow by using correct mise task"
+    },
+    {
+      "index": 12,
+      "sha": "e5664c51",
+      "full_sha": "e5664c51e790230342ee590682be582a5fda8bda",
+      "subject": "Fix logotype in README"
+    },
+    {
+      "index": 13,
+      "sha": "d95aa862",
+      "full_sha": "d95aa8624d78f7d3dda01396533d671b6c1e74d8",
+      "subject": "Fix missing modularized optimization fallback (closes #4193)"
+    },
+    {
+      "index": 14,
+      "sha": "051fed01",
+      "full_sha": "051fed0194cd954f47c8a60dfff09793af012efd",
+      "subject": "Add `//pkgs/core:gen/locales/snapshots` task"
+    },
+    {
+      "index": 15,
+      "sha": "cd6ebdad",
+      "full_sha": "cd6ebdade912d652afe3fd1bb1bd83219f0bb8b6",
+      "subject": "Add basic `AGENTS.md`"
+    },
+    {
+      "index": 16,
+      "sha": "f3f19632",
+      "full_sha": "f3f19632bd3feb5b77daff8bc1614d5f29e4e499",
+      "subject": "Fix pt locale first day of week to be Sunday (#4195)"
+    },
+    {
+      "index": 17,
+      "sha": "39d1e142",
+      "full_sha": "39d1e14200cead9e4be5df88695b5e82082875ed",
+      "subject": "Add `pt` fix change log entry (#4195)"
+    },
+    {
+      "index": 18,
+      "sha": "b9c5865e",
+      "full_sha": "b9c5865edb7610c59e6b3694ed1e1691f4807688",
+      "subject": "Fix Chinese locale month parsing (#4194)"
+    },
+    {
+      "index": 19,
+      "sha": "f8d8fa8c",
+      "full_sha": "f8d8fa8cb900dba82ce0285db0177a9f1bfa7254",
+      "subject": "Split Chinese locale tests (#4194)"
+    },
+    {
+      "index": 20,
+      "sha": "da8c5489",
+      "full_sha": "da8c5489f62446356f4c7eabbc9e166b04b76e2e",
+      "subject": "Add change log entry for Chinese locale fix (#4194)"
+    },
+    {
+      "index": 21,
+      "sha": "c7ad6eb0",
+      "full_sha": "c7ad6eb0a0b712a4b4f6ad00a98b6b35a513fffb",
+      "subject": "Promote to v4.3.0"
+    },
+    {
+      "index": 22,
+      "sha": "8aa0373e",
+      "full_sha": "8aa0373ece55184e7817d4a3bbeee65eab3f267c",
+      "subject": "Update docs website secrets location in scripts"
+    },
+    {
+      "index": 23,
+      "sha": "baaca111",
+      "full_sha": "baaca1117e9ec317bb4d188e9cd254df15ce1c8e",
+      "subject": "Add `//pkgs/core:release/docs` task"
+    },
+    {
+      "index": 24,
+      "sha": "f95bcf18",
+      "full_sha": "f95bcf18b53e6832b2c575c24c98654a24f52699",
+      "subject": "(docs): Add missing `tsx` dependency"
+    },
+    {
+      "index": 25,
+      "sha": "424a783d",
+      "full_sha": "424a783de1fd974bcdbe907c9c5eb5154e9db29f",
+      "subject": "Fix docs release after moving to monorepo setup"
+    },
+    {
+      "index": 26,
+      "sha": "b6ad5acc",
+      "full_sha": "b6ad5acc5ab0b40777a2695ec074c2ffcd982763",
+      "subject": "Add flags to control package build script"
+    },
+    {
+      "index": 27,
+      "sha": "7bb2842d",
+      "full_sha": "7bb2842dac3d579f84b2de62f015335fb3ac734a",
+      "subject": "Switch `PACKAGE_OUTPUT_PATH` to `--dist` flag in the package build script"
+    },
+    {
+      "index": 28,
+      "sha": "224c1a20",
+      "full_sha": "224c1a209967dad359a2c2adc9a5b0ef72e4fe7b",
+      "subject": "Deprecate type tests as attw hangs on date-fns package"
+    },
+    {
+      "index": 29,
+      "sha": "651ead6f",
+      "full_sha": "651ead6faf331515814803faf457f5b9db7c9729",
+      "subject": "Split CDN bundles into separate @date-fns/cdn package"
+    },
+    {
+      "index": 30,
+      "sha": "9f5bdf5d",
+      "full_sha": "9f5bdf5d5a944772aa9668c4fa6567d89ca01fa9",
+      "subject": "Add positional argument to `test/smoke.sh` script"
+    },
+    {
+      "index": 31,
+      "sha": "ee65753c",
+      "full_sha": "ee65753cfc5d73cc9acd43aaa8012b3b233ddf32",
+      "subject": "Add root `mise :format` task"
+    },
+    {
+      "index": 32,
+      "sha": "d948ec15",
+      "full_sha": "d948ec151d395096de8a45fbcd9b1e79c26fda25",
+      "subject": "Preserve but deprecate CDN versions for v4, set up v5 with polyfills"
+    },
+    {
+      "index": 33,
+      "sha": "cd53d253",
+      "full_sha": "cd53d2538cfa318404eff7ade6449b49bf34562e",
+      "subject": "Promote to v4.4.0"
+    },
+    {
+      "index": 34,
+      "sha": "eefe7840",
+      "full_sha": "eefe78408f59540b1cac8e99adad0813e5d9adec",
+      "subject": "Fix `set` docs example"
+    },
+    {
+      "index": 35,
+      "sha": "4098115c",
+      "full_sha": "4098115cf705e3af7f663d8e5b0686e39a9f478a",
+      "subject": "Migrate to Rolldown as the packages builder"
+    },
+    {
+      "index": 36,
+      "sha": "a0a39220",
+      "full_sha": "a0a39220522ed1228445792c768ed887709aea5f",
+      "subject": "Fix `set` docs example"
+    },
+    {
+      "index": 37,
+      "sha": "18cbd436",
+      "full_sha": "18cbd436f1428d0f45f89f710df65f62546c42f0",
+      "subject": "Add Temporal docs, tests and code for `addHours`, `addISOWeekYears`, `addMilliseconds`, `addMinutes`, `addMonths` and `a"
+    },
+    {
+      "index": 38,
+      "sha": "fdc14901",
+      "full_sha": "fdc14901eea527d5e880b7432ab8e522c3e9dd2e",
+      "subject": "Add Temporal docs, tests and code for `addSeconds`, `addWeeks`, `addYears`, `areIntervalsOverlapping`, `clamp`, update e"
+    },
+    {
+      "index": 39,
+      "sha": "47e45fcf",
+      "full_sha": "47e45fcf44aa8e2094ecc991db3bca299c92afa7",
+      "subject": "Add Temporal docs, tests and code for `closestIndexTo`, `closestTo`, `compareAsc`, `compareDesc`, `daysToWeeks`, `differ"
+    },
+    {
+      "index": 40,
+      "sha": "6b20d209",
+      "full_sha": "6b20d2092dd9a204f378552be65876d8dddf79ef",
+      "subject": "Add Temporal docs, tests and code for `differenceInCalendarDays`, `differenceInCalendarMonths`, `differenceInCalendarMon"
+    },
+    {
+      "index": 41,
+      "sha": "a2819a71",
+      "full_sha": "a2819a71ee225d1414393abb5abc5b70733d57a4",
+      "subject": "Add Temporal docs, tests and code for `differenceInISOWeekYears`, `differenceInMilliseconds`, `differenceInMinutes`, `di"
+    },
+    {
+      "index": 42,
+      "sha": "21006241",
+      "full_sha": "21006241cf39789e1ac4671b0f225638ca55c698",
+      "subject": "Upgrade dev env"
+    },
+    {
+      "index": 43,
+      "sha": "766dea98",
+      "full_sha": "766dea98b704f119e221b8365909b44301500ae4",
+      "subject": "Fix tpStartOfISOWeekYear to return `Temporal.ZonedDateTime` when possible"
+    },
+    {
+      "index": 44,
+      "sha": "bb87ba5d",
+      "full_sha": "bb87ba5de482dd46d767d1b317db19032a06a370",
+      "subject": "Add Temporal docs, tests and code for `eachWeekendOfInterval`, `eachWeekendOfMonth`, `eachWeekendOfYear`, `eachYearOfInt"
+    },
+    {
+      "index": 45,
+      "sha": "717ce0a8",
+      "full_sha": "717ce0a807ea4c6b540d015b5c408723175b2838",
+      "subject": "Add Temporal docs, tests and code for `endOfDay`, `endOfDecade`, `endOfHour`, `endOfISOWeek`, `endOfISOWeekYear`, `endOf"
+    },
+    {
+      "index": 46,
+      "sha": "f34149bb",
+      "full_sha": "f34149bb1ba10046453e688207507e0d2c727e00",
+      "subject": "Add Temporal docs, tests and code for `endOfQuarter`, `endOfSecond`, `endOfToday`, `endOfTomorrow`, `endOfWeek`, `endOfY"
+    },
+    {
+      "index": 47,
+      "sha": "0ad00742",
+      "full_sha": "0ad007421d8fcc31ad057fc81dc99328ce594e54",
+      "subject": "Upgrade Oxfmt, fix formatting during package build, re-format repo"
+    },
+    {
+      "index": 48,
+      "sha": "91aea247",
+      "full_sha": "91aea2477c5c6b3345737aefbc08ebbe012f2c9d",
+      "subject": "Fix slow test in eachMinuteOfInterval"
+    },
+    {
+      "index": 49,
+      "sha": "df2af046",
+      "full_sha": "df2af046e45f0cca0f592fff5b36dc70d00d0f10",
+      "subject": "Separate main, temporarily and browser tests, adjust TZ tests to run single project"
+    },
+    {
+      "index": 50,
+      "sha": "a9739fb3",
+      "full_sha": "a9739fb3e5384a810e90d7376446f6d84ecc5029",
+      "subject": "Fix dev exports for fp & locale modules"
+    }
+  ]
+}

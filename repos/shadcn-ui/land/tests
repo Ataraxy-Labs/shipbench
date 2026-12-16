@@ -1,0 +1,9 @@
+# RealRepoBench .land/tests for shadcn-ui/ui
+# 4 lines covering the 127 unit test files of the 4 published packages that test.yml runs through turbo `test`.
+# The shadcn CLI vitest config aliases @shadcn/registry to source (packages/registry/vitest.alias.ts), so no tsup build is needed.
+# packages/react is a single unit because its vitest.config.ts excludes *.browser.test.* (Playwright browser mode), and
+# passing an excluded file explicitly makes vitest exit 1.
+helpers   packages/helpers   src/**/*.test.ts            ../../node_modules/.bin/vitest run {files}
+react     packages/react     -                           ../../node_modules/.bin/vitest run
+registry  packages/registry  src/**/*.test.{ts,tsx}      ../../node_modules/.bin/vitest run {file}
+shadcn    packages/shadcn    src/**/*.test.{ts,tsx}      ../../node_modules/.bin/vitest run {file}

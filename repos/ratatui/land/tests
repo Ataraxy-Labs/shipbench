@@ -1,0 +1,48 @@
+# RealRepoBench .land/tests for ratatui/ratatui (mirrors ci.yml test-libs: `cargo hack --ignore-private --exclude ratatui-crossterm test --lib --all-targets --all-features`
+# + the two ratatui-crossterm feature sets). One build unit per cargo-hack package invocation (same -p/feature selection as its test units => no recompiles).
+# The three tiny backend crates share one build/test pair; core/widgets lib suites are split into overlapping module shards (libtest filters + --skip rest).
+build-ratatui                     .  -  RUSTFLAGS="-Cinstrument-coverage" cargo test --locked --no-run -p ratatui --all-features --lib --tests  ;; cpu=8 keep
+ratatui-lib                       .  -  RUSTFLAGS="-Cinstrument-coverage" cargo test --locked --no-fail-fast -p ratatui --all-features --lib  ;; after=build-ratatui cpu=2
+ratatui-backend-termion           .  -  RUSTFLAGS="-Cinstrument-coverage" cargo test --locked --no-fail-fast -p ratatui --all-features --test backend_termion  ;; after=build-ratatui cpu=2
+ratatui-state-serde               .  -  RUSTFLAGS="-Cinstrument-coverage" cargo test --locked --no-fail-fast -p ratatui --all-features --test state_serde  ;; after=build-ratatui cpu=2
+ratatui-stateful-widget-ref-dyn   .  -  RUSTFLAGS="-Cinstrument-coverage" cargo test --locked --no-fail-fast -p ratatui --all-features --test stateful_widget_ref_dyn  ;; after=build-ratatui cpu=2
+ratatui-stylize                   .  -  RUSTFLAGS="-Cinstrument-coverage" cargo test --locked --no-fail-fast -p ratatui --all-features --test stylize  ;; after=build-ratatui cpu=2
+ratatui-terminal                  .  -  RUSTFLAGS="-Cinstrument-coverage" cargo test --locked --no-fail-fast -p ratatui --all-features --test terminal  ;; after=build-ratatui cpu=2
+ratatui-text-style                .  -  RUSTFLAGS="-Cinstrument-coverage" cargo test --locked --no-fail-fast -p ratatui --all-features --test text_style  ;; after=build-ratatui cpu=2
+ratatui-widgets-barchart          .  -  RUSTFLAGS="-Cinstrument-coverage" cargo test --locked --no-fail-fast -p ratatui --all-features --test widgets_barchart  ;; after=build-ratatui cpu=2
+ratatui-widgets-block             .  -  RUSTFLAGS="-Cinstrument-coverage" cargo test --locked --no-fail-fast -p ratatui --all-features --test widgets_block  ;; after=build-ratatui cpu=2
+ratatui-widgets-calendar          .  -  RUSTFLAGS="-Cinstrument-coverage" cargo test --locked --no-fail-fast -p ratatui --all-features --test widgets_calendar  ;; after=build-ratatui cpu=2
+ratatui-widgets-canvas            .  -  RUSTFLAGS="-Cinstrument-coverage" cargo test --locked --no-fail-fast -p ratatui --all-features --test widgets_canvas  ;; after=build-ratatui cpu=2
+ratatui-widgets-chart             .  -  RUSTFLAGS="-Cinstrument-coverage" cargo test --locked --no-fail-fast -p ratatui --all-features --test widgets_chart  ;; after=build-ratatui cpu=2
+ratatui-widgets-gauge             .  -  RUSTFLAGS="-Cinstrument-coverage" cargo test --locked --no-fail-fast -p ratatui --all-features --test widgets_gauge  ;; after=build-ratatui cpu=2
+ratatui-widgets-list              .  -  RUSTFLAGS="-Cinstrument-coverage" cargo test --locked --no-fail-fast -p ratatui --all-features --test widgets_list  ;; after=build-ratatui cpu=2
+ratatui-widgets-paragraph         .  -  RUSTFLAGS="-Cinstrument-coverage" cargo test --locked --no-fail-fast -p ratatui --all-features --test widgets_paragraph  ;; after=build-ratatui cpu=2
+ratatui-widgets-table             .  -  RUSTFLAGS="-Cinstrument-coverage" cargo test --locked --no-fail-fast -p ratatui --all-features --test widgets_table  ;; after=build-ratatui cpu=2
+ratatui-widgets-tabs              .  -  RUSTFLAGS="-Cinstrument-coverage" cargo test --locked --no-fail-fast -p ratatui --all-features --test widgets_tabs  ;; after=build-ratatui cpu=2
+build-core                        .  -  RUSTFLAGS="-Cinstrument-coverage" cargo test --locked --no-run -p ratatui-core --all-features --lib --tests  ;; cpu=4 keep
+core-text                         .  -  RUSTFLAGS="-Cinstrument-coverage" cargo test --locked --no-fail-fast -p ratatui-core --all-features --lib -- text::  ;; after=build-core cpu=2
+core-layout                       .  -  RUSTFLAGS="-Cinstrument-coverage" cargo test --locked --no-fail-fast -p ratatui-core --all-features --lib -- layout::  ;; after=build-core cpu=2
+core-buffer                       .  -  RUSTFLAGS="-Cinstrument-coverage" cargo test --locked --no-fail-fast -p ratatui-core --all-features --lib -- buffer::  ;; after=build-core cpu=2
+core-style                        .  -  RUSTFLAGS="-Cinstrument-coverage" cargo test --locked --no-fail-fast -p ratatui-core --all-features --lib -- style::  ;; after=build-core cpu=2
+core-lib-rest                     .  -  RUSTFLAGS="-Cinstrument-coverage" cargo test --locked --no-fail-fast -p ratatui-core --all-features --lib -- --skip text:: --skip layout:: --skip buffer:: --skip style::  ;; after=build-core cpu=2
+core-rect                         .  -  RUSTFLAGS="-Cinstrument-coverage" cargo test --locked --no-fail-fast -p ratatui-core --all-features --test rect  ;; after=build-core cpu=2
+build-widgets                     .  -  RUSTFLAGS="-Cinstrument-coverage" cargo test --locked --no-run -p ratatui-widgets --all-features --lib --tests  ;; cpu=4 keep
+widgets-table                     .  -  RUSTFLAGS="-Cinstrument-coverage" cargo test --locked --no-fail-fast -p ratatui-widgets --all-features --lib -- table::  ;; after=build-widgets cpu=2
+widgets-list                      .  -  RUSTFLAGS="-Cinstrument-coverage" cargo test --locked --no-fail-fast -p ratatui-widgets --all-features --lib -- list::  ;; after=build-widgets cpu=2
+widgets-block                     .  -  RUSTFLAGS="-Cinstrument-coverage" cargo test --locked --no-fail-fast -p ratatui-widgets --all-features --lib -- block::  ;; after=build-widgets cpu=2
+widgets-paragraph                 .  -  RUSTFLAGS="-Cinstrument-coverage" cargo test --locked --no-fail-fast -p ratatui-widgets --all-features --lib -- paragraph::  ;; after=build-widgets cpu=2
+widgets-lib-rest                  .  -  RUSTFLAGS="-Cinstrument-coverage" cargo test --locked --no-fail-fast -p ratatui-widgets --all-features --lib -- --skip table:: --skip list:: --skip block:: --skip paragraph::  ;; after=build-widgets cpu=2
+widgets-auto-traits               .  -  RUSTFLAGS="-Cinstrument-coverage" cargo test --locked --no-fail-fast -p ratatui-widgets --all-features --test auto_traits  ;; after=build-widgets cpu=2
+build-macros                      .  -  RUSTFLAGS="-Cinstrument-coverage" cargo test --locked --no-run -p ratatui-macros --all-features --lib --tests  ;; cpu=4 keep
+macros-lib                        .  -  RUSTFLAGS="-Cinstrument-coverage" cargo test --locked --no-fail-fast -p ratatui-macros --all-features --lib  ;; after=build-macros cpu=2
+macros-trybuild                   .  -  RUSTFLAGS="-Cinstrument-coverage" cargo test --locked --no-fail-fast -p ratatui-macros --all-features --test macros  ;; after=build-macros cpu=2
+macros-text-styling               .  -  RUSTFLAGS="-Cinstrument-coverage" cargo test --locked --no-fail-fast -p ratatui-macros --all-features --test text_styling  ;; after=build-macros cpu=2
+build-calendar                    .  -  RUSTFLAGS="-Cinstrument-coverage" cargo test --locked --no-run -p ratatui-calendar --all-features --lib --tests  ;; cpu=4 keep
+calendar-lib                      .  -  RUSTFLAGS="-Cinstrument-coverage" cargo test --locked --no-fail-fast -p ratatui-calendar --all-features --lib  ;; after=build-calendar cpu=2
+calendar-auto-traits              .  -  RUSTFLAGS="-Cinstrument-coverage" cargo test --locked --no-fail-fast -p ratatui-calendar --all-features --test auto_traits  ;; after=build-calendar cpu=2
+build-backends                    .  -  RUSTFLAGS="-Cinstrument-coverage" cargo test --locked --no-run -p ratatui-termina -p ratatui-termion -p ratatui-termwiz --all-features --lib --tests  ;; cpu=4 keep
+backends-termina-termion-termwiz  .  -  RUSTFLAGS="-Cinstrument-coverage" cargo test --locked --no-fail-fast -p ratatui-termina -p ratatui-termion -p ratatui-termwiz --all-features --lib --tests  ;; after=build-backends cpu=2
+build-crossterm-028               .  -  RUSTFLAGS="-Cinstrument-coverage" cargo test --locked --no-run -p ratatui-crossterm --no-default-features --features serde,underline-color,unstable,unstable-backend-writer,crossterm_0_28 --lib  ;; cpu=4 keep
+crossterm-028                     .  -  RUSTFLAGS="-Cinstrument-coverage" cargo test --locked --no-fail-fast -p ratatui-crossterm --no-default-features --features serde,underline-color,unstable,unstable-backend-writer,crossterm_0_28 --lib  ;; after=build-crossterm-028 cpu=2
+build-crossterm-029               .  -  RUSTFLAGS="-Cinstrument-coverage" cargo test --locked --no-run -p ratatui-crossterm --no-default-features --features serde,underline-color,unstable,unstable-backend-writer,crossterm_0_29 --lib  ;; cpu=4 keep
+crossterm-029                     .  -  RUSTFLAGS="-Cinstrument-coverage" cargo test --locked --no-fail-fast -p ratatui-crossterm --no-default-features --features serde,underline-color,unstable,unstable-backend-writer,crossterm_0_29 --lib  ;; after=build-crossterm-029 cpu=2

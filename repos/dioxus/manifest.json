@@ -1,0 +1,312 @@
+{
+  "name": "dioxus",
+  "display_name": "DioxusLabs/dioxus",
+  "upstream_url": "https://github.com/DioxusLabs/dioxus.git",
+  "default_branch": "main",
+  "ecosystem": "Rust / cargo workspace (UI framework, 120+ members)",
+  "upstream_ci_file": ".github/workflows/main.yml",
+  "scope_note": "Runs lib + every integration-test binary (present at base and HEAD) of 16 core packages in two groups on Rust 1.96.1: runtime (dioxus-vdom 35 files, vdom-macro, core, ssr, signals, stores, hooks, generational-box, router, dioxus facade) and tooling (rsx, autofmt, rsx-hotreload, rsx-rosetta, html-internal-macro, const-serialize): 2 build units + 95 test units. Excludes (vs CI's whole-workspace run): dioxus-cli/dx and dx-* (huge CLI build), desktop/native/native-dom (webkit/GPU), web/fullstack/fullstack-server/liveview/interpreter, manganis, subsecond, wasm-split, playwright harness crates, examples and their --examples builds, fuzz/oracle, dioxus-check (not at base), doctests, release-unoptimized profile rerun, clippy/docs/bundles/cross/nix/minimal-versions jobs.",
+  "base_sha": "7dfd07eb",
+  "commits": [
+    {
+      "index": 1,
+      "sha": "17d9a592",
+      "full_sha": "17d9a5924e845e4f37deca3fada6c35d1d836af0",
+      "subject": "CI: bump stable Rust pin to 1.94.1 (#6070)"
+    },
+    {
+      "index": 2,
+      "sha": "97adf791",
+      "full_sha": "97adf7915e1adfef4e2da436c9bd0b6add0dfa39",
+      "subject": "fix(fullstack): bubble Bytes::from_request errors instead of panicking (#5803)"
+    },
+    {
+      "index": 3,
+      "sha": "0876d5e3",
+      "full_sha": "0876d5e3b1ff4790cebb20b66eb53ec60913e102",
+      "subject": "Fix FreeBSD/BSD support in dx CLI and dioxus-asset-resolver (#6104)"
+    },
+    {
+      "index": 4,
+      "sha": "0a7242a2",
+      "full_sha": "0a7242a2a72b08975584bf8ecb05076a5ee0b9c7",
+      "subject": "Fix clippy lints from Rust 1.100 (#6078)"
+    },
+    {
+      "index": 5,
+      "sha": "80b7ae90",
+      "full_sha": "80b7ae907a8161ff6f02c8bbad88c2fca9003748",
+      "subject": "Remove redundant homepage fields from Cargo.toml (#6112)"
+    },
+    {
+      "index": 6,
+      "sha": "81fc1b4e",
+      "full_sha": "81fc1b4ec064a44ba4c628c42fe9534af1bf4787",
+      "subject": "Sync Dioxus Native with Blitz 0.3.0-beta.5 (#6114)"
+    },
+    {
+      "index": 7,
+      "sha": "7b93ab5e",
+      "full_sha": "7b93ab5e68d80facdd8e53a0587a99d2a7976ef4",
+      "subject": "feat(html): add swap_event_converter and update_event_converter (#6119)"
+    },
+    {
+      "index": 8,
+      "sha": "0d633cf4",
+      "full_sha": "0d633cf4afa4b50babaa3532414bd481da4267c0",
+      "subject": "native-dom: sync public event constructors/exports from blitz#1760 (#6120)"
+    },
+    {
+      "index": 9,
+      "sha": "bbd95340",
+      "full_sha": "bbd95340e653d92dbeb4fc29ac5a2fd815f2e685",
+      "subject": "Speed up const evaluation of asset link sections (#6111)"
+    },
+    {
+      "index": 10,
+      "sha": "b7ad73f0",
+      "full_sha": "b7ad73f0d321753b884367e6d64d42a18735fb01",
+      "subject": "Add mounted pointer capture for web and desktop (#6121)"
+    },
+    {
+      "index": 11,
+      "sha": "aa878d59",
+      "full_sha": "aa878d593051b3441806979f0e9afd0207612209",
+      "subject": "Give pen pointers their own pointer ID in Dioxus Native (#6125)"
+    },
+    {
+      "index": 12,
+      "sha": "88e2fed5",
+      "full_sha": "88e2fed52c4d6337de447149eb628252ac00b045",
+      "subject": "ci: disable macOS (beta) Playwright job (#6139)"
+    },
+    {
+      "index": 13,
+      "sha": "07753c9e",
+      "full_sha": "07753c9e717c60abcb567f502dd040b5abc2be4a",
+      "subject": "dx: Fix cargo fingerprints busting and build dir resolution (#6137)"
+    },
+    {
+      "index": 14,
+      "sha": "47969640",
+      "full_sha": "4796964099f3f3eed50f952e921b92ff2bb0271e",
+      "subject": "dx: When using a shared target dir, keep intermediate files separate per workspace (#6140)"
+    },
+    {
+      "index": 15,
+      "sha": "ae32d835",
+      "full_sha": "ae32d835c65889b53f171811788eea3737bb1b63",
+      "subject": "dx: archive fat-link deps from cargo's build dir and skip empty cached archives (#6138)"
+    },
+    {
+      "index": 16,
+      "sha": "c92e8c74",
+      "full_sha": "c92e8c74454351c3f293eb84e1109a6abce3ea18",
+      "subject": "Rename dioxus-const-vec to const-array-vec (#6144)"
+    },
+    {
+      "index": 17,
+      "sha": "1608a470",
+      "full_sha": "1608a4700fccee3a8d0b995d6aec733605f6d8e7",
+      "subject": "notes: document each crate in CRATES.md, grouped by layer (#6143)"
+    },
+    {
+      "index": 18,
+      "sha": "afff8a43",
+      "full_sha": "afff8a4327f4100be30867486f09297112511d11",
+      "subject": "notes: add crate counts to each group in CRATES.md (#6145)"
+    },
+    {
+      "index": 19,
+      "sha": "22599d90",
+      "full_sha": "22599d90e8d1f9f0fe90fad1400f65c18478d78a",
+      "subject": "notes: add external repository categories to CRATES.md (#6146)"
+    },
+    {
+      "index": 20,
+      "sha": "d61dc98e",
+      "full_sha": "d61dc98e72291e8ef6a42ce8395760694d07358d",
+      "subject": "notes: add dioxus-test, docsite and dioxus-template to CRATES.md (#6147)"
+    },
+    {
+      "index": 21,
+      "sha": "60748099",
+      "full_sha": "60748099db268dfd13a6463bf51d8fa09477178e",
+      "subject": "notes: remove docsite from CRATES.md (#6148)"
+    },
+    {
+      "index": 22,
+      "sha": "5846aa74",
+      "full_sha": "5846aa745181f1570ee09cba5f69a04cc9648960",
+      "subject": "Use `dioxus-core` rather than `dioxus` in core crate tests (#6149)"
+    },
+    {
+      "index": 23,
+      "sha": "99db8514",
+      "full_sha": "99db8514b02c7f8c707dbcad621babf4d0981e95",
+      "subject": "Bump versions for 0.8.0-alpha.4 release (#6150)"
+    },
+    {
+      "index": 24,
+      "sha": "8131250c",
+      "full_sha": "8131250ca8b43ef1e502d0d751bc13e22d7a999a",
+      "subject": "Use path dependencies for internal dev-dependencies"
+    },
+    {
+      "index": 25,
+      "sha": "b884f2a4",
+      "full_sha": "b884f2a47121618d86146987f268d57cd71b53a8",
+      "subject": "Use path dev-dependencies on dioxus in core library crates"
+    },
+    {
+      "index": 26,
+      "sha": "518b0b5d",
+      "full_sha": "518b0b5d7530b20575c021cee06d56dd606dfe66",
+      "subject": "Use path dev-dependencies for all in-repo crates"
+    },
+    {
+      "index": 27,
+      "sha": "9f8a6c3a",
+      "full_sha": "9f8a6c3aa0b0bbba6e086dc9e714972dd379153c",
+      "subject": "Move dioxus-asset-resolver to the base category"
+    },
+    {
+      "index": 28,
+      "sha": "5cd99d29",
+      "full_sha": "5cd99d29d6875e755b5d341a9550a07a368614f6",
+      "subject": "Upgrade Blitz to 0.3.0-beta.6 (#6153)"
+    },
+    {
+      "index": 29,
+      "sha": "c5f99113",
+      "full_sha": "c5f991137e284c31f06a0000458bbf06d7425232",
+      "subject": "Implement pointer capture in Dioxus Native (#6135)"
+    },
+    {
+      "index": 30,
+      "sha": "765a83a9",
+      "full_sha": "765a83a91d3c899bc9ed1c989cfb1b0856faf570",
+      "subject": "Support onresize in Dioxus Native (#6152)"
+    },
+    {
+      "index": 31,
+      "sha": "736f4ae7",
+      "full_sha": "736f4ae77ab0d940e9c115c415fc7b77c5895226",
+      "subject": "Sync Native pointer capture with Blitz (#6154)"
+    },
+    {
+      "index": 32,
+      "sha": "75d1c3ac",
+      "full_sha": "75d1c3ac67851061ad81184d482a43ada3f8ba66",
+      "subject": "dx: enable https and ssh features on git2 0.21 (#6161)"
+    },
+    {
+      "index": 33,
+      "sha": "17f91c56",
+      "full_sha": "17f91c563c736b333fa4eb81258aff40a8fa2524",
+      "subject": "Build musl dx binaries with cargo instead of cross (#6158)"
+    },
+    {
+      "index": 34,
+      "sha": "96f4e3a0",
+      "full_sha": "96f4e3a021c34d93d14f12ebdd799e66ce34a112",
+      "subject": "Add dioxus-timers (moved from dioxus-sdk-time) (#6162)"
+    },
+    {
+      "index": 35,
+      "sha": "d1d88395",
+      "full_sha": "d1d883956cb9d762e1f14d1429b03e3ccb4234ac",
+      "subject": "dx: vendor OpenSSL in musl builds (#6164)"
+    },
+    {
+      "index": 36,
+      "sha": "53c8f455",
+      "full_sha": "53c8f4555bcbc1c0869b3d8e5ead760d2ea37743",
+      "subject": "native: add use_color_scheme and set_color_scheme (#6169)"
+    },
+    {
+      "index": 37,
+      "sha": "ad16faff",
+      "full_sha": "ad16faff39b704cc74a7c381748a185fb8a5a825",
+      "subject": "chore(dx): bump bundled Tailwind CSS v4 CLI to v4.3.5 (#6202)"
+    },
+    {
+      "index": 38,
+      "sha": "31b0f860",
+      "full_sha": "31b0f8603b4c72839b76452e073aa2c6d955badf",
+      "subject": "Run the rustc cargo hands the rustc wrapper, not the first rustc on PATH (#6195)"
+    },
+    {
+      "index": 39,
+      "sha": "80d05661",
+      "full_sha": "80d0566192be9fbd0fd3d161bfebdee91e282639",
+      "subject": "Bump MSRV to 1.96.1 (#6207)"
+    },
+    {
+      "index": 40,
+      "sha": "4a6c93f3",
+      "full_sha": "4a6c93f353605306ae1441bf6d510231dd657399",
+      "subject": "desktop: add `with_input_accessory_view_builder` to `Config` and `WindowConfig` on iOS (#6197)"
+    },
+    {
+      "index": 41,
+      "sha": "db54dff3",
+      "full_sha": "db54dff31d768eb3af007cdd50a3380f1b25b10a",
+      "subject": "Fix native DOM attribute namespaces (#6191)"
+    },
+    {
+      "index": 42,
+      "sha": "95e13041",
+      "full_sha": "95e13041a6edd1883663c39fadeb5380c9012162",
+      "subject": "dx: size the wasm hot-patch table grow by element segment length, not unique names (#6216)"
+    },
+    {
+      "index": 43,
+      "sha": "81bba01e",
+      "full_sha": "81bba01e1a9dbd8339259f05177fe1e3c9d5920d",
+      "subject": "Upgrade Blitz to 0.3.0-beta.7 and sync native crates (#6217)"
+    },
+    {
+      "index": 44,
+      "sha": "eda7ffc5",
+      "full_sha": "eda7ffc5f730abf0257c66eab78ff790aae593e0",
+      "subject": "Add await_all_animations to MountedData (#6222)"
+    },
+    {
+      "index": 45,
+      "sha": "cc445a16",
+      "full_sha": "cc445a164ce6ce68b31e53a5399c4a5bb7827823",
+      "subject": "dioxus-native: make plain <a href> links work (#6230)"
+    },
+    {
+      "index": 46,
+      "sha": "a95cb5ca",
+      "full_sha": "a95cb5ca9a8158c24537ce111846439c89cc3cf7",
+      "subject": "dx: include the source path in css module asset hashes (#6231)"
+    },
+    {
+      "index": 47,
+      "sha": "f160d99f",
+      "full_sha": "f160d99f4412070730cac8af32a760874e5ff294",
+      "subject": "Ignore patch version in dx compatibility check (#6253)"
+    },
+    {
+      "index": 48,
+      "sha": "30ad2561",
+      "full_sha": "30ad25614077dd2b15beac6dd307be6c83072155",
+      "subject": "Extract dioxus-check from the CLI (#6255)"
+    },
+    {
+      "index": 49,
+      "sha": "315a9853",
+      "full_sha": "315a9853201fd168f32ee1d03c0f4ea6d83f9ec3",
+      "subject": "Extract dx-bundler crate from packages/dx (#6257)"
+    },
+    {
+      "index": 50,
+      "sha": "901fcfd0",
+      "full_sha": "901fcfd0289496e60b1c92bae4ff677e8a81a4bf",
+      "subject": "Extract dx-asset-optimizer crate from packages/dx (#6256)"
+    }
+  ]
+}

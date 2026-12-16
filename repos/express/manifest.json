@@ -1,0 +1,312 @@
+{
+  "name": "express",
+  "display_name": "expressjs/express",
+  "upstream_url": "https://github.com/expressjs/express.git",
+  "default_branch": "master",
+  "ecosystem": "JavaScript / Node.js / Mocha",
+  "upstream_ci_file": ".github/workflows/ci.yml",
+  "scope_note": "Mirrors ci.yml `mocha --require test/support/env --check-leaks` across all unit and acceptance test files in test/*.js and test/acceptance/*.js directly against lib/ on Node 24 with zero build step. Excludes eslint.",
+  "base_sha": "e5099198",
+  "commits": [
+    {
+      "index": 1,
+      "sha": "8e022edc",
+      "full_sha": "8e022edc9185f540a3fcecaf5e56b850d919cdac",
+      "subject": "docs: update npm install docs URL in Readme.md (#7159)"
+    },
+    {
+      "index": 2,
+      "sha": "e7fd63a3",
+      "full_sha": "e7fd63a3878596154dd0693e92a8e5e41a45647c",
+      "subject": "build(deps): bump actions/download-artifact from 8.0.0 to 8.0.1 (#7148)"
+    },
+    {
+      "index": 3,
+      "sha": "8cc3afa8",
+      "full_sha": "8cc3afa8e35e1a62ccf48276d456278455eb784d",
+      "subject": "build(deps): bump actions/setup-node from 6.2.0 to 6.3.0 (#7149)"
+    },
+    {
+      "index": 4,
+      "sha": "6340c1ea",
+      "full_sha": "6340c1eaaedc0ddcae8be8df2cdb1d2e961cbf2f",
+      "subject": "build(deps): bump github/codeql-action from 4.32.4 to 4.35.1 (#7150)"
+    },
+    {
+      "index": 5,
+      "sha": "f873ac23",
+      "full_sha": "f873ac23124ffcff8c040b4bd257b32c29828d53",
+      "subject": "fixed typo in history.md (#7191)"
+    },
+    {
+      "index": 6,
+      "sha": "2eae22b1",
+      "full_sha": "2eae22b1e12df345e314a4db483052a780e0ba0b",
+      "subject": "chore: ensure safe config in the npmrc (#7144)"
+    },
+    {
+      "index": 7,
+      "sha": "f5c159b1",
+      "full_sha": "f5c159b112e8ac6e3b2b022eff03ad727d4ff98a",
+      "subject": "ci: build express with node.js v26 (#7218)"
+    },
+    {
+      "index": 8,
+      "sha": "64576bde",
+      "full_sha": "64576bde91c6fbe8214006207f56cb84e7ab9274",
+      "subject": "build(deps): bump actions/setup-node from 6.3.0 to 6.4.0 (#7210)"
+    },
+    {
+      "index": 9,
+      "sha": "777001a0",
+      "full_sha": "777001a0f52aaf761f8b95afc02bee19c87a0158",
+      "subject": "build(deps): bump actions/upload-artifact from 7.0.0 to 7.0.1 (#7211)"
+    },
+    {
+      "index": 10,
+      "sha": "dae209ae",
+      "full_sha": "dae209ae6559c29cfca2a1f4414c51d89ea643d5",
+      "subject": "build(deps): bump github/codeql-action from 4.35.1 to 4.35.2 (#7212)"
+    },
+    {
+      "index": 11,
+      "sha": "a08da78e",
+      "full_sha": "a08da78e64a7fdc610d453fb7771754091d8ed3b",
+      "subject": "deps: bump qs minimum to 6.15.2 (#7305)"
+    },
+    {
+      "index": 12,
+      "sha": "cb19f041",
+      "full_sha": "cb19f04170fc815321d40dcd3bc620ae03c828cd",
+      "subject": "Upgrade `content-type` (#7234)"
+    },
+    {
+      "index": 13,
+      "sha": "90ec6206",
+      "full_sha": "90ec6206d3275fdf2787f2028c6f48a2d92e8042",
+      "subject": "Improve error logging by logging full error object (#6464)"
+    },
+    {
+      "index": 14,
+      "sha": "9d8223d9",
+      "full_sha": "9d8223d92ee81137a50a28eb6ad55a096791091d",
+      "subject": "fix: replace deprecated trimRight() with trimEnd() (#7265)"
+    },
+    {
+      "index": 15,
+      "sha": "b3004cb8",
+      "full_sha": "b3004cb8c825321279efa48d6ad115d91a6c1b83",
+      "subject": "build(deps): bump github/codeql-action from 4.35.2 to 4.36.0 (#7297)"
+    },
+    {
+      "index": 16,
+      "sha": "59e205a5",
+      "full_sha": "59e205a57a04fced6bb7b8ec0b5dec29461a9996",
+      "subject": "Upgrade `content-disposition` (#7233)"
+    },
+    {
+      "index": 17,
+      "sha": "18e5985b",
+      "full_sha": "18e5985b8a9d5e8423db0a9121f22bdaecd5b120",
+      "subject": "fix(res.send): add Content-Length header only if Transfer-Encoding is not present (#4893)"
+    },
+    {
+      "index": 18,
+      "sha": "66878d3e",
+      "full_sha": "66878d3e70437ba7b887ec519a3e33edc5bca0c7",
+      "subject": "docs: use the new logo (#7316)"
+    },
+    {
+      "index": 19,
+      "sha": "5175d2f3",
+      "full_sha": "5175d2f357e9c6fac998812b3fc22a1a90ead988",
+      "subject": "build(deps): bump actions/checkout from 6.0.2 to 7.0.0 (#7345)"
+    },
+    {
+      "index": 20,
+      "sha": "ba006766",
+      "full_sha": "ba006766fb964571723138708eacaba0f55759cd",
+      "subject": "build(deps-dev): bump morgan from 1.10.1 to 1.11.0 (#7353)"
+    },
+    {
+      "index": 21,
+      "sha": "ae6dd376",
+      "full_sha": "ae6dd37680e3a00618d6c8a3e522f0ee4eeba1a4",
+      "subject": "feat: allow conditional revalidation for QUERY requests (#7366)"
+    },
+    {
+      "index": 22,
+      "sha": "a3714473",
+      "full_sha": "a3714473feb3d2908add734d340e7755fd85e0a3",
+      "subject": "build(deps-dev): bump hbs from 4.2.0 to 4.2.1 (#7152)"
+    },
+    {
+      "index": 23,
+      "sha": "8ba0c07f",
+      "full_sha": "8ba0c07fdcb3d7931934942afd4ce6a73806af31",
+      "subject": "deps: bump body-parser to ^2.3.0 to fix CVE-2026-12590 (#7390)"
+    },
+    {
+      "index": 24,
+      "sha": "28f732e9",
+      "full_sha": "28f732e98f5414391a4de55081f8c1cf239de9fc",
+      "subject": "build(deps): bump actions/checkout from 7.0.0 to 7.0.1 (#7403)"
+    },
+    {
+      "index": 25,
+      "sha": "91d333b4",
+      "full_sha": "91d333b4cfea158c9798d32e6665d36bd8e37c3d",
+      "subject": "docs(res.location): clean up deprecated back string references (#7406)"
+    },
+    {
+      "index": 26,
+      "sha": "2574a53b",
+      "full_sha": "2574a53bbc52cbb3c2a68c080a931d8624fdb5c7",
+      "subject": "build(deps): bump coverallsapp/github-action from 2.3.7 to 2.3.8 (#7399)"
+    },
+    {
+      "index": 27,
+      "sha": "023767fe",
+      "full_sha": "023767fe9872e029271df1418f73401bff20ff40",
+      "subject": "build(deps): bump github/codeql-action/upload-sarif (#7400)"
+    },
+    {
+      "index": 28,
+      "sha": "c35284ee",
+      "full_sha": "c35284ee7afddb267da747b8c1d66de71982c026",
+      "subject": "chore: group github actions updates (#7460)"
+    },
+    {
+      "index": 29,
+      "sha": "4fe723da",
+      "full_sha": "4fe723dad4c93de3a2c37f923563a06798d98db6",
+      "subject": "build(deps-dev): bump hbs from 4.2.1 to 4.3.0 (#7450)"
+    },
+    {
+      "index": 30,
+      "sha": "4e65ec98",
+      "full_sha": "4e65ec983d332edc0dfc0e8b5efb7fa4fbb432d8",
+      "subject": "build(deps): bump the github-actions group with 5 updates (#7462)"
+    },
+    {
+      "index": 31,
+      "sha": "bed501c6",
+      "full_sha": "bed501c695a61886399ee622875f3be933c716d8",
+      "subject": "build(deps-dev): bump morgan from 1.11.0 to 1.12.0 (#7461)"
+    },
+    {
+      "index": 32,
+      "sha": "53d4a0d6",
+      "full_sha": "53d4a0d606c0388f764f192b306ce0e90200e7e8",
+      "subject": "docs: fix capitalization of GitHub Discussions in Readme (#7426)"
+    },
+    {
+      "index": 33,
+      "sha": "3ce6d0eb",
+      "full_sha": "3ce6d0eb86e9d93529ff3191c6bb5db8ce6e72c8",
+      "subject": "ci: add npm staged publication with dist-tag support (#7464)"
+    },
+    {
+      "index": 34,
+      "sha": "9a34acf0",
+      "full_sha": "9a34acf03cb818ff3f8bc40e44176e277a25cbb9",
+      "subject": "fix(res.send): preserve ETag generation with Transfer-Encoding (#7459)"
+    },
+    {
+      "index": 35,
+      "sha": "98bd4cd9",
+      "full_sha": "98bd4cd96b250d25e1672c36f49cfc743bc801e7",
+      "subject": "deps: proxy-addr@^2.0.8 (#7474)"
+    },
+    {
+      "index": 36,
+      "sha": "3b7e39fe",
+      "full_sha": "3b7e39fe74371ddabc77fed736dd22aa71c14f5c",
+      "subject": "deps: bump qs minimum to 6.16.0 (#7478)"
+    },
+    {
+      "index": 37,
+      "sha": "7ef98448",
+      "full_sha": "7ef98448f8b38099ab1ded55e458538ad47a51e7",
+      "subject": "build(deps-dev): bump morgan from 1.12.0 to 1.12.1 (#7493)"
+    },
+    {
+      "index": 38,
+      "sha": "9169cbe1",
+      "full_sha": "9169cbe1127ed1f9bc4f80a70b82c412467dd156",
+      "subject": "docs: add missing apostrophe in example (#7483)"
+    },
+    {
+      "index": 39,
+      "sha": "de777714",
+      "full_sha": "de777714df3fb1e81ac2d95f509c421478ab1e56",
+      "subject": "build(deps-dev): bump hbs from 4.3.0 to 4.3.1 (#7500)"
+    },
+    {
+      "index": 40,
+      "sha": "2717ae3c",
+      "full_sha": "2717ae3cbf2bdc3f946d22ea6a4e0b5bd438b87b",
+      "subject": "build(deps): bump the github-actions group with 3 updates (#7499)"
+    },
+    {
+      "index": 41,
+      "sha": "9efc29e2",
+      "full_sha": "9efc29e280018dafc1f0617f3a3d28f4e463b7be",
+      "subject": "docs: fix pass-through typos (#7509)"
+    },
+    {
+      "index": 42,
+      "sha": "8c2fcfcb",
+      "full_sha": "8c2fcfcb7d37c9c2e89363b7b86a092768c3a8a3",
+      "subject": "docs: fix typos and a stale API reference in lib comments (#7512)"
+    },
+    {
+      "index": 43,
+      "sha": "cf6722bf",
+      "full_sha": "cf6722bf89a86905281d9160b6482e08166b5ef0",
+      "subject": "5.3.0 (#7468)"
+    },
+    {
+      "index": 44,
+      "sha": "6d2df035",
+      "full_sha": "6d2df035a95f3d1002be3e29997b7a4bfe976b5f",
+      "subject": "build(deps-dev): bump supertest from 6.3.0 to 7.3.0 (#7494)"
+    },
+    {
+      "index": 45,
+      "sha": "a419aa73",
+      "full_sha": "a419aa7350389a275ab45fde2e849ed1f02449ef",
+      "subject": "Revert \"build(deps-dev): bump supertest from 6.3.0 to 7.3.0 (#7494)\" (#7518)"
+    },
+    {
+      "index": 46,
+      "sha": "0dee2c52",
+      "full_sha": "0dee2c52c7c873498f8ed7d8ee4ddd0a04d3ada8",
+      "subject": "docs: correct crossed names in the emeritus triagers list (#7529)"
+    },
+    {
+      "index": 47,
+      "sha": "1c6f1b0f",
+      "full_sha": "1c6f1b0fe4000977b9a7b4f34097e4d527dd9824",
+      "subject": "test: expand coverage for request, response and view behavior (#7112)"
+    },
+    {
+      "index": 48,
+      "sha": "bcc0551c",
+      "full_sha": "bcc0551cb7a785b7772f77cb59ce55a2bc94975a",
+      "subject": "build(deps-dev): bump hbs from 4.3.1 to 4.4.0 (#7580)"
+    },
+    {
+      "index": 49,
+      "sha": "6389ae5e",
+      "full_sha": "6389ae5e397acf28dd66765fbcd9c487f7a61e17",
+      "subject": "build(deps): bump the github-actions group with 7 updates (#7575)"
+    },
+    {
+      "index": 50,
+      "sha": "43fca52d",
+      "full_sha": "43fca52d28a422c8be48fd489cbd4f2d6152bab6",
+      "subject": "deps: body-parser@^2.4.0 (#7563)"
+    }
+  ]
+}

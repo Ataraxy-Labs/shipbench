@@ -1,0 +1,5 @@
+# RealRepoBench .land/tests for nestjs/nest
+# 1 line covering all 365 unit spec files under packages/ (== `npm run test` = `vitest run` in .circleci/config.yml).
+# Root vitest.config.mts aliases @nestjs/* -> packages/* and resolves .js imports to .ts source, so no tsc build is needed.
+# integration/ (277 specs) needs docker-compose (RabbitMQ, Kafka, Redis, NATS, MySQL, Postgres, Mongo) and is excluded.
+unit  .  packages/**/*.spec.ts  ./node_modules/.bin/vitest run {file}

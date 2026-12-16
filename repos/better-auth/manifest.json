@@ -1,0 +1,312 @@
+{
+  "name": "better-auth",
+  "display_name": "better-auth/better-auth",
+  "upstream_url": "https://github.com/better-auth/better-auth.git",
+  "default_branch": "main",
+  "ecosystem": "TypeScript / Vitest pnpm+turbo monorepo",
+  "upstream_ci_file": ".github/workflows/ci.yml",
+  "scope_note": "Runs ci.yml `test` job scope without Docker: the `coverage` packages (better-auth, core, oauth-provider, scim, sso, cli, cimd, passkey, stripe, kysely/drizzle/prisma/memory/mongo adapters, api-key, mcp, electron, expo, i18n), release-tooling and test/unit (436 test files, one unit each, each package under its own vitest.config.ts) after building packages/* with topological `pnpm -r --filter ./packages/* run build` (same graph as CI's turbo `^build`; turbo reads .git, which is expected to force a rerun every commit). Tests resolve sibling @better-auth/* packages through dist. Postgres/MySQL/MongoDB describe.runIf suites skip because no compose services run, and they rerun every commit because they probe localhost sockets; the packages/better-auth line runs with `CI=` (empty), because Land sets CI=true and test-instance-mongodb, test-instance and verification force their MySQL/MongoDB suites when `process.env.CI` is set. Excludes lint/typecheck jobs, istanbul coverage upload, redis-storage, telemetry, e2e adapter/smoke/integration suites and docs; Node 26 only (CI matrixes 22/24/26).",
+  "base_sha": "0df0b557",
+  "commits": [
+    {
+      "index": 1,
+      "sha": "a2d8601b",
+      "full_sha": "a2d8601be3941a7fb4788e9afaff047748cf0091",
+      "subject": "docs: codify recurring review rules for contributors, agents, and bots (#13336)"
+    },
+    {
+      "index": 2,
+      "sha": "32686156",
+      "full_sha": "326861568f3697795ff56bb15feb8dd89403ea94",
+      "subject": "fix(organization): filter returned: false fields at the response boundary (#13315)"
+    },
+    {
+      "index": 3,
+      "sha": "7e310584",
+      "full_sha": "7e3105849ab972384e428c058d30e51d0da55079",
+      "subject": "revert(stripe): revert unreleased webhook and customer changes (#13350)"
+    },
+    {
+      "index": 4,
+      "sha": "d5895a57",
+      "full_sha": "d5895a573fe954d10d7dcf4a3a3da81f03c4d88d",
+      "subject": "fix(auth): keep opaque sign-up and change-email responses on hook veto (#13330)"
+    },
+    {
+      "index": 5,
+      "sha": "4395701c",
+      "full_sha": "4395701cf9ba7da154df048eab68d526863b63db",
+      "subject": "fix(electron): enforce /sign-in/social rate limit on OAuth proxy (#13339)"
+    },
+    {
+      "index": 6,
+      "sha": "bba717b9",
+      "full_sha": "bba717b92e0f93711ca9240660a2f5c8aff77224",
+      "subject": "fix(organization): rename roles atomically and clean up duplicates (#13329)"
+    },
+    {
+      "index": 7,
+      "sha": "bc0051c3",
+      "full_sha": "bc0051c34bc25a0aab121b98a39264009f776dd7",
+      "subject": "docs: explain when to create a client per SSR request (#13359)"
+    },
+    {
+      "index": 8,
+      "sha": "c084dcfa",
+      "full_sha": "c084dcfa1821d1387c427fbd42bedda55c23cb2c",
+      "subject": "docs: explain the server runtime requirement for request isolation (#13360)"
+    },
+    {
+      "index": 9,
+      "sha": "648f2e15",
+      "full_sha": "648f2e157d0ed955e756354ba054ae8e52e4d89d",
+      "subject": "fix(client): refresh connectivity when a session client remounts (#13358)"
+    },
+    {
+      "index": 10,
+      "sha": "2290e3b6",
+      "full_sha": "2290e3b64fa12d655272d9e34591b4f0fc7d2e91",
+      "subject": "fix(captcha): derive base path from resolved baseURL (#13343)"
+    },
+    {
+      "index": 11,
+      "sha": "f9b3403c",
+      "full_sha": "f9b3403cdc80c3719fff2701227fd69e5ad341f5",
+      "subject": "fix(session): preserve exact user IDs and tokens in secondary storage (#13367)"
+    },
+    {
+      "index": 12,
+      "sha": "14b6a8cd",
+      "full_sha": "14b6a8cd6b947e9067de5289dc18cfc19ab01a10",
+      "subject": "fix(session): preserve unrelated entries in secondary storage (#13354)"
+    },
+    {
+      "index": 13,
+      "sha": "0178e602",
+      "full_sha": "0178e602978ed7ed43c96b281bd847a93e0c729f",
+      "subject": "fix(node): finish oversized uploads before reusing the connection (#13381)"
+    },
+    {
+      "index": 14,
+      "sha": "4c597ee1",
+      "full_sha": "4c597ee113e3cf6db6b0a7f114f22030f4f6c894",
+      "subject": "fix(scim): return a SCIM error for oversized HTTP bodies (#13384)"
+    },
+    {
+      "index": 15,
+      "sha": "caf7da2c",
+      "full_sha": "caf7da2ccfc0f5fbd7c269647cdbfb791194acd4",
+      "subject": "fix(core): preserve classical client assertion option types (#13382)"
+    },
+    {
+      "index": 16,
+      "sha": "e242d99a",
+      "full_sha": "e242d99a02f3d169c20b85e6f35a680844a751d7",
+      "subject": "fix(passkey): keep static RP ID types and check dynamic options (#13383)"
+    },
+    {
+      "index": 17,
+      "sha": "ed98f1ce",
+      "full_sha": "ed98f1cea04a9efb4f0eb6283723517acb4879ec",
+      "subject": "docs(oauth): explain key limits and pairwise client migrations (#13386)"
+    },
+    {
+      "index": 18,
+      "sha": "3dc2ea18",
+      "full_sha": "3dc2ea18caef77983ffccbad15a092c0051ad539",
+      "subject": "test(haveibeenpwned): run password checks offline (#13388)"
+    },
+    {
+      "index": 19,
+      "sha": "fbcff210",
+      "full_sha": "fbcff2104fe8170db855fd2c102b13cad1451fb0",
+      "subject": "test(prisma-adapter): cover counter retries after concurrent writes (#13389)"
+    },
+    {
+      "index": 20,
+      "sha": "ec5755ab",
+      "full_sha": "ec5755ab0304d606bcc8ae200092d5d779d10b67",
+      "subject": "test(email-otp): share verification storage and comparison fixtures (#13390)"
+    },
+    {
+      "index": 21,
+      "sha": "860bbb17",
+      "full_sha": "860bbb178291743c56d9bfc4149b9d577ac2f0a6",
+      "subject": "test(otp): reuse verification fixtures across phone and two-factor tests (#13391)"
+    },
+    {
+      "index": 22,
+      "sha": "06633cf9",
+      "full_sha": "06633cf9f471210fa28008864014f2f714ac8f31",
+      "subject": "test(organization): check team seats after repeated admissions (#13393)"
+    },
+    {
+      "index": 23,
+      "sha": "dfe76eb0",
+      "full_sha": "dfe76eb08386ac5dd632e12a0d422fa19ee6f8ac",
+      "subject": "test(organization): share membership and role fixtures (#13394)"
+    },
+    {
+      "index": 24,
+      "sha": "d229cc55",
+      "full_sha": "d229cc55ded74ecfc75b4465cfe336423d81c8d2",
+      "subject": "test(electron): share OAuth and desktop storage fixtures (#13395)"
+    },
+    {
+      "index": 25,
+      "sha": "3ecd026f",
+      "full_sha": "3ecd026f976c35cefdd8a1bb505fef999d429fc4",
+      "subject": "test(sso): isolate the mock OIDC server in each suite (#13397)"
+    },
+    {
+      "index": 26,
+      "sha": "941af7a0",
+      "full_sha": "941af7a00f48d7837c33e5e6092a0c9739269fda",
+      "subject": "test(oauth-provider): use the bound port for logout requests (#13398)"
+    },
+    {
+      "index": 27,
+      "sha": "439ff78c",
+      "full_sha": "439ff78cb5a8632fc2e37551c2af757baa1eb8c4",
+      "subject": "test(generic-oauth): clear unused UserInfo mocks after each test (#13399)"
+    },
+    {
+      "index": 28,
+      "sha": "20417480",
+      "full_sha": "20417480d8bef6505fdd01046ddc63f03c9bb01f",
+      "subject": "fix(auth): keep internal helpers out of public entry points (#13400)"
+    },
+    {
+      "index": 29,
+      "sha": "5ed7c145",
+      "full_sha": "5ed7c145ce575fbfde3cc9f96e15779bdac078bc",
+      "subject": "test(auth): isolate sign-up and account linking fixtures (#13401)"
+    },
+    {
+      "index": 30,
+      "sha": "d1e1e01a",
+      "full_sha": "d1e1e01ac7cd3c5684e52180ac7e2f86eb917325",
+      "subject": "refactor(oauth-provider): simplify client key algorithm checks (#13403)"
+    },
+    {
+      "index": 31,
+      "sha": "535993b1",
+      "full_sha": "535993b1ddd083ffe3b73b281856ebb714a980e5",
+      "subject": "refactor(organization): share role lookup and permission checks (#13405)"
+    },
+    {
+      "index": 32,
+      "sha": "713280f4",
+      "full_sha": "713280f4992eca777a6bc79fc00db29005654dc4",
+      "subject": "refactor(auth): share account linking checks (#13404)"
+    },
+    {
+      "index": 33,
+      "sha": "398678f7",
+      "full_sha": "398678f78a0db316ba4dc2a9bb4975986b649d74",
+      "subject": "refactor(scim): share PATCH request preparation (#13407)"
+    },
+    {
+      "index": 34,
+      "sha": "296fce7a",
+      "full_sha": "296fce7a857003971e61f687311b0388f1352310",
+      "subject": "refactor(auth): share cache decisions for session reads (#13409)"
+    },
+    {
+      "index": 35,
+      "sha": "951775aa",
+      "full_sha": "951775aa53903ccee8901a755249378d158448e4",
+      "subject": "refactor(organization): share member and owner lookups (#13408)"
+    },
+    {
+      "index": 36,
+      "sha": "3e3bf16f",
+      "full_sha": "3e3bf16f888aeb70cf4240017f3637500ea1a025",
+      "subject": "refactor(passkey): share origin and challenge checks (#13406)"
+    },
+    {
+      "index": 37,
+      "sha": "c8f9bbc3",
+      "full_sha": "c8f9bbc30f217effc64a31a41fdfdafd5bbb9a93",
+      "subject": "refactor(drizzle): share SQL filters and driver result handling (#13402)"
+    },
+    {
+      "index": 38,
+      "sha": "50439e5a",
+      "full_sha": "50439e5a123c8ecbe4c572c6050c87a22cfddd1e",
+      "subject": "refactor(scim): simplify attribute filters and PATCH paths (#13412)"
+    },
+    {
+      "index": 39,
+      "sha": "b5969e74",
+      "full_sha": "b5969e74e00158794a0479f7f145d37b763d3adf",
+      "subject": "refactor(oauth-provider): share client listing and redaction (#13413)"
+    },
+    {
+      "index": 40,
+      "sha": "45a0e1cc",
+      "full_sha": "45a0e1cc10dfe04e4607224f5cd470c6941c66d6",
+      "subject": "refactor(scim): share user lookup and PATCH evaluation (#13411)"
+    },
+    {
+      "index": 41,
+      "sha": "4bc61a0d",
+      "full_sha": "4bc61a0da58750755cbe96b2e0b5ae14fac7cd10",
+      "subject": "refactor(core): keep configured origins private to their matcher (#13410)"
+    },
+    {
+      "index": 42,
+      "sha": "bb18b471",
+      "full_sha": "bb18b4712e1c1eddef597174a3efd894f5ddd90d",
+      "subject": "refactor(auth): share verification record lookups (#13415)"
+    },
+    {
+      "index": 43,
+      "sha": "2b013d1c",
+      "full_sha": "2b013d1c44764d22c34d0f44fd98cefe4dfd0db7",
+      "subject": "refactor(oauth-provider): share discovery method defaults (#13414)"
+    },
+    {
+      "index": 44,
+      "sha": "86c1d396",
+      "full_sha": "86c1d396f70e4d6e922b1a61d6e82f9f33fbf723",
+      "subject": "test(organization): isolate owner role changes (#13416)"
+    },
+    {
+      "index": 45,
+      "sha": "de6ee0ea",
+      "full_sha": "de6ee0eabc5e85c613986b31dfbbae9be0180132",
+      "subject": "test(sso): give each mock OIDC issuer its own port (#13417)"
+    },
+    {
+      "index": 46,
+      "sha": "027a5e9b",
+      "full_sha": "027a5e9bb6ed87a8b2b4a54a30f8ba1963437fb4",
+      "subject": "fix(oauth-provider): skip post-logout redirect when id_token_hint is invalid (#13419)"
+    },
+    {
+      "index": 47,
+      "sha": "054ac0ed",
+      "full_sha": "054ac0ed9d56efc91af165bb866f2687b39ec968",
+      "subject": "fix(oauth-provider): let confirmed logouts redirect in Chromium (#13422)"
+    },
+    {
+      "index": 48,
+      "sha": "63bfa363",
+      "full_sha": "63bfa3637371f29dd0dde0e8ff084edac08789c0",
+      "subject": "fix(oauth-provider): drop implicit grant from registration error text (#13420)"
+    },
+    {
+      "index": 49,
+      "sha": "c39714b7",
+      "full_sha": "c39714b7537becd95438459c55054eca1006bdb5",
+      "subject": "fix(oauth-provider): say when an authorization request omits redirect_uri (#13421)"
+    },
+    {
+      "index": 50,
+      "sha": "85bcfe3c",
+      "full_sha": "85bcfe3cf6bd96c2f8731895cb38c1c84e927d68",
+      "subject": "docs(oauth-provider): explain where authorization errors are shown (#13423)"
+    }
+  ]
+}

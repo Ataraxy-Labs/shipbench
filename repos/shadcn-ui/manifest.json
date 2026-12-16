@@ -1,0 +1,312 @@
+{
+  "name": "shadcn-ui",
+  "display_name": "shadcn-ui/ui",
+  "upstream_url": "https://github.com/shadcn-ui/ui.git",
+  "default_branch": "main",
+  "ecosystem": "TypeScript / Vitest pnpm + turbo monorepo",
+  "upstream_ci_file": ".github/workflows/test.yml",
+  "scope_note": "Runs the 127 unit test files of the 4 published packages: packages/registry (76), packages/shadcn CLI (35), packages/helpers (12), and packages/react (4 jsdom/SSR tests; its 3 *.browser.test.tsx Playwright browser-mode files are excluded by its own vitest.config.ts). These match the turbo `test` tasks in test.yml's `test`, `react` and `helpers` jobs on Node 22.24.0. Excludes packages/tests, the e2e CLI suite that needs `registry:build` plus a live `next dev` server for apps/v4 on :4000, as well as the apps/v4 Next.js app, which has no test script in CI, its templates, and lint/typecheck. Caveat: about 60% of recent main commits only touch apps/v4 registry UI components, which no unit test covers.",
+  "base_sha": "1a400b50",
+  "commits": [
+    {
+      "index": 1,
+      "sha": "2e26c7b1",
+      "full_sha": "2e26c7b1dfe9b67f2fc8dd6eefdc6d85202138b1",
+      "subject": "fix(v4): pin ai to 7.0.0-canary.159 (#12907)"
+    },
+    {
+      "index": 2,
+      "sha": "d35b36a3",
+      "full_sha": "d35b36a3372fbea6da3efd33167813bf29491f07",
+      "subject": "feat(registry): add community registries (#12914)"
+    },
+    {
+      "index": 3,
+      "sha": "05e73464",
+      "full_sha": "05e734641b76aec67a1bed32b0ef9fee28a02047",
+      "subject": "feat: add UI SDK as a base (#12942)"
+    },
+    {
+      "index": 4,
+      "sha": "70f5a2d7",
+      "full_sha": "70f5a2d7de97b6ecaa73e3450cfb16ca67cb39dc",
+      "subject": "chore(release): version packages (#12943)"
+    },
+    {
+      "index": 5,
+      "sha": "f4f76b73",
+      "full_sha": "f4f76b7312791a89155f562e0ee0670cf7017221",
+      "subject": "feat(create): make rhea the default style (#12945)"
+    },
+    {
+      "index": 6,
+      "sha": "78502826",
+      "full_sha": "785028269797bb650d76465df23536869651bf3b",
+      "subject": "feat(create): add copy prompt to new project dialog (#12947)"
+    },
+    {
+      "index": 7,
+      "sha": "6d83e152",
+      "full_sha": "6d83e152aab22f1dd7b39e7be82f2243a94943c2",
+      "subject": "feat(registry): add and update community registries (#12946)"
+    },
+    {
+      "index": 8,
+      "sha": "40574533",
+      "full_sha": "4057453399be6b9737a1645da46a78acc415c93a",
+      "subject": "fix(create): size UI SDK wordmark in mobile base picker (#12957)"
+    },
+    {
+      "index": 9,
+      "sha": "a0873ec1",
+      "full_sha": "a0873ec15c50ff20e7c207dd1d8b0e8abb834456",
+      "subject": "chore(deps): bump the deps group across 1 directory with 8 updates (#12950)"
+    },
+    {
+      "index": 10,
+      "sha": "7e4fdc6f",
+      "full_sha": "7e4fdc6fd6b2113d0585fa22bfb0759abb446846",
+      "subject": "chore(deps-dev): bump the deps group across 1 directory with 7 updates (#12951)"
+    },
+    {
+      "index": 11,
+      "sha": "112477f3",
+      "full_sha": "112477f35ab536e07cea4524cd3c6a69b284e77c",
+      "subject": "chore(deps-dev): bump the deps group across 1 directory with 7 updates (#12952)"
+    },
+    {
+      "index": 12,
+      "sha": "bc0ec3fd",
+      "full_sha": "bc0ec3fde6b97dc544f532d70f348a4870faf6bb",
+      "subject": "chore(deps): bump the deps group across 1 directory with 11 updates (#12954)"
+    },
+    {
+      "index": 13,
+      "sha": "13eb7dc7",
+      "full_sha": "13eb7dc7f3775a8cad45aaea16d94ec10f11b6e5",
+      "subject": "chore(deps): bump the deps group across 1 directory with 11 updates (#12955)"
+    },
+    {
+      "index": 14,
+      "sha": "3f3e2bed",
+      "full_sha": "3f3e2bed67654eae6fc0e682ca7c2449f1ecf4cb",
+      "subject": "chore(deps): bump the deps group across 1 directory with 7 updates (#12956)"
+    },
+    {
+      "index": 15,
+      "sha": "ac12f0ff",
+      "full_sha": "ac12f0ffa087d25c0a68bc808904e967fbc3d1da",
+      "subject": "chore(deps): bump morgan in /templates/react-router-monorepo (#12851)"
+    },
+    {
+      "index": 16,
+      "sha": "875a749b",
+      "full_sha": "875a749b68cbba2e94d2c798b4b43bfa0412f50f",
+      "subject": "chore(deps): bump ws from 8.21.0 to 8.23.1 in /templates/start-monorepo (#12941)"
+    },
+    {
+      "index": 17,
+      "sha": "3c134ea6",
+      "full_sha": "3c134ea64aaddf7289c0085f0d2e54c91b781326",
+      "subject": "chore(deps): bump js-yaml in /templates/start-monorepo (#12852)"
+    },
+    {
+      "index": 18,
+      "sha": "fb51a86b",
+      "full_sha": "fb51a86b3741a6eb0e49d994391a0d9293897a85",
+      "subject": "chore(deps): bump cross-spawn in /templates/next-monorepo (#12937)"
+    },
+    {
+      "index": 19,
+      "sha": "5d2c7f1d",
+      "full_sha": "5d2c7f1d98d6d83cf1c667a2a615ebfbb330ec3b",
+      "subject": "chore(deps): bump cross-spawn in /templates/astro-monorepo (#12939)"
+    },
+    {
+      "index": 20,
+      "sha": "c8c34f8d",
+      "full_sha": "c8c34f8d48725d56922713dfb85554a4a973303b",
+      "subject": "chore(deps): bump cross-spawn in /templates/start-monorepo (#12940)"
+    },
+    {
+      "index": 21,
+      "sha": "68bf2ffd",
+      "full_sha": "68bf2ffd666780a2d6d2380ebf7ae5e02e176beb",
+      "subject": "chore(deps): bump baseline-browser-mapping in /templates/astro-monorepo (#12854)"
+    },
+    {
+      "index": 22,
+      "sha": "3f034932",
+      "full_sha": "3f0349323ec9ac5ea334ace69f7bf3e25d7da858",
+      "subject": "chore(deps): bump cross-spawn in /templates/vite-monorepo (#12936)"
+    },
+    {
+      "index": 23,
+      "sha": "b57149e9",
+      "full_sha": "b57149e99016e99c1e47d5a1016c18e367b2044d",
+      "subject": "chore(deps): bump cross-spawn in /templates/react-router-monorepo (#12938)"
+    },
+    {
+      "index": 24,
+      "sha": "be13e8ac",
+      "full_sha": "be13e8ac595d37f67317abf972b17ed979adf0e3",
+      "subject": "chore(deps): bump baseline-browser-mapping in /templates/start-monorepo (#12853)"
+    },
+    {
+      "index": 25,
+      "sha": "9c96bbc1",
+      "full_sha": "9c96bbc1bbcc076aa14f7cf55af1da479220f8bf",
+      "subject": "chore(deps): bump baseline-browser-mapping in /templates/vite-monorepo (#12855)"
+    },
+    {
+      "index": 26,
+      "sha": "40533c6e",
+      "full_sha": "40533c6e7f8547f2afda01ad18beee3399964d03",
+      "subject": "fix(registry): rewrite imports for non-src alias roots (#12964)"
+    },
+    {
+      "index": 27,
+      "sha": "a3ba5d44",
+      "full_sha": "a3ba5d44947e53034ac124f728e20b3b5b20e53f",
+      "subject": "chore(release): version packages (#12965)"
+    },
+    {
+      "index": 28,
+      "sha": "f171c8ff",
+      "full_sha": "f171c8ffcd10316e1133fc176d5c67cbe862c03c",
+      "subject": "fix(ui-sdk): hold dialog exit animation to stop close flash (#12970)"
+    },
+    {
+      "index": 29,
+      "sha": "f2d2f686",
+      "full_sha": "f2d2f6867848dae765ae95c6e8543136357f4f14",
+      "subject": "chore(deps-dev): bump esbuild from 0.27.7 to 0.28.1 (#12962)"
+    },
+    {
+      "index": 30,
+      "sha": "3326b2ba",
+      "full_sha": "3326b2ba3e6ba1f6aeaf0406853b9c7931040986",
+      "subject": "chore(deps): bump browserslist in /templates/vite-monorepo (#12959)"
+    },
+    {
+      "index": 31,
+      "sha": "2882e601",
+      "full_sha": "2882e60103163470c1d7fe602a27e21a24633517",
+      "subject": "chore(deps): bump browserslist in /templates/start-monorepo (#12960)"
+    },
+    {
+      "index": 32,
+      "sha": "4d24aeb8",
+      "full_sha": "4d24aeb8a9dac07c559896e45afada3e3209ad8e",
+      "subject": "chore(deps): bump browserslist in /templates/astro-monorepo (#12961)"
+    },
+    {
+      "index": 33,
+      "sha": "0217552f",
+      "full_sha": "0217552f676df3b33e9cd59b7fcfde8365e9aa69",
+      "subject": "chore(deps): bump minimatch in /templates/next-monorepo (#12999)"
+    },
+    {
+      "index": 34,
+      "sha": "553dd72e",
+      "full_sha": "553dd72ed4aea5cb66c29d5e689e6f646f24b875",
+      "subject": "chore(deps): bump minimatch in /templates/react-router-monorepo (#13000)"
+    },
+    {
+      "index": 35,
+      "sha": "f0ad1a73",
+      "full_sha": "f0ad1a73d04296fef762d55e3ae91ac07c5c7cc8",
+      "subject": "chore(deps): bump minimatch in /templates/vite-monorepo (#13001)"
+    },
+    {
+      "index": 36,
+      "sha": "28ec0d7a",
+      "full_sha": "28ec0d7ad085fac9a03605318684cc8faa29917b",
+      "subject": "chore(deps): bump minimatch in /templates/astro-monorepo (#13002)"
+    },
+    {
+      "index": 37,
+      "sha": "e4734c7c",
+      "full_sha": "e4734c7c1a09272e5fad0713cee2b35979eedad4",
+      "subject": "chore(deps): bump the deps group across 1 directory with 7 updates (#12953)"
+    },
+    {
+      "index": 38,
+      "sha": "7035092d",
+      "full_sha": "7035092dbb4fd337606d4efefa864f5a1170f72a",
+      "subject": "feat(registry): add community registries (#12988)"
+    },
+    {
+      "index": 39,
+      "sha": "cd8edec1",
+      "full_sha": "cd8edec12aabbc15df84518b907669f574479547",
+      "subject": "fix(ui-sdk): let DrawerContent className cap top and bottom drawer height (#13043)"
+    },
+    {
+      "index": 40,
+      "sha": "c179d03b",
+      "full_sha": "c179d03bfdb09b3f8e10eb502b359b0a4eb1e512",
+      "subject": "fix(ui-sdk): collapse CommandEmpty padding while the list has results (#13046)"
+    },
+    {
+      "index": 41,
+      "sha": "303451ba",
+      "full_sha": "303451ba59e030ac8b8cd387bedad616b0147daf",
+      "subject": "fix(ui-sdk): drop combobox chip end padding beside the remove button (#13047)"
+    },
+    {
+      "index": 42,
+      "sha": "ed5d2da3",
+      "full_sha": "ed5d2da3744dd9f77d1a896f94467fb1a31a4af3",
+      "subject": "fix(ui-sdk): render SelectItem children that aren't a string (#13045)"
+    },
+    {
+      "index": 43,
+      "sha": "49ed7f42",
+      "full_sha": "49ed7f424c66e13f7e763ea462beaa91f40c39e5",
+      "subject": "fix(ui-sdk): hide sidebar menu button tooltips while expanded (#13049)"
+    },
+    {
+      "index": 44,
+      "sha": "1ce6afd3",
+      "full_sha": "1ce6afd323885eb1844bf4812f1555ca9dba01fc",
+      "subject": "fix(ui-sdk): let a field child keep its own width (#13044)"
+    },
+    {
+      "index": 45,
+      "sha": "d2c808f1",
+      "full_sha": "d2c808f158f93627b651b23d772584f8c919af21",
+      "subject": "fix(ui-sdk): show every slider thumb and keep thumbs inside the track (#13050)"
+    },
+    {
+      "index": 46,
+      "sha": "db0811db",
+      "full_sha": "db0811dbe099233011f2329ecbf66bc75698616e",
+      "subject": "fix(ui-sdk): keep addon popups from restyling InputGroup or taking its clicks (#13052)"
+    },
+    {
+      "index": 47,
+      "sha": "cf3d096f",
+      "full_sha": "cf3d096f1426fbafbea9c0564eacb9cd1800c98c",
+      "subject": "fix(ui-sdk): align carousel slides after a page turn (#13048)"
+    },
+    {
+      "index": 48,
+      "sha": "eb67e232",
+      "full_sha": "eb67e232108e581650e3e6c37df42ee346018cb8",
+      "subject": "fix(ui-sdk): let the combobox list scroll when it's longer than the popup (#13051)"
+    },
+    {
+      "index": 49,
+      "sha": "d41934ad",
+      "full_sha": "d41934ad4bea605d43d1310219c664b6dbbc2e4b",
+      "subject": "fix(ui-sdk): keep the select list from sliding in on its first open (#13056)"
+    },
+    {
+      "index": 50,
+      "sha": "c666d3cf",
+      "full_sha": "c666d3cf934de461faf5ebfb24717cf06ab3bbd5",
+      "subject": "fix(ui-sdk): stop Tooltip and Popover blinking as they open and close (#13057)"
+    }
+  ]
+}

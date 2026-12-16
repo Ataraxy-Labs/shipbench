@@ -1,0 +1,312 @@
+{
+  "name": "oxc",
+  "display_name": "oxc-project/oxc",
+  "upstream_url": "https://github.com/oxc-project/oxc.git",
+  "default_branch": "main",
+  "ecosystem": "Rust / cargo workspace (JS/TS parser, linter, formatter, transformer, minifier)",
+  "upstream_ci_file": ".github/workflows/ci.yml",
+  "scope_note": "Covers the `Test Linux` job's `cargo test --all-features` for 43 crates in apps/* and crates/* (5 build groups: core parser/semantic/codegen, transformer/minifier, JS formatter + oxfmt, other-language formatters, linter + oxlint + LSP): all lib/bin unit tests (oxc_linter's ~1,400 rule tests bucketed by plugin), every integration target, and oxlint's tsgolint type-aware CLI tests (root pnpm install provides oxlint-tsgolint). Excludes napi/* binding crates and their Node test suites, tasks/* (coverage/conformance runners need git submodules), doctests, cargo ck/clippy/doc, OXC_SIMD_EXPECT=Avx2 assertion, cross/big-endian/aarch64/macOS/Windows/miri jobs.",
+  "base_sha": "8bbb04d9",
+  "commits": [
+    {
+      "index": 1,
+      "sha": "c11cd3df",
+      "full_sha": "c11cd3df7b97cd09a1dee3b77b3cd969e96111be",
+      "subject": "feat(minifier): chain consecutive assignments of equal primitive values (#31276)"
+    },
+    {
+      "index": 2,
+      "sha": "9ea2bbda",
+      "full_sha": "9ea2bbdad4bebec42bf58124da711bcaf3c20e71",
+      "subject": "feat(minifier): chain consecutive assignments of the same local value (#31277)"
+    },
+    {
+      "index": 3,
+      "sha": "51269c9d",
+      "full_sha": "51269c9ddb47e648b1813bc4babc4107dbcd61fe",
+      "subject": "feat(minifier): remove redundant `break` and `continue` in nested statements (#31281)"
+    },
+    {
+      "index": 4,
+      "sha": "f0ebca73",
+      "full_sha": "f0ebca7373eac4e4d1482f01a9734bbe0c3904c3",
+      "subject": "refactor(minifier): centralize `BodyFrame` initialization (#31282)"
+    },
+    {
+      "index": 5,
+      "sha": "370b581f",
+      "full_sha": "370b581fb494b9e4edc57bbcaee69ff79419981c",
+      "subject": "refactor(minifier): share function body hooks with block-bodied arrows (#31283)"
+    },
+    {
+      "index": 6,
+      "sha": "0fba707b",
+      "full_sha": "0fba707bb99873082b56e56e5661239edc07ee27",
+      "subject": "refactor(minifier): fold `if` branches without revisiting `else if` chains (#31285)"
+    },
+    {
+      "index": 7,
+      "sha": "a0cfc476",
+      "full_sha": "a0cfc4769c297786292ab6bc6b011245c5c9936b",
+      "subject": "feat(minifier): treat omitted trailing IIFE parameters as `undefined` (#31284)"
+    },
+    {
+      "index": 8,
+      "sha": "9042e686",
+      "full_sha": "9042e686ca95b164539d17c8e0737fe1698e436b",
+      "subject": "refactor(minifier): remove `AssignmentChain` cache in sequence collapsing (#31287)"
+    },
+    {
+      "index": 9,
+      "sha": "7443c5c9",
+      "full_sha": "7443c5c972e617652cc9feceaa5f231ae859bdc9",
+      "subject": "refactor(minifier): unify trailing-assignment collapse during statement fusion (#31288)"
+    },
+    {
+      "index": 10,
+      "sha": "27887f27",
+      "full_sha": "27887f278adc03cb2fe1addf36463ca6285fa750",
+      "subject": "feat(minifier): inline small functions with control flow at nested direct calls (#31289)"
+    },
+    {
+      "index": 11,
+      "sha": "f6bebcc9",
+      "full_sha": "f6bebcc93578755daa0e9701e19090cefb0fd284",
+      "subject": "refactor(minifier): unify statement-head sequence merging and deferred compaction (#31291)"
+    },
+    {
+      "index": 12,
+      "sha": "19123e2c",
+      "full_sha": "19123e2c4372a644b1ea14c2113e560916149903",
+      "subject": "fix(formatter_core,formatter): keep the escape of a `${` split across embedded texts (#31296)"
+    },
+    {
+      "index": 13,
+      "sha": "5ffce667",
+      "full_sha": "5ffce66726eb283ce347b1f5a6acc30fc319b47c",
+      "subject": "chore(deps): update rust crates (#31297)"
+    },
+    {
+      "index": 14,
+      "sha": "d2db46c8",
+      "full_sha": "d2db46c830012d53dc7c1e8c0814d62049d4a3b8",
+      "subject": "chore(deps): update rust crate walkdir to v3 (#31299)"
+    },
+    {
+      "index": 15,
+      "sha": "61686aaa",
+      "full_sha": "61686aaadd371bb14ec6dff3e0af2c25fdcc7429",
+      "subject": "fix(formatter_htmlish,oxfmt): fail the format on JS errors in Astro `{}` (#31304)"
+    },
+    {
+      "index": 16,
+      "sha": "ea0bdb3c",
+      "full_sha": "ea0bdb3c179acacf470b82db02fafb076eba473f",
+      "subject": "chore(formatter_htmlish): bump `oxc-htmlish-parser` to 0.0.19 (#31305)"
+    },
+    {
+      "index": 17,
+      "sha": "29ef71b7",
+      "full_sha": "29ef71b73db4c0653ced8e6b88aba9076d5d739a",
+      "subject": "docs(formatter): put oxc's rules before Prettier and slim down FORMATTER_POLICY (#31313)"
+    },
+    {
+      "index": 18,
+      "sha": "3305164c",
+      "full_sha": "3305164c728172c580fc527ffeaf0112b55b9b70",
+      "subject": "refactor(formatter_core,formatter,formatter_json): align option naming and drop string conversions (#31318)"
+    },
+    {
+      "index": 19,
+      "sha": "1832f36c",
+      "full_sha": "1832f36c5e56516c9c8a5ddb42e6b557d6307833",
+      "subject": "refactor(formatter_core,formatter_css,formatter_json,formatter_markdown,formatter_yaml,formatter_htmlish): model the pre"
+    },
+    {
+      "index": 20,
+      "sha": "92fcaa66",
+      "full_sha": "92fcaa6664b98807775dfadf4d07ab8dd46bbcc0",
+      "subject": "fix(minifier): inline hoisted var constants after literal property writes (#31317)"
+    },
+    {
+      "index": 21,
+      "sha": "8907062f",
+      "full_sha": "8907062faa862d591f459760b306665284ca9f30",
+      "subject": "ci(benchmark): count instructions with Seabed (#31316)"
+    },
+    {
+      "index": 22,
+      "sha": "37b82508",
+      "full_sha": "37b82508fa18b148f3ddac48ebbfbef1c2a2f372",
+      "subject": "chore(deps): update npm packages (#31298)"
+    },
+    {
+      "index": 23,
+      "sha": "53649e2b",
+      "full_sha": "53649e2b35dd46d94f52a7864c23cd0fc6dc679d",
+      "subject": "feat(minifier): unwrap IIFEs with local declarations (#31329)"
+    },
+    {
+      "index": 24,
+      "sha": "a4c18996",
+      "full_sha": "a4c18996ab74ba62df0654e8c0493e47d83bf9d1",
+      "subject": "chore(submodules): update conformance fixtures and snapshots (#31330)"
+    },
+    {
+      "index": 25,
+      "sha": "15698e6a",
+      "full_sha": "15698e6a3673f2d5e3d0c6e8a297bfa997b2464d",
+      "subject": "fix(coverage): exclude TS2883, TS5115 and TS6059 from syntax error expectations (#31337)"
+    },
+    {
+      "index": 26,
+      "sha": "4d457071",
+      "full_sha": "4d457071d5661c6c593908acad9e797f4d4ea813",
+      "subject": "fix(transformer/optional-chaining): preserve the receiver across reassignment (#31338)"
+    },
+    {
+      "index": 27,
+      "sha": "2b980532",
+      "full_sha": "2b98053201ecfdd0a85e8b6d8d1d3b37b1e2bf0c",
+      "subject": "perf(napi/parser, linter/plugins): avoid searching source for first non-ASCII byte on JS side (#31300)"
+    },
+    {
+      "index": 28,
+      "sha": "b72bec4d",
+      "full_sha": "b72bec4d78aeb5752fcf5d9b230b5c0510854a7c",
+      "subject": "perf(napi/parser, linter/plugins): fast path for deserializing strings in ASCII head and tail of source text (#31301)"
+    },
+    {
+      "index": 29,
+      "sha": "54b7a5d5",
+      "full_sha": "54b7a5d5aa94f0ff7d1021a20d64fe7c4943fbac",
+      "subject": "fix(minifier): join uninitialized let declarations after folding assignments (#31325)"
+    },
+    {
+      "index": 30,
+      "sha": "fb1f146b",
+      "full_sha": "fb1f146b8c52beeda053eca28fc0cf0fb48b7c9d",
+      "subject": "release(crates): oxc v0.163.0 (#31327)"
+    },
+    {
+      "index": 31,
+      "sha": "0c45df6e",
+      "full_sha": "0c45df6e8cde88bdeaef432ace6b00620420135a",
+      "subject": "release(apps): oxlint v1.98.0 && oxfmt v0.83.0 (#31326)"
+    },
+    {
+      "index": 32,
+      "sha": "7060a2ff",
+      "full_sha": "7060a2ff48d75af2cf3033ceff35c4fa55aba160",
+      "subject": "perf(mangler): allocate slot liveness bitsets only for nonlocal uses (#31322)"
+    },
+    {
+      "index": 33,
+      "sha": "8741b776",
+      "full_sha": "8741b776d11f91eb00a7899eb24937a361438100",
+      "subject": "perf(linter/plugins): create AST nodes via class instead of Object.create (#31306)"
+    },
+    {
+      "index": 34,
+      "sha": "38c95ce8",
+      "full_sha": "38c95ce8489f18f09c0cece0929f76ac4eb9f4cd",
+      "subject": "chore(deps): update dependency @oxc-project/types to ^0.163.0 (#31343)"
+    },
+    {
+      "index": 35,
+      "sha": "bdfb6860",
+      "full_sha": "bdfb6860830d66b98d5c2a5ba094324a617edfe0",
+      "subject": "chore(deps): update dependency oxfmt to ^0.83.0 (#31344)"
+    },
+    {
+      "index": 36,
+      "sha": "5213520b",
+      "full_sha": "5213520b792e76e6a1b2d9c86acd460a27faf56d",
+      "subject": "chore(deps): update dependency oxlint to v1.98.0 (#31345)"
+    },
+    {
+      "index": 37,
+      "sha": "2a935962",
+      "full_sha": "2a935962209c1dcfe8d333dcaeb4cacf2c57a3ba",
+      "subject": "ci(benchmark): count every PR in a stack with Seabed (#31328)"
+    },
+    {
+      "index": 38,
+      "sha": "29b1f90d",
+      "full_sha": "29b1f90de4afc178f3aac179204f0e86e6571b82",
+      "subject": "feat(minifier): collapse assignments into computed keys of property writes (#31350)"
+    },
+    {
+      "index": 39,
+      "sha": "577b5f39",
+      "full_sha": "577b5f397d731abec9dac635b09fd336ce721135",
+      "subject": "feat(minifier): unwrap two-argument property assignment IIFEs (#31355)"
+    },
+    {
+      "index": 40,
+      "sha": "ad484651",
+      "full_sha": "ad48465165914390eefa97ff829b0c8fb28726b0",
+      "subject": "chore(deps): update dependency oxc-parser to ^0.163.0 (#31356)"
+    },
+    {
+      "index": 41,
+      "sha": "df3f87c3",
+      "full_sha": "df3f87c35ae8fa19525d20bac2a6760499efddfc",
+      "subject": "fix(linter/plugins): remove `Object.create` fallback for AST nodes in deserializer codegen (#31346)"
+    },
+    {
+      "index": 42,
+      "sha": "d816572f",
+      "full_sha": "d816572fdc4befb318924df401a11805c1b63a9d",
+      "subject": "fix(linter/plugins): prevent V8 shrinking in-object space of AST nodes (#31347)"
+    },
+    {
+      "index": 43,
+      "sha": "2ad708dd",
+      "full_sha": "2ad708dd6c96906dbd59ab82945960f4e136f660",
+      "subject": "feat(minifier): unwrap IIFEs that write a property and reuse the argument (#31358)"
+    },
+    {
+      "index": 44,
+      "sha": "2af1f281",
+      "full_sha": "2af1f281e912f2e3884ab939666f76e992d3c6fd",
+      "subject": "perf(napi/parser, linter/plugins): define raw transfer deserializers as `const` arrow functions (#31352)"
+    },
+    {
+      "index": 45,
+      "sha": "901d38d9",
+      "full_sha": "901d38d94ce5c169830838cdfee730bda93546c4",
+      "subject": "feat(minifier): inline single-use var function initializers into nested calls (#31359)"
+    },
+    {
+      "index": 46,
+      "sha": "b06a0383",
+      "full_sha": "b06a0383f98ef234f8006bd816edb231a72d8dfb",
+      "subject": "feat(minifier): fuse expression statements across hoisted function declarations (#31362)"
+    },
+    {
+      "index": 47,
+      "sha": "026014ef",
+      "full_sha": "026014ef2aeba66ea5dbb0a4b3c37935311a2eac",
+      "subject": "perf(mangler): favor reusable slots for sibling parameters in wide scopes (#31366)"
+    },
+    {
+      "index": 48,
+      "sha": "7ad95aba",
+      "full_sha": "7ad95aba7a3c236753f631a7c75c486ea1ba7ac0",
+      "subject": "feat(minifier): rename shadowing locals and parameters when inlining functions (#31363)"
+    },
+    {
+      "index": 49,
+      "sha": "2cab12df",
+      "full_sha": "2cab12df384a244a7cf5dfa0ee2f2b629c38c289",
+      "subject": "feat(minifier): inline numeric constants by printed length and read count (#31367)"
+    },
+    {
+      "index": 50,
+      "sha": "30535c8c",
+      "full_sha": "30535c8ce65bbd3be21314710cb6fb3890c2e39c",
+      "subject": "fix(react_compiler): preserve use() reads in nested callbacks (#31372)"
+    }
+  ]
+}

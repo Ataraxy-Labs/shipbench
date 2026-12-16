@@ -1,0 +1,312 @@
+{
+  "name": "t3code",
+  "display_name": "pingdotgg/t3code",
+  "upstream_url": "https://github.com/pingdotgg/t3code.git",
+  "default_branch": "main",
+  "ecosystem": "TypeScript / Vitest monorepo",
+  "upstream_ci_file": ".github/workflows/ci.yml",
+  "scope_note": "Runs all unit, React/jsdom, Playwright browser, Electron desktop, mobile, server, and shared package Vitest suites (~2,100 test files). Does not include oxlint/tsgo typecheck or desktop AppImage packaging.",
+  "base_sha": "62de746e",
+  "commits": [
+    {
+      "index": 1,
+      "sha": "357270ad",
+      "full_sha": "357270ad7bdae7eff99ed0a55371b237f83b06ca",
+      "subject": "feat(web): diff panel opens on the scope you picked last (#53158)"
+    },
+    {
+      "index": 2,
+      "sha": "ee6286e1",
+      "full_sha": "ee6286e18df441e3fc75fd36ab99754ce62c28e4",
+      "subject": "fix(web): the highlighted surface in an empty right panel shows in high contrast mode (#53969)"
+    },
+    {
+      "index": 3,
+      "sha": "36697b50",
+      "full_sha": "36697b5046fb6d6e2079a514dd18f91b2b2c3fe7",
+      "subject": "feat(web): find text in the terminal with Cmd+F (Ctrl+Shift+F off macOS) (#53160)"
+    },
+    {
+      "index": 4,
+      "sha": "9780455a",
+      "full_sha": "9780455a83927684976abc1f74983e0f9c368a68",
+      "subject": "feat(cli): change a thread's provider and model with t3 thread configure (#53148)"
+    },
+    {
+      "index": 5,
+      "sha": "80f22363",
+      "full_sha": "80f223636541c7bd67ff4cbbb92d0908115c4493",
+      "subject": "fix(mobile-nitro): saving the review scope no longer chains on the synchronous preferences load (#53989)"
+    },
+    {
+      "index": 6,
+      "sha": "e941ec9f",
+      "full_sha": "e941ec9f41787eabae570e77562176e69493485f",
+      "subject": "feat(mobile): add project filter to Issues view (#52120)"
+    },
+    {
+      "index": 7,
+      "sha": "c9412447",
+      "full_sha": "c9412447f04b72161aa7342f6db8601a16fe587e",
+      "subject": "feat(providers): add background compaction for Pi and OpenCode 1.x (#53064)"
+    },
+    {
+      "index": 8,
+      "sha": "9188b052",
+      "full_sha": "9188b0524ef6c48bea1a28f89faa9b2633a25faa",
+      "subject": "fix(web): the highlighted stashed prompt shows in high contrast mode (#53954)"
+    },
+    {
+      "index": 9,
+      "sha": "28b10a3a",
+      "full_sha": "28b10a3a4944b89d5d51e64a98a6688bb62cabbe",
+      "subject": "fix(server): delegated children start on your starred model, not the provider's first (#53966)"
+    },
+    {
+      "index": 10,
+      "sha": "2aebaf37",
+      "full_sha": "2aebaf3766a8eec73f4df6d8c1c5217c5d2d2437",
+      "subject": "fix(mobile): polish Android layout, search bar, toggles, and archive state (#52144)"
+    },
+    {
+      "index": 11,
+      "sha": "a5199e2c",
+      "full_sha": "a5199e2c6ed8907841ae3c0d98292e3ee8daeeeb",
+      "subject": "fix(web): dragging a sweep out of the list no longer settles or closes rows (#53972)"
+    },
+    {
+      "index": 12,
+      "sha": "a307085d",
+      "full_sha": "a307085db28ed951f7d803d83a8259cbba188bcb",
+      "subject": "fix(server,web): prevent worktree cleanup git output overflows and prompt on archived delete (#52078)"
+    },
+    {
+      "index": 13,
+      "sha": "c22e61f7",
+      "full_sha": "c22e61f7a7813eff12c970945ea3f42bc49361a6",
+      "subject": "fix(web): separate the microphone and send buttons (#53995)"
+    },
+    {
+      "index": 14,
+      "sha": "665d77d6",
+      "full_sha": "665d77d6acc9957a3ebe1226e3f5b45e1646ad73",
+      "subject": "fix(server): reject out-of-range t3_thread_wait timeouts and trim t3_thread_read boilerplate (#52143)"
+    },
+    {
+      "index": 15,
+      "sha": "2ba6274b",
+      "full_sha": "2ba6274be69f56ed2bedaf3ce005ea4dcb9bb724",
+      "subject": "fix(server): linked-environment task results report their options (#53983)"
+    },
+    {
+      "index": 16,
+      "sha": "a91ed384",
+      "full_sha": "a91ed384afe4d3f00cc1e12651cabc7999b2e812",
+      "subject": "fix(web): image annotation stroke colours show in high contrast mode (#53981)"
+    },
+    {
+      "index": 17,
+      "sha": "033ddadc",
+      "full_sha": "033ddadca9252b6d2d19fa55b7c9d30ec6c3f18b",
+      "subject": "fix(server): a resumed native subagent's thread un-settles while it works (#53965)"
+    },
+    {
+      "index": 18,
+      "sha": "90e275a0",
+      "full_sha": "90e275a07a0a19b55e5340ef1e17333d08b59e3e",
+      "subject": "feat: pasting a pull request URL into pull request search opens it (#53159)"
+    },
+    {
+      "index": 19,
+      "sha": "31a79a56",
+      "full_sha": "31a79a56dc9d418a654c26b94ea83f936b9c8524",
+      "subject": "fix(web): lay stack layer titles out by their text direction (#53984)"
+    },
+    {
+      "index": 20,
+      "sha": "aeb638c8",
+      "full_sha": "aeb638c8ccbe4b74a6305627612ae2eecd4e3fa8",
+      "subject": "fix(web): colour pickers show their colours in high contrast mode (#53990)"
+    },
+    {
+      "index": 21,
+      "sha": "47ea2011",
+      "full_sha": "47ea20114e272efa7710beb7e07254eda0e43fd0",
+      "subject": "fix(web): Find in rendered Markdown starts on the first visible match instead of jumping past a Mermaid diagram (#54004)"
+    },
+    {
+      "index": 22,
+      "sha": "b202ad0b",
+      "full_sha": "b202ad0b2a3b985b03d719d38d7f2c4184b81c9a",
+      "subject": "fix(desktop): dev app no longer respawns in a loop and steals focus while another copy holds the lock (#53920)"
+    },
+    {
+      "index": 23,
+      "sha": "1e7b9f46",
+      "full_sha": "1e7b9f4637ccee54d5607b154c3fa1077da62cb8",
+      "subject": "fix(web): count each provider once across machines (#53973)"
+    },
+    {
+      "index": 24,
+      "sha": "4da26d01",
+      "full_sha": "4da26d0149174ac253bac3b517562617c78a73cd",
+      "subject": "fix(web): an issue title in the detail panel reads right to left (#54012)"
+    },
+    {
+      "index": 25,
+      "sha": "80995084",
+      "full_sha": "8099508415384bedfa95227c042657424ba62386",
+      "subject": "fix(shared): preview XML external entity attachments as text (#53810)"
+    },
+    {
+      "index": 26,
+      "sha": "f301016c",
+      "full_sha": "f301016c743c7e586fd17c2fed7f6655ab3172c5",
+      "subject": "feat(web): thread pop-outs open files, diffs and the terminal in their own window (#51939)"
+    },
+    {
+      "index": 27,
+      "sha": "59f7df54",
+      "full_sha": "59f7df5494f471b0fba3736fc6e430faba11d50c",
+      "subject": "fix(web): provider accent colours show in high contrast mode (#54008)"
+    },
+    {
+      "index": 28,
+      "sha": "7c0420f2",
+      "full_sha": "7c0420f2971e9b03c42923674ea5e4bb1963dd0a",
+      "subject": "fix(pi): whitespace-only text blocks no longer show as \"(empty response)\" (#54022)"
+    },
+    {
+      "index": 29,
+      "sha": "7fb43516",
+      "full_sha": "7fb43516ad2b6876ce1c31d1c187d9bb74961052",
+      "subject": "fix(shared): licence and copying file attachments preview as text (#54028)"
+    },
+    {
+      "index": 30,
+      "sha": "b053e816",
+      "full_sha": "b053e816960bdec6f23bb7ab85c34ee13cd68b10",
+      "subject": "fix(server): block competing starts during legacy service updates (#54027)"
+    },
+    {
+      "index": 31,
+      "sha": "3cc5aa27",
+      "full_sha": "3cc5aa270d81899ec1b9820df9de7791886d0f6f",
+      "subject": "fix(web): the open draft stays marked in the sidebar in high contrast mode (#54036)"
+    },
+    {
+      "index": 32,
+      "sha": "e4eacd79",
+      "full_sha": "e4eacd797dc5af00aa5e700bf3a1a25057444da2",
+      "subject": "fix(web): the open sheet tab in spreadsheet previews shows in high contrast mode (#54034)"
+    },
+    {
+      "index": 33,
+      "sha": "7289d324",
+      "full_sha": "7289d3243567d0331fe58805db17135e15070b1a",
+      "subject": "fix(shared): preview desktop entry attachments as text on Linux (#54030)"
+    },
+    {
+      "index": 34,
+      "sha": "4ce65c3f",
+      "full_sha": "4ce65c3f726bb88961e1f56fdfd5120d34fd48a3",
+      "subject": "fix(client-runtime): a moved thread's copy stays hidden when its continuation is archived (#53764)"
+    },
+    {
+      "index": 35,
+      "sha": "43280ec6",
+      "full_sha": "43280ec66b020376d7cb9e32d1157b25cbc19b1c",
+      "subject": "fix(provider-core): offer Update now behind Omarchy's account dispatcher (#54069)"
+    },
+    {
+      "index": 36,
+      "sha": "934147c8",
+      "full_sha": "934147c857d2bf7aec4c92269e14048254176684",
+      "subject": "fix(web): menu and list separators show in high contrast mode (#54033)"
+    },
+    {
+      "index": 37,
+      "sha": "229314ac",
+      "full_sha": "229314ac0ed92f2902d24118c0005d8d988b2786",
+      "subject": "fix(provider-core): update the Bun install that owns the provider CLI (#54049)"
+    },
+    {
+      "index": 38,
+      "sha": "67ca9ea7",
+      "full_sha": "67ca9ea7d3c6cda710fc4298285b0e7201b11ec4",
+      "subject": "fix(server): failed turns keep their checkpoint and Edit from here (#54052)"
+    },
+    {
+      "index": 39,
+      "sha": "709781de",
+      "full_sha": "709781de6aece68e8bc6b0737843f27e02d4a204",
+      "subject": "fix(client-runtime): work-log commands show \\u and \\U escapes as their characters (#54050)"
+    },
+    {
+      "index": 40,
+      "sha": "c7d0a595",
+      "full_sha": "c7d0a59533078c443dee41f4f5132fff169548f1",
+      "subject": "fix(web): the selected pull request and issue rows show in high contrast mode (#54051)"
+    },
+    {
+      "index": 41,
+      "sha": "8f44ca3e",
+      "full_sha": "8f44ca3e5680dc758bfdc4f40d703c77855196c5",
+      "subject": "fix(web): trackpad pinch zooms the PDF preview (#54041)"
+    },
+    {
+      "index": 42,
+      "sha": "3377e2b4",
+      "full_sha": "3377e2b448c2ac0d5b5152aa45c2699dc996aae7",
+      "subject": "fix(web): the current pull request guide stop shows in high contrast mode (#54056)"
+    },
+    {
+      "index": 43,
+      "sha": "76e30113",
+      "full_sha": "76e301134511cbdeb6853b00bab3c954e634e276",
+      "subject": "fix(web): a right-to-left linked issue title reads right to left (#54072)"
+    },
+    {
+      "index": 44,
+      "sha": "249c01bb",
+      "full_sha": "249c01bb1e295117f0a95259c545c54c78935dd8",
+      "subject": "feat(mobile): blur content progressively under iOS top bars (#54003)"
+    },
+    {
+      "index": 45,
+      "sha": "16e3e964",
+      "full_sha": "16e3e96445d6d49ad3d95f57a4142d39f9851a07",
+      "subject": "test(web): drop the flaky unsaved-comment-edit Timeline browser test (#54091)"
+    },
+    {
+      "index": 46,
+      "sha": "f52be6fa",
+      "full_sha": "f52be6faaafbfeeb1d2eec0f018a61027a34afbb",
+      "subject": "fix(web): the chosen connection type in Add environment shows in high contrast mode (#54081)"
+    },
+    {
+      "index": 47,
+      "sha": "2e0447e8",
+      "full_sha": "2e0447e88a9d3f0529adca146104f1cf6b56311f",
+      "subject": "fix(web): the chosen speed and Ultracode show in high contrast mode (#54089)"
+    },
+    {
+      "index": 48,
+      "sha": "50ab01eb",
+      "full_sha": "50ab01ebad2226ba6d43642758c72c26960b7f1c",
+      "subject": "fix(web): keep unchanged image previews loaded during agent commands (#54097)"
+    },
+    {
+      "index": 49,
+      "sha": "eecdc4ac",
+      "full_sha": "eecdc4ac0b11934cd64f65eb6b3d16b3c9fd1e0b",
+      "subject": "fix(web): the current Workflows inbox row shows in high contrast mode (#54096)"
+    },
+    {
+      "index": 50,
+      "sha": "7da7ba43",
+      "full_sha": "7da7ba434228a41a5d7e37ee70e0000707891e23",
+      "subject": "fix(shared): preview GNUmakefile, Pipfile, Podfile, Caddyfile and Tiltfile as text (#54092)"
+    }
+  ]
+}

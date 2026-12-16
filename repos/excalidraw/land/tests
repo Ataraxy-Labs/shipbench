@@ -1,0 +1,4 @@
+# RealRepoBench .land/tests for excalidraw/excalidraw
+# Mirrors test.yml (`pnpm test:app` = root vitest.config.mts, jsdom): one unit per Vitest file across packages/* and
+# excalidraw-app (183 files). Workspace packages resolve to TS source via the "excalidraw-source" condition: no build.
+vitest  .  {packages,excalidraw-app}/**/*.test.{ts,tsx}  ./node_modules/.bin/vitest run --no-file-parallelism {file}  ;; cpu=2

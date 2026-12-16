@@ -1,0 +1,312 @@
+{
+  "name": "reka-ui",
+  "display_name": "unovue/reka-ui",
+  "upstream_url": "https://github.com/unovue/reka-ui.git",
+  "default_branch": "v2",
+  "ecosystem": "TypeScript / Vue / Vitest (jsdom) pnpm monorepo",
+  "upstream_ci_file": ".github/workflows/build.yaml",
+  "scope_note": "Mirrors build.yaml's Vitest unit test job (`pnpm --filter reka-ui test:run`) across all 178 non-browser component specs in packages/core/src/**/*.test.ts on Node 24 with jsdom. packages/core/vite.config.ts aliases `@` -> src and `reka-ui/constant` -> constant/index.ts, so no build step is needed. Skips `*.browser.test.ts` (Playwright browser suite).",
+  "base_sha": "19df40fb",
+  "commits": [
+    {
+      "index": 1,
+      "sha": "cd80fa2c",
+      "full_sha": "cd80fa2cce08164deaabf4779f9be163dce2397f",
+      "subject": "chore(docs): update contributors and sponsors"
+    },
+    {
+      "index": 2,
+      "sha": "a2d64f51",
+      "full_sha": "a2d64f51555b7c6e53b38ff51fcca3cf1f0cbf9e",
+      "subject": "fix(Slider): honor fractional minimum gaps between thumbs (#3581)"
+    },
+    {
+      "index": 3,
+      "sha": "5914b8f0",
+      "full_sha": "5914b8f0716022d3b5ba13305506d1859b3e1641",
+      "subject": "fix(PinInput): preserve disabled digits during paste and backspace (#3577)"
+    },
+    {
+      "index": 4,
+      "sha": "09d5361f",
+      "full_sha": "09d5361f3b9943abc41f2d88dc91fb33263405da",
+      "subject": "fix(ColorField): refresh the input when the channel changes (#3564)"
+    },
+    {
+      "index": 5,
+      "sha": "dc81f2a9",
+      "full_sha": "dc81f2a99c6a6a4b45a4660369e80f27802150fc",
+      "subject": "ci(docs): build the documentation site for affected pull requests (#3593)"
+    },
+    {
+      "index": 6,
+      "sha": "1c306dfd",
+      "full_sha": "1c306dfded80e96f8af5353c4fe5b3ee0f87986d",
+      "subject": "ci: check the standalone Nuxt playground lockfile (#3592)"
+    },
+    {
+      "index": 7,
+      "sha": "87f1266f",
+      "full_sha": "87f1266ff2a74f0eb418bdc18ad1e3f0b1df685d",
+      "subject": "fix(bench): preserve results for extensionless output paths (#3590)"
+    },
+    {
+      "index": 8,
+      "sha": "3a10f8ba",
+      "full_sha": "3a10f8bafbc4bc031ea828f0f423ac46cd0a9ebb",
+      "subject": "fix(bench): include paint timings in benchmark comparisons (#3562)"
+    },
+    {
+      "index": 9,
+      "sha": "1139790a",
+      "full_sha": "1139790ac36ca5447f627669926ed8ba489d38ab",
+      "subject": "fix(Menu): honor canceled Escape in submenus (#3575)"
+    },
+    {
+      "index": 10,
+      "sha": "0596ad30",
+      "full_sha": "0596ad3050a7f0f104330e69f66a92488de0f6d8",
+      "subject": "fix(FocusScope): skip inert subtrees when finding tab stops (#3572)"
+    },
+    {
+      "index": 11,
+      "sha": "0fa5ed75",
+      "full_sha": "0fa5ed75cf4cf1d1f7e93e39570a47316c21ce98",
+      "subject": "fix(Calendar): keep an eligible day in the tab order at the minimum (#3563)"
+    },
+    {
+      "index": 12,
+      "sha": "59f315e6",
+      "full_sha": "59f315e6a6286b3b59b369f327e56f32d2e38717",
+      "subject": "fix(DateField): serialize native form dates in the Gregorian calendar (#3552)"
+    },
+    {
+      "index": 13,
+      "sha": "f72a3780",
+      "full_sha": "f72a37800c862044d354343cf63c6930ff85c96d",
+      "subject": "fix(Listbox): lay out virtual options on the horizontal axis (#3574)"
+    },
+    {
+      "index": 14,
+      "sha": "5a12b68f",
+      "full_sha": "5a12b68f40824f367695f18d9de47a673da5cf7c",
+      "subject": "fix(Combobox): display a selected numeric zero in the input (#3566)"
+    },
+    {
+      "index": 15,
+      "sha": "589c2711",
+      "full_sha": "589c2711bd89486672a567559cd3d8beb62d43ed",
+      "subject": "fix(Tree): skip key lookup for an empty selection (#3556)"
+    },
+    {
+      "index": 16,
+      "sha": "4945b902",
+      "full_sha": "4945b9023c90973435965e6f5eea4c6a6cf1a528",
+      "subject": "fix(Tabs): use the current activation mode on focus (#3584)"
+    },
+    {
+      "index": 17,
+      "sha": "8a3eb389",
+      "full_sha": "8a3eb389960158dbce889ea61adaaad4dc148871",
+      "subject": "fix(Stepper): activate triggers on click (#3505)"
+    },
+    {
+      "index": 18,
+      "sha": "5c79d7f6",
+      "full_sha": "5c79d7f64b2fea065e703d7d462dd7385927b0f5",
+      "subject": "fix(Primitive): follow changes to the rendering mode (#3580)"
+    },
+    {
+      "index": 19,
+      "sha": "bf135514",
+      "full_sha": "bf13551455a32102479d896342928ba60837072a",
+      "subject": "fix(vapor): preserve false on adopted enumerated attributes (#3591)"
+    },
+    {
+      "index": 20,
+      "sha": "d3d993ea",
+      "full_sha": "d3d993ea85ddcb0fefd94ff6e6f49c1e1e24267e",
+      "subject": "fix(vapor): preserve priority on adopted inline styles (#3589)"
+    },
+    {
+      "index": 21,
+      "sha": "a75b16a3",
+      "full_sha": "a75b16a3f70c6b7ed3b65aef7ca508964d20c09c",
+      "subject": "fix(agent): scope native radio groups to their DOM tree (#3558)"
+    },
+    {
+      "index": 22,
+      "sha": "53be7a37",
+      "full_sha": "53be7a371d545b6a2da867e4fb0fcc6d8931cd53",
+      "subject": "fix(agent): refresh native controls when their input type changes (#3557)"
+    },
+    {
+      "index": 23,
+      "sha": "af29d185",
+      "full_sha": "af29d1857ed27dbd840214c38b41226f87d63c21",
+      "subject": "fix(docs): include imported example packages in sandbox exports (#3573)"
+    },
+    {
+      "index": 24,
+      "sha": "5ee5cc77",
+      "full_sha": "5ee5cc77cda198ccd350f6d49f33a2ce7a5b5495",
+      "subject": "fix(docs): preserve undefined in event payload types (#3560)"
+    },
+    {
+      "index": 25,
+      "sha": "ff49232f",
+      "full_sha": "ff49232f81148c766358a0645a765437696b457b",
+      "subject": "docs(showcase): reword the Knovum entry and use the showcase image (#3543)"
+    },
+    {
+      "index": 26,
+      "sha": "b63faf19",
+      "full_sha": "b63faf1986823f4875886183dbb0b0ae013ea1bd",
+      "subject": "fix(AlertDialog): honor canceled opening autofocus (#3559)"
+    },
+    {
+      "index": 27,
+      "sha": "a11fc8cd",
+      "full_sha": "a11fc8cd59437dac4dc85bba771e4d7328e52db5",
+      "subject": "fix(package): ship the sources referenced by JavaScript maps (#3594)"
+    },
+    {
+      "index": 28,
+      "sha": "a7806194",
+      "full_sha": "a7806194ebb6a5e435cbc5d57fd7fa9b4f0b75d3",
+      "subject": "chore: raise the full library size limit to 196 kB (#3632)"
+    },
+    {
+      "index": 29,
+      "sha": "5a1cba76",
+      "full_sha": "5a1cba7682034d2535fecd9c9bf92cee50c8387b",
+      "subject": "fix(ScrollArea): restore styles when scrollbar dragging ends (#3582)"
+    },
+    {
+      "index": 30,
+      "sha": "c991bed4",
+      "full_sha": "c991bed4dc6f2892ff0779fa0dac536f9fca8e23",
+      "subject": "fix(Tooltip): ignore its own open notification (#3588)"
+    },
+    {
+      "index": 31,
+      "sha": "0c65597b",
+      "full_sha": "0c65597b58b55eabfe8ca7fee9c048269e008df9",
+      "subject": "fix(Tooltip): update the accessible description when slot text changes (#3586)"
+    },
+    {
+      "index": 32,
+      "sha": "cdf442c7",
+      "full_sha": "cdf442c725b846080dd527c2f05aca59778d41c3",
+      "subject": "fix(Toast): ignore results from superseded toast promises (#3587)"
+    },
+    {
+      "index": 33,
+      "sha": "84a242ec",
+      "full_sha": "84a242ec3470324a883c3e04f3ad3b7eac8bf558",
+      "subject": "fix(Toast): preserve hover pause when focus leaves the viewport (#3585)"
+    },
+    {
+      "index": 34,
+      "sha": "8ebd62c6",
+      "full_sha": "8ebd62c60cbe674cd30a200fde3a7a70b3b5cb8f",
+      "subject": "fix(DismissableLayer): scope layer ordering to its document (#3570)"
+    },
+    {
+      "index": 35,
+      "sha": "05a4aacd",
+      "full_sha": "05a4aacd0b5611dfb257de6463743b7296a553cd",
+      "subject": "fix(Calendar): update date matchers when callbacks change (#3565)"
+    },
+    {
+      "index": 36,
+      "sha": "463da900",
+      "full_sha": "463da9003adce7a8047c5173cf2af2f118c1671c",
+      "subject": "fix(docs): name the icon-only header controls (#3569)"
+    },
+    {
+      "index": 37,
+      "sha": "7f55c77f",
+      "full_sha": "7f55c77ff6b8365de304da5a988fcb014f45a793",
+      "subject": "fix(DateField): refresh focusable segments when granularity changes (#3568)"
+    },
+    {
+      "index": 38,
+      "sha": "8816ce9e",
+      "full_sha": "8816ce9e67f0f492ca1d5ca9657b7bf7a5fda6c7",
+      "subject": "fix(DismissableLayer): prevent default on the Escape it dismisses on (#3609)"
+    },
+    {
+      "index": 39,
+      "sha": "ae2a0543",
+      "full_sha": "ae2a0543e311e35917949793f1b2a48a18f81921",
+      "subject": "fix(release): keep same-major backports off the latest tag (#3555)"
+    },
+    {
+      "index": 40,
+      "sha": "ac13a3df",
+      "full_sha": "ac13a3df9706247df762e2726b2943360e1e9dfd",
+      "subject": "feat(NumberField): register the numeric control with its field (#3553)"
+    },
+    {
+      "index": 41,
+      "sha": "5a776be8",
+      "full_sha": "5a776be8be2bb4d8c87fe99285f36b6ec108ce57",
+      "subject": "fix(DateField): handle read-only era segments during navigation (#3571)"
+    },
+    {
+      "index": 42,
+      "sha": "ef2cd7de",
+      "full_sha": "ef2cd7deecfdde8f72473962cc2a1f6fc94559b2",
+      "subject": "fix(RangeCalendar): validate bounded selections across unavailable days (#3554)"
+    },
+    {
+      "index": 43,
+      "sha": "fe445feb",
+      "full_sha": "fe445febb90fef3c7393d19ad7b982c02a360bb3",
+      "subject": "fix(Menubar): type the model update as a menu value (#3576)"
+    },
+    {
+      "index": 44,
+      "sha": "0f2ae1cb",
+      "full_sha": "0f2ae1cb1f1f4567967bd62c6488a48dfedda9b4",
+      "subject": "fix(ScrollArea): honour deltaX when wheeling a horizontal scrollbar (#3614)"
+    },
+    {
+      "index": 45,
+      "sha": "9ff8f3bd",
+      "full_sha": "9ff8f3bd839b4c3cfb3922e6122ac18b84298233",
+      "subject": "fix(Color): clamp negative channels and wrap negative hue in parseColor (#3611)"
+    },
+    {
+      "index": 46,
+      "sha": "719dbbd4",
+      "full_sha": "719dbbd4f205d54875628a2f89b60537a886e775",
+      "subject": "fix(ScrollArea): keep a type=\"scroll\" scrollbar mounted while hovered (#3615)"
+    },
+    {
+      "index": 47,
+      "sha": "2efd5e8e",
+      "full_sha": "2efd5e8e36c419c4abfe0a01646d46c53e5cbd62",
+      "subject": "fix(shared): hide the root overflow too when html or body has containment (#3617)"
+    },
+    {
+      "index": 48,
+      "sha": "da152add",
+      "full_sha": "da152addf1a2232b70445fe722e9512d4d5f4d58",
+      "subject": "fix(Splitter): re-initialize px layout when the group is first measured after mounting at 0px (#3630)"
+    },
+    {
+      "index": 49,
+      "sha": "72faec72",
+      "full_sha": "72faec72de24729d45e1188489afd7933540e248",
+      "subject": "feat(DateField): add `autocomplete` prop for the hidden native input (#3605)"
+    },
+    {
+      "index": 50,
+      "sha": "bd582a15",
+      "full_sha": "bd582a15a1fad67df6ee46204e3a47aa23cfba99",
+      "subject": "chore: raise the Vapor full entry size limit to 123 kB and the full library to 197 kB (#3633)"
+    }
+  ]
+}

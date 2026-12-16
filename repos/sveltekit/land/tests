@@ -1,0 +1,17 @@
+# RealRepoBench .land/tests for sveltejs/kit
+# Mirrors ci.yml `test` on ubuntu/node 24: `test:kit:unit` (packages/kit `vitest run -c vitest.kit.config.js`, projects
+# kit-server-dev / kit-sync-typescript-7 / kit-client-runtime) plus the unit half of `test:others` (each package's
+# `vitest run` / adapter-vercel `vitest run *.spec.js` / adapter-bun `bun test .spec`). Packages export their JS source,
+# so there is no build gate; one Land unit per spec file, run from the package dir exactly as its script does.
+# Not included: adapter build tests (test/apps/*/build.test.js `pnpm deploy` the app into os.tmpdir() and vite-build it
+# there), every Playwright suite (adapter-cloudflare/static/enhanced-img integration, the whole e2e job).
+kit                 packages/kit                 src/**/*.spec.js        ./node_modules/.bin/vitest run -c vitest.kit.config.js {file}
+adapter-auto        packages/adapter-auto        test/*.spec.js          ./node_modules/.bin/vitest run {file}
+adapter-cloudflare  packages/adapter-cloudflare  *.spec.js               ./node_modules/.bin/vitest run {file}
+adapter-netlify     packages/adapter-netlify     *.spec.{js,ts}          ./node_modules/.bin/vitest run {file}
+adapter-node        packages/adapter-node        src/**/*.spec.{js,ts}   ./node_modules/.bin/vitest run {file}
+adapter-server      packages/adapter-server      *.spec.js               ./node_modules/.bin/vitest run {file}
+adapter-vercel      packages/adapter-vercel      *.spec.js               ./node_modules/.bin/vitest run {file}
+enhanced-img        packages/enhanced-img        test/*.spec.js          ./node_modules/.bin/vitest run {file}
+package             packages/package             test/*.spec.js          ./node_modules/.bin/vitest run {file}
+adapter-bun         packages/adapter-bun         test/*.spec.ts          bun test ./{file}

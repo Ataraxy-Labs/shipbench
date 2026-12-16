@@ -1,0 +1,28 @@
+# RealRepoBench .land/tests for BurntSushi/ripgrep
+# Mirrors ci.yml `cargo test --workspace` across all 9 crates with per-crate builds + sharded integration suites.
+build-globset        .  -  RUSTFLAGS="-Cinstrument-coverage" cargo test --locked --no-run -p globset --lib --tests  ;; cpu=4 keep
+globset-lib          .  -  RUSTFLAGS="-Cinstrument-coverage" cargo test --locked --no-fail-fast -p globset --lib  ;; after=build-globset cpu=2
+build-grep-cli       .  -  RUSTFLAGS="-Cinstrument-coverage" cargo test --locked --no-run -p grep-cli --lib --tests  ;; cpu=4 keep
+grep-cli-lib         .  -  RUSTFLAGS="-Cinstrument-coverage" cargo test --locked --no-fail-fast -p grep-cli --lib  ;; after=build-grep-cli cpu=2
+build-grep-matcher   .  -  RUSTFLAGS="-Cinstrument-coverage" cargo test --locked --no-run -p grep-matcher --lib --tests  ;; cpu=4 keep
+grep-matcher-tests   .  -  RUSTFLAGS="-Cinstrument-coverage" cargo test --locked --no-fail-fast -p grep-matcher --lib --tests  ;; after=build-grep-matcher cpu=2
+build-grep-printer   .  -  RUSTFLAGS="-Cinstrument-coverage" cargo test --locked --no-run -p grep-printer --lib --tests  ;; cpu=4 keep
+grep-printer-lib     .  -  RUSTFLAGS="-Cinstrument-coverage" cargo test --locked --no-fail-fast -p grep-printer --lib  ;; after=build-grep-printer cpu=2
+build-grep-regex     .  -  RUSTFLAGS="-Cinstrument-coverage" cargo test --locked --no-run -p grep-regex --lib --tests  ;; cpu=4 keep
+grep-regex-lib       .  -  RUSTFLAGS="-Cinstrument-coverage" cargo test --locked --no-fail-fast -p grep-regex --lib  ;; after=build-grep-regex cpu=2
+build-grep-searcher  .  -  RUSTFLAGS="-Cinstrument-coverage" cargo test --locked --no-run -p grep-searcher --lib --tests  ;; cpu=4 keep
+grep-searcher-lib    .  -  RUSTFLAGS="-Cinstrument-coverage" cargo test --locked --no-fail-fast -p grep-searcher --lib  ;; after=build-grep-searcher cpu=2
+build-grep           .  -  RUSTFLAGS="-Cinstrument-coverage" cargo test --locked --no-run -p grep --lib --tests  ;; cpu=4 keep
+grep-lib             .  -  RUSTFLAGS="-Cinstrument-coverage" cargo test --locked --no-fail-fast -p grep --lib  ;; after=build-grep cpu=2
+build-ignore         .  -  RUSTFLAGS="-Cinstrument-coverage" cargo test --locked --no-run -p ignore --lib --tests  ;; cpu=4 keep
+ignore-lib           .  -  RUSTFLAGS="-Cinstrument-coverage" cargo test --locked --no-fail-fast -p ignore --lib --tests  ;; after=build-ignore cpu=2
+build-ripgrep        .  -  RUSTFLAGS="-Cinstrument-coverage" cargo test --locked --no-run -p ripgrep --bins --tests  ;; cpu=8 keep
+rg-bin               .  -  RUSTFLAGS="-Cinstrument-coverage" cargo test --locked --no-fail-fast -p ripgrep --bins  ;; after=build-ripgrep cpu=2
+rg-binary            .  -  RUSTFLAGS="-Cinstrument-coverage" cargo test --locked --no-fail-fast -p ripgrep --test integration -- binary::  ;; after=build-ripgrep cpu=2
+rg-feature           .  -  RUSTFLAGS="-Cinstrument-coverage" cargo test --locked --no-fail-fast -p ripgrep --test integration -- feature::  ;; after=build-ripgrep cpu=2
+rg-input             .  -  RUSTFLAGS="-Cinstrument-coverage" cargo test --locked --no-fail-fast -p ripgrep --test integration -- input::  ;; after=build-ripgrep cpu=2
+rg-json              .  -  RUSTFLAGS="-Cinstrument-coverage" cargo test --locked --no-fail-fast -p ripgrep --test integration -- json::  ;; after=build-ripgrep cpu=2
+rg-max-bytes         .  -  RUSTFLAGS="-Cinstrument-coverage" cargo test --locked --no-fail-fast -p ripgrep --test integration -- max_bytes::  ;; after=build-ripgrep cpu=2
+rg-misc              .  -  RUSTFLAGS="-Cinstrument-coverage" cargo test --locked --no-fail-fast -p ripgrep --test integration -- misc::  ;; after=build-ripgrep cpu=2
+rg-multiline         .  -  RUSTFLAGS="-Cinstrument-coverage" cargo test --locked --no-fail-fast -p ripgrep --test integration -- multiline::  ;; after=build-ripgrep cpu=2
+rg-regression        .  -  RUSTFLAGS="-Cinstrument-coverage" cargo test --locked --no-fail-fast -p ripgrep --test integration -- regression::  ;; after=build-ripgrep cpu=2

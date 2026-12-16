@@ -1,0 +1,3 @@
+# RealRepoBench .land/tests for axios/axios
+# Mirrors ci.yml `vitest run --project unit` directly against lib/.
+unit  .  tests/unit/**/*.test.js  ./node_modules/.bin/vitest run --project unit --passWithNoTests {file}

@@ -1,0 +1,17 @@
+# RealRepoBench .land/tests for solidjs/solid
+# Mirrors main-ci.yml `pnpm run build` + `pnpm run test` (turbo `test`, which already filters out
+# test-integration and @solidjs/compiler). tsc typecheck/test-types and Coveralls are not included.
+# build: turbo builds signals/solid/web/h/html/universal/babel-plugin dist + generated types the suites import.
+build         .                      -                                              TURBO_TELEMETRY_DISABLED=1 pnpm run build  ;; cpu=8 keep
+signals       packages/signals       tests/**/*.test.ts                             ../../node_modules/.bin/vitest run {files}  ;; cpu=2 after=build
+diagnostics   packages/diagnostics   tests/**/*.test.ts                             ../../node_modules/.bin/vitest run {file}
+solid         packages/solid         test/**/*.spec.ts                              ../../node_modules/.bin/vitest run {file}  ;; after=build
+web           packages/web           test/*.spec.{ts,tsx}                           ../../node_modules/.bin/vitest run {file}  ;; after=build cpu=2
+web-sub       packages/web           test/{async-gen,lifecycle-matrix,runtime}/**/*.spec.{ts,tsx,js}  ../../node_modules/.bin/vitest run {file}  ;; after=build cpu=2
+web-server    packages/web           test/server/**/*.spec.tsx                      ../../node_modules/.bin/vitest run --config vite.config.server.mjs {file}  ;; after=build cpu=2
+web-hydrate   packages/web           test/{hydration,consistency}/**/*.spec.tsx     ../../node_modules/.bin/vitest run --config vite.config.hydrate.mjs {file}  ;; after=build cpu=2
+h             packages/h             test/**/*.spec.{js,ts}                         ../../node_modules/.bin/vitest run {file}  ;; after=build
+html          packages/html          test/**/*.{spec,test}.ts                       ../../node_modules/.bin/vitest run {file}  ;; after=build
+universal     packages/universal     test/**/*.spec.js                              ../../node_modules/.bin/vitest run {file}  ;; after=build
+babel-plugin  packages/babel-plugin  test/**/*.spec.js                              ../../node_modules/.bin/vitest run {file}  ;; after=build
+element       packages/element       test/**/*.spec.tsx                             ../../node_modules/.bin/vitest run {file}  ;; after=build

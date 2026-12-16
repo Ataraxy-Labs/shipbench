@@ -1,0 +1,4 @@
+# RealRepoBench .land/tests for unovue/reka-ui
+# Mirrors build.yaml `pnpm --filter reka-ui test:run` across all 178 non-browser jsdom component tests in packages/core.
+# Guards out *.browser.test.ts (Playwright browser suite) in shell because Vitest ignores exclude for positional files.
+unit  packages/core  src/**/*.test.ts  sh -c 'f="$1"; if [ "${f%.browser.test.ts}" != "$f" ]; then exit 0; fi; exec ./node_modules/.bin/vitest run --passWithNoTests "$f"' _ {file}  ;; cpu=2

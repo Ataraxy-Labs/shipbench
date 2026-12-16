@@ -1,0 +1,5 @@
+# RealRepoBench .land/tests for ariakit/ariakit
+# 1 line covering all 480 files matched by the root vitest.config.ts include `**/*test.{ts,tsx}`
+# (== `pnpm test` in main.yml's Test job). The config routes each file to its node / dom / react / solid project.
+# Workspace package exports point at src/*.ts, so no build is needed.
+test  .  {app/src,packages/{ariakit-core,ariakit-react-core,ariakit-react-components,ariakit-react,ariakit-test}/src,website/build-pages,.changeset}/**/*test.{ts,tsx}  ./node_modules/.bin/vitest run --testTimeout 30000 --passWithNoTests {file}  ;; cpu=2

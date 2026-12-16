@@ -1,0 +1,312 @@
+{
+  "name": "solid",
+  "display_name": "solidjs/solid",
+  "upstream_url": "https://github.com/solidjs/solid.git",
+  "default_branch": "main",
+  "ecosystem": "TypeScript / Vitest pnpm+turbo monorepo (+ Rust napi JSX compiler)",
+  "upstream_ci_file": ".github/workflows/main-ci.yml",
+  "scope_note": "Runs main-ci.yml's `pnpm run build` + `pnpm run test` Vitest scope: signals (583 files, folder-batched), solid-js, web (client jsdom, server SSR config, hydration/consistency config), h, html, universal, babel-plugin, element and diagnostics (1,445 test files, 866 units). The native Oxc compiler (Rust/napi, needed by @solidjs/vite-plugin) is built once in setup.sh with stable Rust. Excludes tsc typecheck/test-types, @solidjs/compiler's own Rust/JS suites and test-integration (both filtered out of CI's turbo test), the babel-8 and lowered-show matrix jobs, Coveralls, size and CodSpeed bench workflows.",
+  "base_sha": "625b7abb",
+  "commits": [
+    {
+      "index": 1,
+      "sha": "6e69108a",
+      "full_sha": "6e69108a1832f41f08598496734bb29ba2dbf3db",
+      "subject": "fix(web): keep a module script after a same-URL modulepreload during SSR (#5299)"
+    },
+    {
+      "index": 2,
+      "sha": "0df6d198",
+      "full_sha": "0df6d19863a839198dead0f4e46c10099bc24514",
+      "subject": "fix(web): render a spread defaultMuted on audio and video as muted during SSR (#5300)"
+    },
+    {
+      "index": 3,
+      "sha": "d92fc73f",
+      "full_sha": "d92fc73f26ef42da10c4d3b8555b7348b2cb659d",
+      "subject": "fix(web): remove class map tokens named like Object.prototype members (#5301)"
+    },
+    {
+      "index": 4,
+      "sha": "97d54b0f",
+      "full_sha": "97d54b0f0d84ae860d57e5cb2d06cfcb5b6de461",
+      "subject": "fix(web): a frame that fails before its shell answers :error and no-store (#5283) (#5313)"
+    },
+    {
+      "index": 5,
+      "sha": "7d4f466f",
+      "full_sha": "7d4f466f15c8993ee4c52c05aa06ddc5dbb4dc6d",
+      "subject": "fix(web): run JSX type formatting on Windows (#5305)"
+    },
+    {
+      "index": 6,
+      "sha": "a3676778",
+      "full_sha": "a3676778be571f51f3be45959ea55b9287dc2d06",
+      "subject": "fix(signals): expand cleanup globs on Windows (#5306)"
+    },
+    {
+      "index": 7,
+      "sha": "6e6963b0",
+      "full_sha": "6e6963b09183def9cb17e2bb693b5c9ded3bec9c",
+      "subject": "fix(web): guard `_$HY` when clearing the hydration event queue (#5302) (#5318)"
+    },
+    {
+      "index": 8,
+      "sha": "5a729a9b",
+      "full_sha": "5a729a9b49ee295e76b8361aa952865c5df2196b",
+      "subject": "fix(web): different server component arguments get different frame addresses (#5284) (#5319)"
+    },
+    {
+      "index": 9,
+      "sha": "185a5c2f",
+      "full_sha": "185a5c2fea6ef653c57f733035fe3982838ac95c",
+      "subject": "fix(web): keep pending sibling boundaries and hold hydration for root preloads (#5320)"
+    },
+    {
+      "index": 10,
+      "sha": "cf3006cd",
+      "full_sha": "cf3006cda4c95a6b87f472a7afacebf4f0073f94",
+      "subject": "fix(web): keep the Loading fallback when a post-shell failure has no server outcome (#5223) (#5322)"
+    },
+    {
+      "index": 11,
+      "sha": "6181f4b2",
+      "full_sha": "6181f4b208e994531cf95dc9c2ca5fef3b29224a",
+      "subject": "fix(signals): a second whole-list guess back to the truth's value shows on a keyed optimistic store (#5326) (#5328)"
+    },
+    {
+      "index": 12,
+      "sha": "a440e01b",
+      "full_sha": "a440e01b2d5e4b1d16cf94e594b88bcb937101e7",
+      "subject": "fix(signals): a lowered Show over isPending no longer re-runs without end during a refetch (#5327) (#5338)"
+    },
+    {
+      "index": 13,
+      "sha": "e77da6fb",
+      "full_sha": "e77da6fb0805aa3725e2c8c36c5e3cc2472e31e3",
+      "subject": "perf(web): search the head first when adopting head assets (#5325)"
+    },
+    {
+      "index": 14,
+      "sha": "e3bee610",
+      "full_sha": "e3bee610f24bfd627b19d2f317c1688e6eddb42e",
+      "subject": "chore(deps-dev): bump terser from 5.49.0 to 5.51.3 (#5317)"
+    },
+    {
+      "index": 15,
+      "sha": "623a4f6b",
+      "full_sha": "623a4f6b2b618b999c126c120a9cf190a85caa84",
+      "subject": "fix(web): send live and broadcast requests with cache: \"no-store\" (#5335) (#5340)"
+    },
+    {
+      "index": 16,
+      "sha": "56bca547",
+      "full_sha": "56bca547a997a97ecc5b1bbd11cc6e43d9796224",
+      "subject": "fix(signals): a rejected declared reload no longer strands isPending (#5329) (#5341)"
+    },
+    {
+      "index": 17,
+      "sha": "c70acfd0",
+      "full_sha": "c70acfd048d92f46cbaa12bfaae89726c6e9216a",
+      "subject": "fix(compiler): preserve named form defaults in SSR spreads (#5347)"
+    },
+    {
+      "index": 18,
+      "sha": "0e29f371",
+      "full_sha": "0e29f3711b25e3db7ca8224f6ba56bf23848e6df",
+      "subject": "fix(signals): wait for sibling registration in together reveals (#5342)"
+    },
+    {
+      "index": 19,
+      "sha": "349a7bc6",
+      "full_sha": "349a7bc652d795d84593b3fa9bc5493875d07ec4",
+      "subject": "fix(web): set rel=stylesheet before removing as when flipping preload link (#5323)"
+    },
+    {
+      "index": 20,
+      "sha": "9dc8c2fa",
+      "full_sha": "9dc8c2fa3b86175eb38ff82ac691d252114ffa86",
+      "subject": "compiler: expose the secondary passes to Rust hosts (#5345)"
+    },
+    {
+      "index": 21,
+      "sha": "cc3575fb",
+      "full_sha": "cc3575fbf6a4b40520d818a77adf7047487d471c",
+      "subject": "chore: add changeset for #5323 (#5348)"
+    },
+    {
+      "index": 22,
+      "sha": "c6b68980",
+      "full_sha": "c6b68980dfd19825eb7e5a072a4fd91ce436ace1",
+      "subject": "Version packages (#5217)"
+    },
+    {
+      "index": 23,
+      "sha": "f614c7a2",
+      "full_sha": "f614c7a26dd077c9b485dedf98ff7bc2adab25f4",
+      "subject": "fix(web): only follow a shadow root's host in the delegated walk (#5366)"
+    },
+    {
+      "index": 24,
+      "sha": "0e792f74",
+      "full_sha": "0e792f7448d822cebfa1d5dd39fbd50b8d9e7fea",
+      "subject": "fix(web): finish dev hydration when a pending boundary is removed (#5368)"
+    },
+    {
+      "index": 25,
+      "sha": "88fc9eba",
+      "full_sha": "88fc9eba87601cb302ea2326db25006a2bf2f2bb",
+      "subject": "fix(signals): serve a woken settled memo to a strict read (#5307) (#5363)"
+    },
+    {
+      "index": 26,
+      "sha": "011d6eea",
+      "full_sha": "011d6eeaa55c37ad8069959abe1afa4a31a39bca",
+      "subject": "fix(web): fail a streamed fragment whose async read rejects with a falsy reason (#5369)"
+    },
+    {
+      "index": 27,
+      "sha": "b9091d3c",
+      "full_sha": "b9091d3c43907a02af053e53af75596791dac56e",
+      "subject": "fix(web): cancel a root's deferred render when it is disposed during its preload (#5324)"
+    },
+    {
+      "index": 28,
+      "sha": "be3ef375",
+      "full_sha": "be3ef375478b76394242fd6738323c27a9f5d963",
+      "subject": "docs: link server function references from installed packages (#5351)"
+    },
+    {
+      "index": 29,
+      "sha": "2ce9c604",
+      "full_sha": "2ce9c60497b47e00890dcba39da586d49c460162",
+      "subject": "fix(signals): exclude reconcile() writes from IMMUTABLE_UPDATE_IN_STORE census (#5353) (#5354)"
+    },
+    {
+      "index": 30,
+      "sha": "195d110d",
+      "full_sha": "195d110d621f5255d5f7fd14ec17e7e2df96ef8c",
+      "subject": "fix(web): \u521d\u59cb\u5316\u5d4c\u5165\u6e32\u67d3\u7684\u6c34\u5408\u8bb0\u5f55 (#5359)"
+    },
+    {
+      "index": 31,
+      "sha": "7b1137d8",
+      "full_sha": "7b1137d8c77f83ed1dc704c10a2908ed830d8ede",
+      "subject": "fix(web): replay hydration events after an earlier root is removed (#5373)"
+    },
+    {
+      "index": 32,
+      "sha": "9c6d07c0",
+      "full_sha": "9c6d07c061138a875aaab9aae42e2cc7ce6c41ff",
+      "subject": "fix(web): apply a hydrated empty select's bound value once options arrive (#5370)"
+    },
+    {
+      "index": 33,
+      "sha": "1e889604",
+      "full_sha": "1e889604f8dbb779551201efe65f980b7f540e20",
+      "subject": "chore(size): re-record caps after the 2026-12-10 merge batch (#5388)"
+    },
+    {
+      "index": 34,
+      "sha": "efa85a18",
+      "full_sha": "efa85a18466c3de5390db60daea372974fa20dae",
+      "subject": "fix: reconcile's callback returns nothing on client and server (#5379) (#5389)"
+    },
+    {
+      "index": 35,
+      "sha": "58d18888",
+      "full_sha": "58d18888531bd0ce1edc2cd1c3ae6566a249f910",
+      "subject": "fix(solid): resolve lazy exports per wrapper during SSR (#5386)"
+    },
+    {
+      "index": 36,
+      "sha": "a20f92a0",
+      "full_sha": "a20f92a02f6a3d02d683537784d6bed46ac97d89",
+      "subject": "fix(compiler): render falsy hydratable SSR textContent values as text (#5382)"
+    },
+    {
+      "index": 37,
+      "sha": "2633c18d",
+      "full_sha": "2633c18d368a9b2431d8f95cd7a9ef24da335490",
+      "subject": "perf(web): detect root back-references early in the SSR border walk (#5385)"
+    },
+    {
+      "index": 38,
+      "sha": "e170ebe5",
+      "full_sha": "e170ebe5b758e33f62c6e3e427991257dbccbb97",
+      "subject": "perf(signals): read store keys directly when enumerating omit views (#5384)"
+    },
+    {
+      "index": 39,
+      "sha": "089b2ee0",
+      "full_sha": "089b2ee0eef810d32656357baf3b21e04377a3d0",
+      "subject": "fix(signals): skip comparator before the first successful memo value (carries #5387) (#5391)"
+    },
+    {
+      "index": 40,
+      "sha": "e8cf2807",
+      "full_sha": "e8cf28070c3a6b9b1d9d9972ad6d30c4283c0c51",
+      "subject": "perf(compiler): compute the sibling facts of an element's children once (#5350)"
+    },
+    {
+      "index": 41,
+      "sha": "2fc31b02",
+      "full_sha": "2fc31b02008abba7db0f8dda0b4138fbd928f82a",
+      "subject": "fix(signals): let onSettled writes land beside a fresh Loading boundary (carries #5339) (#5396)"
+    },
+    {
+      "index": 42,
+      "sha": "fa884d4e",
+      "full_sha": "fa884d4e92553af12441d070484b72f7824985c6",
+      "subject": "fix(web): warn in dev when hydrate() finds nothing hydratable (#5404)"
+    },
+    {
+      "index": 43,
+      "sha": "9e934445",
+      "full_sha": "9e934445077a469b67ceb5eaf5c6bb71da95ccdc",
+      "subject": "fix(web): end the render when a piped Node writable closes; abandoned streams are info (#5405)"
+    },
+    {
+      "index": 44,
+      "sha": "ef969a3f",
+      "full_sha": "ef969a3fe62079ec8b40de210d389584fb7be2bb",
+      "subject": "fix(web): onHead delivers the useHead title as a literal <title> tag (#5406)"
+    },
+    {
+      "index": 45,
+      "sha": "391337d0",
+      "full_sha": "391337d0101d882e0b28e556ece9a657d0fa7f5a",
+      "subject": "fix(web): admit https Origin when request URL is http behind TLS proxy (#5402)"
+    },
+    {
+      "index": 46,
+      "sha": "8f82fa22",
+      "full_sha": "8f82fa225a8d66ec66c1052dfd43b8f60a5856ff",
+      "subject": "fix(signals): enumerate keys a store adds in Reflect.ownKeys order (#5360)"
+    },
+    {
+      "index": 47,
+      "sha": "abfb0f53",
+      "full_sha": "abfb0f5387c0e73bca021323facbc3c05e50f86c",
+      "subject": "fix(signals): treat negative repeat count as empty (#5408)"
+    },
+    {
+      "index": 48,
+      "sha": "6bc5450c",
+      "full_sha": "6bc5450c9b10d2ad1b1634cc1d3573d1f53e8307",
+      "subject": "fix(web): omit non-finite maxAge and invalid expires in serializeCookie (#5409)"
+    },
+    {
+      "index": 49,
+      "sha": "cbfb554f",
+      "full_sha": "cbfb554f995c54fa00c498dd08c436780712a1fd",
+      "subject": "fix(solid): guard DEVCOMP assignment on non-extensible components (#5410)"
+    },
+    {
+      "index": 50,
+      "sha": "408c3538",
+      "full_sha": "408c35380adc44ceb0aad7fa011ab8421b040be6",
+      "subject": "fix(web): keep a pending boundary's server nodes through a client pass (#5407)"
+    }
+  ]
+}

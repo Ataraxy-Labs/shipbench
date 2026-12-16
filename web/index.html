@@ -1,0 +1,512 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ShipBench — Real-PR CI Verification Leaderboard</title>
+  <style>
+    :root {
+      --bg: #0b0d10;
+      --panel: #12161c;
+      --panel-2: #0e1217;
+      --border: #222833;
+      --text: #e6edf3;
+      --muted: #8b949e;
+      --accent: #3fb950;
+      --accent-dim: rgba(63, 185, 80, 0.14);
+      --blue: #58a6ff;
+      --orange: #f0883e;
+      --purple: #a371f7;
+      --yellow: #d29922;
+      --red: #f85149;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      line-height: 1.5;
+    }
+    .wrap { max-width: 1240px; margin: 0 auto; padding: 36px 20px 80px; }
+    h1 { margin: 0 0 8px; font-size: 32px; letter-spacing: -0.02em; }
+    h2 { margin: 0 0 6px; font-size: 19px; letter-spacing: -0.01em; }
+    .sub { color: var(--muted); max-width: 820px; margin: 0 0 24px; font-size: 15px; }
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+    }
+    .card .k { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
+    .card .v { font-size: 23px; font-weight: 700; font-family: var(--mono); margin-top: 4px; color: var(--accent); }
+    .card .s { font-size: 12px; color: var(--muted); margin-top: 2px; font-family: var(--mono); }
+
+    .pareto-panel {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px 20px 14px;
+      margin-bottom: 24px;
+      position: relative;
+    }
+    .pareto-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+    .pareto-sub { color: var(--muted); font-size: 13px; max-width: 680px; }
+    .btn-group { display: flex; gap: 6px; flex-wrap: wrap; }
+    button.toggle {
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 6px 11px;
+      border-radius: 7px;
+      font-size: 12px;
+      font-family: var(--mono);
+      cursor: pointer;
+    }
+    button.toggle.active {
+      background: var(--accent-dim);
+      border-color: var(--accent);
+      color: var(--accent);
+      font-weight: 600;
+    }
+    .legend {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 8px;
+      align-items: center;
+    }
+    .dot {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      margin-right: 6px;
+      vertical-align: middle;
+    }
+    #pareto-tip {
+      position: fixed;
+      pointer-events: none;
+      display: none;
+      background: #0d1117;
+      border: 1px solid #30363d;
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 12px;
+      font-family: var(--mono);
+      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.55);
+      z-index: 50;
+      max-width: 300px;
+      line-height: 1.45;
+    }
+
+    .controls { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; align-items: center; }
+    input[type="search"], select {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-size: 14px;
+    }
+    input[type="search"] { min-width: 260px; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      font-size: 13.5px;
+    }
+    th, td { padding: 10px 11px; border-bottom: 1px solid var(--border); text-align: left; }
+    th {
+      font-size: 11px;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      user-select: none;
+    }
+    th.num, td.num { text-align: right; font-family: var(--mono); white-space: nowrap; }
+    tr.repo-row:hover { background: rgba(255,255,255,0.03); cursor: pointer; }
+    a { color: var(--blue); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .pill {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-family: var(--mono);
+      font-weight: 600;
+      font-size: 12px;
+      background: var(--accent-dim);
+      color: var(--accent);
+    }
+    .prov-pill {
+      display: inline-block;
+      padding: 2px 7px;
+      border-radius: 6px;
+      font-family: var(--mono);
+      font-size: 11px;
+      border: 1px solid var(--border);
+      background: var(--panel-2);
+    }
+    .detail-row td { background: #0d1117; padding: 16px; }
+    .commits { max-height: 380px; overflow: auto; font-family: var(--mono); font-size: 12px; }
+    .commits table { border: none; background: transparent; }
+    .commits th, .commits td { padding: 6px 8px; }
+    .muted { color: var(--muted); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>ShipBench</h1>
+    <p class="sub">
+      50 consecutive real merged commits per open-source repository. Comparing end-to-end verification wall time and cost against each repository's real production CI (GitHub Actions, Blacksmith, Namespace, WarpBuild, and GitHub 32-core runners) on the exact same commit SHAs.
+    </p>
+
+    <div class="stats" id="stats"></div>
+
+    <div class="pareto-panel">
+      <div class="pareto-head">
+        <div>
+          <h2>Faster &amp; Cheaper Pareto Frontier (50 Real PRs per Repo)</h2>
+          <div class="pareto-sub">
+            Top-right is faster median wall time and lower 50-PR cost. Faint arrows connect each repository's real production CI run to Land on the exact same 50 commits.
+          </div>
+        </div>
+        <div class="btn-group">
+          <button class="toggle active" id="btn-log" onclick="setScale('log')">Log scale</button>
+          <button class="toggle" id="btn-lin" onclick="setScale('linear')">Linear scale</button>
+          <button class="toggle active" id="btn-arrows" onclick="toggleArrows()">Arrows: ON</button>
+        </div>
+      </div>
+      <div id="pareto-box"></div>
+      <div class="legend">
+        <span><span class="dot" style="background:#3fb950"></span>Land (eBPF + coverage witnesses)</span>
+        <span><span class="dot" style="background:#f0883e"></span>Blacksmith (4-vCPU)</span>
+        <span><span class="dot" style="background:#a371f7"></span>Namespace</span>
+        <span><span class="dot" style="background:#d29922"></span>WarpBuild (4x/8x)</span>
+        <span><span class="dot" style="background:#f85149"></span>GitHub 32-core</span>
+        <span><span class="dot" style="background:#58a6ff"></span>GitHub Actions</span>
+      </div>
+    </div>
+    <div id="pareto-tip"></div>
+
+    <div class="controls">
+      <input id="q" type="search" placeholder="Filter repositories, stacks, or CI providers..." />
+      <select id="sort">
+        <option value="nm_med_carry">Sort by: Tests Skipped (Median)</option>
+        <option value="vs_upstream_cheaper">Sort by: Cost Reduction vs Upstream</option>
+        <option value="vs_upstream_speedup">Sort by: Speedup vs Upstream CI</option>
+        <option value="speedup">Sort by: Same-Suite Speedup</option>
+        <option value="upstream_cost_50_usd">Sort by: Upstream 50-PR Cost</option>
+      </select>
+      <span class="muted" style="font-size:13px">Click any row to inspect all 50 real commits and public GitHub Actions links.</span>
+    </div>
+
+    <table>
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Repository</th>
+          <th>Stack</th>
+          <th class="num">Skipped</th>
+          <th class="num">Land Wall</th>
+          <th class="num">Same-Suite</th>
+          <th>Upstream CI (Real)</th>
+          <th class="num">Land $50</th>
+          <th class="num">Upstream $50</th>
+          <th class="num">Cheaper</th>
+        </tr>
+      </thead>
+      <tbody id="rows"></tbody>
+    </table>
+  </div>
+
+  <script>
+    let summary = null;
+    let upstreamMap = {};
+    let expanded = null;
+    let scaleMode = "log";
+    let showArrows = true;
+    const commitCache = {};
+
+    const PROV_COLOR = {
+      "Land": "#3fb950",
+      "Blacksmith": "#f0883e",
+      "Namespace": "#a371f7",
+      "WarpBuild": "#d29922",
+      "GitHub 32-core": "#f85149",
+      "GitHub Actions": "#58a6ff",
+    };
+
+    const fmtS = (v) => v != null ? (v >= 120 ? `${(v / 60).toFixed(1)}m` : `${Number(v).toFixed(1)}s`) : "-";
+    const fmtX = (v) => v != null ? `${Number(v).toFixed(1)}x` : "-";
+    const fmtUsd = (v) => v != null ? `$${Number(v).toFixed(2)}` : "-";
+
+    function setScale(mode) {
+      scaleMode = mode;
+      document.getElementById("btn-log").classList.toggle("active", mode === "log");
+      document.getElementById("btn-lin").classList.toggle("active", mode === "linear");
+      renderPareto();
+    }
+
+    function toggleArrows() {
+      showArrows = !showArrows;
+      const b = document.getElementById("btn-arrows");
+      b.classList.toggle("active", showArrows);
+      b.textContent = showArrows ? "Arrows: ON" : "Arrows: OFF";
+      renderPareto();
+    }
+
+    function renderStats(t) {
+      const items = [
+        ["Repositories", t.repos, `${t.prs.toLocaleString()} real PRs`],
+        ["Median Skipped", `${t.median_skip_pct.toFixed(1)}%`, `${t.repos_over_90_pct}/${t.repos} at 90%+`],
+        ["Same-Suite Speedup", `${t.median_speedup.toFixed(1)}x`, `${t.compute_saved_hours.toFixed(1)} CPU-h saved`],
+        ["vs. Upstream Wall", `${(t.median_vs_upstream_speedup || 0).toFixed(1)}x`, "median faster"],
+        ["Upstream 50-PR Total", `$${(t.upstream_total_cost_usd || 0).toFixed(2)}`, `${(t.upstream_runner_min || 0).toLocaleString()} runner-min`],
+        ["Land Total Cost", `$${(t.land_total_cost_usd || 0).toFixed(2)}`, `${(t.overall_cheaper_x || 0).toFixed(0)}x cheaper`],
+      ];
+      document.getElementById("stats").innerHTML = items.map(([k, v, s]) =>
+        `<div class="card"><div class="k">${k}</div><div class="v">${v}</div><div class="s">${s}</div></div>`
+      ).join("");
+    }
+
+    function renderPareto() {
+      if (!summary) return;
+      const repos = summary.repos.filter(r => r.med_wall_s > 0 && r.upstream_med_wall_s > 0 && r.land_cost_50_usd > 0 && r.upstream_cost_50_usd > 0);
+      const W = 1140, H = 430;
+      const pad = { l: 64, r: 28, t: 28, b: 48 };
+      const pw = W - pad.l - pad.r;
+      const ph = H - pad.t - pad.b;
+
+      const allCosts = repos.flatMap(r => [r.land_cost_50_usd, r.upstream_cost_50_usd]);
+      const allWalls = repos.flatMap(r => [r.med_wall_s, r.upstream_med_wall_s]);
+      const minC = Math.max(0.02, Math.min(...allCosts) * 0.7);
+      const maxC = Math.max(...allCosts) * 1.25;
+      const minW = Math.max(3, Math.min(...allWalls) * 0.7);
+      const maxW = Math.max(...allWalls) * 1.2;
+
+      // X axis: CHEAPER to the RIGHT (left = expensive maxC, right = cheap minC)
+      const xOf = (cost) => {
+        if (scaleMode === "log") {
+          const t = (Math.log10(maxC) - Math.log10(Math.max(cost, minC))) / (Math.log10(maxC) - Math.log10(minC));
+          return pad.l + Math.max(0, Math.min(1, t)) * pw;
+        }
+        const t = (maxC - cost) / (maxC - minC);
+        return pad.l + Math.max(0, Math.min(1, t)) * pw;
+      };
+
+      // Y axis: FASTER to the TOP (top = fast minW, bottom = slow maxW)
+      const yOf = (wall) => {
+        if (scaleMode === "log") {
+          const t = (Math.log10(Math.max(wall, minW)) - Math.log10(minW)) / (Math.log10(maxW) - Math.log10(minW));
+          return pad.t + Math.max(0, Math.min(1, t)) * ph;
+        }
+        const t = (wall - minW) / (maxW - minW);
+        return pad.t + Math.max(0, Math.min(1, t)) * ph;
+      };
+
+      const xTicks = scaleMode === "log" ? [200, 50, 10, 2, 0.5, 0.1, 0.03] : [200, 150, 100, 50, 10, 0.1];
+      const yTicks = scaleMode === "log" ? [5, 15, 60, 240, 900, 2400] : [5, 300, 600, 1200, 1800, 2400];
+
+      let svg = `<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;display:block">`;
+      // Subtle top-right "Faster & Cheaper" zone highlight
+      svg += `<rect x="${pad.l + pw * 0.55}" y="${pad.t}" width="${pw * 0.45}" height="${ph * 0.48}" fill="rgba(63,185,80,0.06)" rx="6" />`;
+      svg += `<text x="${W - pad.r - 10}" y="${pad.t + 18}" text-anchor="end" fill="#3fb950" font-size="11" font-family="ui-monospace,monospace" font-weight="600">FASTER &amp; CHEAPER ↗</text>`;
+
+      // Grid lines
+      for (const c of xTicks) {
+        if (c > maxC || c < minC * 0.9) continue;
+        const x = xOf(c);
+        svg += `<line x1="${x}" y1="${pad.t}" x2="${x}" y2="${H - pad.b}" stroke="#1f2530" stroke-dasharray="3,3" />`;
+        svg += `<text x="${x}" y="${H - pad.b + 18}" text-anchor="middle" fill="#8b949e" font-size="11" font-family="ui-monospace,monospace">$${c >= 1 ? c.toFixed(0) : c.toFixed(2)}</text>`;
+      }
+      for (const w of yTicks) {
+        if (w > maxW || w < minW * 0.9) continue;
+        const y = yOf(w);
+        svg += `<line x1="${pad.l}" y1="${y}" x2="${W - pad.r}" y2="${y}" stroke="#1f2530" stroke-dasharray="3,3" />`;
+        svg += `<text x="${pad.l - 10}" y="${y + 4}" text-anchor="end" fill="#8b949e" font-size="11" font-family="ui-monospace,monospace">${fmtS(w)}</text>`;
+      }
+
+      // Axis labels
+      svg += `<text x="${pad.l + pw / 2}" y="${H - 8}" text-anchor="middle" fill="#8b949e" font-size="12" font-family="ui-monospace,monospace">50-PR Cost (USD, cheaper →)</text>`;
+      svg += `<text x="15" y="${pad.t + ph / 2}" text-anchor="middle" fill="#8b949e" font-size="12" font-family="ui-monospace,monospace" transform="rotate(-90 15 ${pad.t + ph / 2})">Median Wall Time (faster ↑)</text>`;
+
+      // Connecting arrows from Upstream CI -> Land
+      if (showArrows) {
+        for (const r of repos) {
+          const x1 = xOf(r.upstream_cost_50_usd), y1 = yOf(r.upstream_med_wall_s);
+          const x2 = xOf(r.land_cost_50_usd), y2 = yOf(r.med_wall_s);
+          const col = PROV_COLOR[r.upstream_provider] || "#58a6ff";
+          svg += `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${col}" stroke-opacity="0.22" stroke-width="1.2" />`;
+        }
+      }
+
+      // Upstream CI points
+      const labelSlugs = new Set(["tldraw", "oxc", "dioxus", "opencode", "t3code", "ariakit", "date-fns", "sveltekit", "fastify", "hono", "vercel-ai", "ruff"]);
+      for (const r of repos) {
+        const x = xOf(r.upstream_cost_50_usd), y = yOf(r.upstream_med_wall_s);
+        const col = PROV_COLOR[r.upstream_provider] || "#58a6ff";
+        svg += `<circle cx="${x}" cy="${y}" r="5.5" fill="${col}" fill-opacity="0.88" stroke="#0b0d10" stroke-width="1.2" data-slug="${r.slug}" data-kind="upstream" style="cursor:pointer" />`;
+        if (labelSlugs.has(r.slug) || r.upstream_provider !== "GitHub Actions") {
+          svg += `<text x="${x + 8}" y="${y + 4}" fill="#c9d1d9" font-size="10.5" font-family="ui-monospace,monospace">${r.slug} (${r.upstream_provider === "GitHub Actions" ? "GHA" : r.upstream_provider})</text>`;
+        }
+      }
+
+      // Land points
+      for (const r of repos) {
+        const x = xOf(r.land_cost_50_usd), y = yOf(r.med_wall_s);
+        svg += `<circle cx="${x}" cy="${y}" r="5.5" fill="#3fb950" stroke="#0b0d10" stroke-width="1.4" data-slug="${r.slug}" data-kind="land" style="cursor:pointer" />`;
+        if (["fastify", "date-fns", "valibot", "tldraw", "oxc", "opencode", "vercel-ai"].includes(r.slug)) {
+          svg += `<text x="${x - 8}" y="${y - 8}" text-anchor="end" fill="#3fb950" font-size="10.5" font-family="ui-monospace,monospace">${r.slug}</text>`;
+        }
+      }
+
+      svg += `</svg>`;
+      const box = document.getElementById("pareto-box");
+      box.innerHTML = svg;
+
+      const tip = document.getElementById("pareto-tip");
+      const bySlug = Object.fromEntries(repos.map(r => [r.slug, r]));
+      box.querySelectorAll("circle[data-slug]").forEach(el => {
+        el.addEventListener("mouseenter", (e) => {
+          const r = bySlug[el.dataset.slug];
+          const isLand = el.dataset.kind === "land";
+          tip.innerHTML = `
+            <div style="font-weight:700;color:${isLand ? '#3fb950' : (PROV_COLOR[r.upstream_provider] || '#58a6ff')};margin-bottom:4px">
+              ${r.display_name} — ${isLand ? 'Land' : r.upstream_provider}
+            </div>
+            <div>Land: <b>${fmtS(r.med_wall_s)}</b> · <b>${fmtUsd(r.land_cost_50_usd)}</b>/50 PRs (${r.nm_med_carry.toFixed(1)}% skip · ${r.prs_passed}/${r.prs_total} pass)</div>
+            <div>${r.upstream_provider}: <b>${fmtS(r.upstream_med_wall_s)}</b> · <b>${fmtUsd(r.upstream_cost_50_usd)}</b>/50 PRs</div>
+            <div style="color:#3fb950;margin-top:4px">${fmtX(r.vs_upstream_speedup)} faster · ${fmtX(r.vs_upstream_cheaper)} cheaper</div>
+          `;
+          tip.style.display = "block";
+        });
+        el.addEventListener("mousemove", (e) => {
+          tip.style.left = Math.min(window.innerWidth - 320, e.clientX + 14) + "px";
+          tip.style.top = Math.min(window.innerHeight - 140, e.clientY + 14) + "px";
+        });
+        el.addEventListener("mouseleave", () => { tip.style.display = "none"; });
+      });
+    }
+
+    async function loadCommits(slug) {
+      if (commitCache[slug]) return commitCache[slug];
+      const res = await fetch(`../submissions/land/${slug}.json`);
+      const data = await res.json();
+      commitCache[slug] = data;
+      return data;
+    }
+
+    async function render() {
+      const q = document.getElementById("q").value.trim().toLowerCase();
+      const sortKey = document.getElementById("sort").value;
+      const list = summary.repos
+        .filter(r => !q || `${r.display_name} ${r.slug} ${r.ecosystem} ${r.upstream_provider || ""}`.toLowerCase().includes(q))
+        .slice()
+        .sort((a, b) => (b[sortKey] || 0) - (a[sortKey] || 0));
+
+      const tbody = document.getElementById("rows");
+      tbody.innerHTML = "";
+      list.forEach((r, idx) => {
+        const col = PROV_COLOR[r.upstream_provider] || "#8b949e";
+        const tr = document.createElement("tr");
+        tr.className = "repo-row";
+        tr.innerHTML = `
+          <td class="muted">${idx + 1}</td>
+          <td><strong><a href="${r.upstream_url}" target="_blank" onclick="event.stopPropagation()">${r.display_name}</a></strong></td>
+          <td class="muted">${r.stack || r.ecosystem.split("(")[0].trim()}</td>
+          <td class="num"><span class="pill">${r.nm_med_carry.toFixed(1)}%</span></td>
+          <td class="num"><strong>${fmtS(r.med_wall_s)}</strong></td>
+          <td class="num muted">${fmtS(r.base_wall_s)} (${fmtX(r.speedup)})</td>
+          <td><span class="prov-pill" style="color:${col};border-color:${col}44">${r.upstream_provider || "-"}</span> <span class="muted" style="font-family:var(--mono);font-size:12px">${fmtS(r.upstream_med_wall_s)}</span></td>
+          <td class="num" style="color:var(--accent)"><strong>${fmtUsd(r.land_cost_50_usd)}</strong></td>
+          <td class="num">${fmtUsd(r.upstream_cost_50_usd)}</td>
+          <td class="num"><strong>${fmtX(r.vs_upstream_cheaper)}</strong></td>
+        `;
+        tr.onclick = async () => {
+          expanded = expanded === r.slug ? null : r.slug;
+          await render();
+        };
+        tbody.appendChild(tr);
+
+        if (expanded === r.slug) {
+          const dtr = document.createElement("tr");
+          dtr.className = "detail-row";
+          dtr.innerHTML = `<td colspan="10" id="detail-${r.slug}" class="muted">Loading 50 commits...</td>`;
+          tbody.appendChild(dtr);
+          loadCommits(r.slug).then(data => {
+            const upRepo = upstreamMap[r.slug] || {};
+            const upBySha = Object.fromEntries((upRepo.commits || []).map(c => [c.full_sha, c]));
+            const el = document.getElementById(`detail-${r.slug}`);
+            if (!el) return;
+            const cRows = data.commits.map(c => {
+              const shaUrl = `${data.upstream_url}/commit/${c.full_sha || c.sha}`;
+              const uc = upBySha[c.full_sha || c.sha] || {};
+              const ghaCell = uc.run_url
+                ? `<a href="${uc.run_url}" target="_blank">${fmtS(uc.gha_wall_s)} (${uc.gha_jobs} jobs)</a>`
+                : `<span class="muted">-</span>`;
+              return `<tr>
+                <td>#${c.index}</td>
+                <td><a href="${shaUrl}" target="_blank">${c.sha}</a></td>
+                <td>${c.carry_pct != null ? c.carry_pct.toFixed(1) + "%" : "-"}</td>
+                <td>${c.units_ran}/${c.units_total}</td>
+                <td>${fmtS(c.wall_s)}</td>
+                <td>${ghaCell}</td>
+                <td>${(c.subject || "").replace(/</g, "&lt;")}</td>
+              </tr>`;
+            }).join("");
+            el.innerHTML = `
+              <div style="margin-bottom:8px;font-size:12px" class="muted">
+                Base SHA: <a href="${data.upstream_url}/commit/${data.base_sha}" target="_blank">${data.base_sha.slice(0,8)}</a>
+                · Full baseline: ${fmtS(data.base.wall_s)} (${data.base.units_total} units)
+                · Passed: ${r.prs_passed}/${r.prs_total}
+                · Upstream CI (${r.upstream_provider || "-"}): ${r.upstream_commits_measured || 0}/${data.commits.length} commits measured (${(r.upstream_50pr_min || 0).toLocaleString()} runner-min)
+              </div>
+              <div class="commits">
+                <table>
+                  <thead><tr><th>#</th><th>SHA</th><th>Skip</th><th>Ran</th><th>Land Wall</th><th>Real Upstream CI</th><th>Commit Subject</th></tr></thead>
+                  <tbody>${cRows}</tbody>
+                </table>
+              </div>
+            `;
+          });
+        }
+      });
+    }
+
+    document.getElementById("q").addEventListener("input", render);
+    document.getElementById("sort").addEventListener("change", render);
+
+    Promise.all([
+      fetch("../submissions/summary.json").then(r => r.json()),
+      fetch("../data/upstream_ci.json").then(r => r.json()).catch(() => ({ repos: {} })),
+    ]).then(([s, u]) => {
+      summary = s;
+      upstreamMap = u.repos || {};
+      renderStats(s.totals);
+      renderPareto();
+      render();
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,312 @@
+{
+  "name": "sveltekit",
+  "display_name": "sveltejs/kit",
+  "upstream_url": "https://github.com/sveltejs/kit.git",
+  "default_branch": "main",
+  "ecosystem": "JavaScript (JSDoc) / Vitest + Bun monorepo",
+  "upstream_ci_file": ".github/workflows/ci.yml",
+  "scope_note": "Runs the Linux node-24 legs of ci.yml `test`: `test:kit:unit` (83 packages/kit/src/**/*.spec.js files under vitest.kit.config.js projects kit-server-dev, kit-sync-typescript-7 and kit-client-runtime with jsdom/--expose-gc), the vitest unit specs that `test:others` runs in adapter-auto/cloudflare/netlify/node/server/vercel, enhanced-img and package (15 files), and adapter-bun's `bun test .spec` under bun 1.4.5 (5 files): 103 per-file Land units, no build step. Excludes the 6 adapter test/apps/*/build.test.js suites (they `pnpm deploy` each app into os.tmpdir(), which needs registry access and runs kit from outside the repo), every Playwright suite (adapter-cloudflare/static e2e, enhanced-img integration and the 25-leg `e2e` job incl. the basics server spec), `sync-all`/`prepublishOnly` (warning suppression and committed generated types only), the node 22 and windows legs, and lint/check.",
+  "base_sha": "70192073",
+  "commits": [
+    {
+      "index": 1,
+      "sha": "1648ec35",
+      "full_sha": "1648ec35d898e29e0e531c8bda4b0c4098ecf01c",
+      "subject": "Merge commit from fork"
+    },
+    {
+      "index": 2,
+      "sha": "5d611c62",
+      "full_sha": "5d611c623012d7afc4407ea542d224c9717db608",
+      "subject": "Merge commit from fork"
+    },
+    {
+      "index": 3,
+      "sha": "3a5d9670",
+      "full_sha": "3a5d967042a7de4b748e6410082bb5fc609e20c0",
+      "subject": "Merge commit from fork"
+    },
+    {
+      "index": 4,
+      "sha": "023d0e57",
+      "full_sha": "023d0e570e25de09386bc3b36c41d2cd6100cb55",
+      "subject": "Merge commit from fork"
+    },
+    {
+      "index": 5,
+      "sha": "aa525f14",
+      "full_sha": "aa525f148eea75d6ded689ab58c438533936f267",
+      "subject": "Merge commit from fork"
+    },
+    {
+      "index": 6,
+      "sha": "062fff65",
+      "full_sha": "062fff65f4873be67b5af454d105d15a178dbf25",
+      "subject": "Merge commit from fork"
+    },
+    {
+      "index": 7,
+      "sha": "0b98daea",
+      "full_sha": "0b98daea3c2bcac184905c6c9244332016909b24",
+      "subject": "Merge commit from fork"
+    },
+    {
+      "index": 8,
+      "sha": "8f2e8818",
+      "full_sha": "8f2e8818ee4e4997c8d30df85707d4f13a7f63a4",
+      "subject": "Merge commit from fork"
+    },
+    {
+      "index": 9,
+      "sha": "1c27a1e1",
+      "full_sha": "1c27a1e1961d8852583113023411d2dc3d6f216b",
+      "subject": "Merge commit from fork"
+    },
+    {
+      "index": 10,
+      "sha": "6281a83d",
+      "full_sha": "6281a83d9e2dc9c8a92f3ca79521754199370058",
+      "subject": "test: make the non-regular sourcemap fixture portable (#17873)"
+    },
+    {
+      "index": 11,
+      "sha": "5516e7f6",
+      "full_sha": "5516e7f69a81f02f4516b3144e592a970b78bcf9",
+      "subject": "chore: bump `svelte` to `5.59.2` (#17879)"
+    },
+    {
+      "index": 12,
+      "sha": "db565677",
+      "full_sha": "db56567747038a090496808d2428181d9eb85f39",
+      "subject": "Version Packages (#17815)"
+    },
+    {
+      "index": 13,
+      "sha": "eca36e94",
+      "full_sha": "eca36e941edf5eece3f9cb7965c53cd5760855fb",
+      "subject": "chore: accept aliased `env` import in service worker test (#17883)"
+    },
+    {
+      "index": 14,
+      "sha": "cc9f767c",
+      "full_sha": "cc9f767c505d50609bc40fd8c4a09795d5111a01",
+      "subject": "fix: stop the false `window.fetch` warning for remote functions in Firefox (#17867)"
+    },
+    {
+      "index": 15,
+      "sha": "ceaa5b76",
+      "full_sha": "ceaa5b7667f383c9f623856f02cd8e2ac081a536",
+      "subject": "fix: include a statically imported chunk and its CSS in a page's preloads when another import reaches it dynamically fir"
+    },
+    {
+      "index": 16,
+      "sha": "b4244412",
+      "full_sha": "b4244412e2b1e87d5d231f249190e8e8965c4abf",
+      "subject": "chore: bump devalue to 6.0.4 (#17869)"
+    },
+    {
+      "index": 17,
+      "sha": "148b6482",
+      "full_sha": "148b6482aaa552093f3bf531d23bd7a0081eaacd",
+      "subject": "docs: remove `sideEffects` section from packaging docs (#17902)"
+    },
+    {
+      "index": 18,
+      "sha": "fc8b9cee",
+      "full_sha": "fc8b9cee843228a20ad4778472ded3a785f69ece",
+      "subject": "feat: support TypeScript 7.1+ type generation and config validation (#17728)"
+    },
+    {
+      "index": 19,
+      "sha": "dab7fc5b",
+      "full_sha": "dab7fc5bd1e131c43e29f53143fdb64d3b3083b2",
+      "subject": "test: use compiled Svelte fixtures for notify_version async tests (#17930)"
+    },
+    {
+      "index": 20,
+      "sha": "d27a0f51",
+      "full_sha": "d27a0f51dea44fd65b1e091f5ea994cd55f69795",
+      "subject": "fix: write adapter-netlify server files to .netlify/v1/sveltekit (#17931)"
+    },
+    {
+      "index": 21,
+      "sha": "e05a2ac5",
+      "full_sha": "e05a2ac5fcbbd5450def62678f7b1748d769f50c",
+      "subject": "Version Packages (#17889)"
+    },
+    {
+      "index": 22,
+      "sha": "8e7c87c2",
+      "full_sha": "8e7c87c2b234cb4d560f5c11f0ae3083b53e2671",
+      "subject": "chore: fix typos in comments (#17947)"
+    },
+    {
+      "index": 23,
+      "sha": "5aca8235",
+      "full_sha": "5aca8235cb1d6b96af30c9bd1b6e3d036101ab1a",
+      "subject": "chore: build the MIME type table in one place (#17956)"
+    },
+    {
+      "index": 24,
+      "sha": "609abc71",
+      "full_sha": "609abc71d41248dac713f4f934019bf7018c55e3",
+      "subject": "docs: show a grouped route in `$app/types` and clarify `resolve` (#17910)"
+    },
+    {
+      "index": 25,
+      "sha": "3736e7d0",
+      "full_sha": "3736e7d044b51f0f2545f332192cc21aa82117cc",
+      "subject": "fix: send the right content type for server assets (#17957)"
+    },
+    {
+      "index": 26,
+      "sha": "9112d2f3",
+      "full_sha": "9112d2f3f2c2d3f8f3eff09088dcdbc34fcff38b",
+      "subject": "perf: serve small static files without a stream (#17951)"
+    },
+    {
+      "index": 27,
+      "sha": "982cb4e7",
+      "full_sha": "982cb4e7c8b45bb12b968c92a3a47796286c406c",
+      "subject": "feat: run `vite preview` in workerd with the Cloudflare Vite plugin (#17521)"
+    },
+    {
+      "index": 28,
+      "sha": "0ba97b74",
+      "full_sha": "0ba97b7480884c539a4c7e47a6440ea3742fac07",
+      "subject": "Version Packages (#17960)"
+    },
+    {
+      "index": 29,
+      "sha": "5dfaafa5",
+      "full_sha": "5dfaafa57517f5b5ffd326964985c6bb1880e20c",
+      "subject": "breaking: require `@sveltejs/kit` 3.4.0 and bump `wrangler` (#17899)"
+    },
+    {
+      "index": 30,
+      "sha": "8aae07da",
+      "full_sha": "8aae07dab9e8bbb49cdb6170713d56208ce2418a",
+      "subject": "chore: move tests (#17961)"
+    },
+    {
+      "index": 31,
+      "sha": "b80aee24",
+      "full_sha": "b80aee24fe2e7ce2c599c088bc35a3066149dc39",
+      "subject": "fix: handle early streamed rejections (#17833)"
+    },
+    {
+      "index": 32,
+      "sha": "e709d060",
+      "full_sha": "e709d060710053e5805e0515c094d145cf92f22e",
+      "subject": "breaking: persist local bindings data the same in dev and preview (#17900)"
+    },
+    {
+      "index": 33,
+      "sha": "ae12ffa7",
+      "full_sha": "ae12ffa7c113a7ebd7b704c5b2dcba0b91fc45db",
+      "subject": "breaking: upgrade to `@cloudflare/vite-plugin` v2 (#17707)"
+    },
+    {
+      "index": 34,
+      "sha": "cbf554bb",
+      "full_sha": "cbf554bb42af8f9d1c8505b025ad0bfd51434695",
+      "subject": "Version Packages (#17963)"
+    },
+    {
+      "index": 35,
+      "sha": "a81bd9b2",
+      "full_sha": "a81bd9b2a64821820dadee6fcb915ba471002de1",
+      "subject": "fix: don't throw when a focused remote form field is removed (#17848)"
+    },
+    {
+      "index": 36,
+      "sha": "d98e8e63",
+      "full_sha": "d98e8e63e15086d860e99a91b7275f7c677b7f9a",
+      "subject": "fix: defer Cloudflare adapter's Wrangler imports (#17954)"
+    },
+    {
+      "index": 37,
+      "sha": "18a346a6",
+      "full_sha": "18a346a639024d2e36a14cdead38fa8162b59ab9",
+      "subject": "chore(deps): bump tar from 7.5.22 to 7.5.24 in the npm_and_yarn group across 1 directory (#17911)"
+    },
+    {
+      "index": 38,
+      "sha": "0b0dae0e",
+      "full_sha": "0b0dae0e978e060a57c4af498335616e5f77fc02",
+      "subject": "chore(deps): update dependency @changesets/changelog-github to v2 (#17892)"
+    },
+    {
+      "index": 39,
+      "sha": "6f5e7ffa",
+      "full_sha": "6f5e7ffaf9b97752900a6b3176bb799180f093a8",
+      "subject": "docs: clarify default SSR and CSR rendering in glossary (#17937)"
+    },
+    {
+      "index": 40,
+      "sha": "6834b8ac",
+      "full_sha": "6834b8acfba4820104f93423c97f21788a0837f4",
+      "subject": "fix: initialize missing history records during traversal (#17501)"
+    },
+    {
+      "index": 41,
+      "sha": "d49f2fcf",
+      "full_sha": "d49f2fcf28fa8c22e0f2b8f737435f3bcd149963",
+      "subject": "fix: avoid false cookie path warnings for matching scopes (#17967)"
+    },
+    {
+      "index": 42,
+      "sha": "e8758014",
+      "full_sha": "e87580147c8ae76451e36c25acd4c33d064c1590",
+      "subject": "fix: validate compiled params during builds (#17443)"
+    },
+    {
+      "index": 43,
+      "sha": "511d63f7",
+      "full_sha": "511d63f7b944d0af73de2cd1567385c4a683d960",
+      "subject": "fix: respect `--mode` during sync, analysis and prerendering (#17984)"
+    },
+    {
+      "index": 44,
+      "sha": "ba8c2bf6",
+      "full_sha": "ba8c2bf6a260d73d511c8e55a937960956f092c6",
+      "subject": "fix: handle root chunk failures during client startup (#17894)"
+    },
+    {
+      "index": 45,
+      "sha": "664ff38b",
+      "full_sha": "664ff38bbabf43b4d56ac85b4d37148ccd608b11",
+      "subject": "fix: avoid waiting for `+error.svelte` before hydrating or navigating (#17416)"
+    },
+    {
+      "index": 46,
+      "sha": "c6136f22",
+      "full_sha": "c6136f22e421c7d04dfb9d1c540f53b0c3e7fc9e",
+      "subject": "fix: respect a `root` passed to `vite build` during analysis and prerendering (#17990)"
+    },
+    {
+      "index": 47,
+      "sha": "7fc7ee18",
+      "full_sha": "7fc7ee18c372d10488760a63f760c02a056da574",
+      "subject": "docs: clarify the redirect status code during client-side navigation (#17995)"
+    },
+    {
+      "index": 48,
+      "sha": "d15a9e57",
+      "full_sha": "d15a9e575698088fb320fd1f1f1df590c5c2cff2",
+      "subject": "fix: restart the Cloudflare platform proxy during development when the config or a secret changes (#18008)"
+    },
+    {
+      "index": 49,
+      "sha": "b7148c5c",
+      "full_sha": "b7148c5cafb8540304dee66bd9c8032f4990afa5",
+      "subject": "Version Packages (#17974)"
+    },
+    {
+      "index": 50,
+      "sha": "e93df7d4",
+      "full_sha": "e93df7d40f8a3448c437363f9a1e8edf38649492",
+      "subject": "docs: remove docs for `@sveltejs/adapter-cloudflare-workers` (#18011)"
+    }
+  ]
+}

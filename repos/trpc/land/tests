@@ -1,0 +1,7 @@
+# RealRepoBench .land/tests for trpc/trpc
+# Mirrors main.yml `test` job: `pnpm test` (root vitest.config.ts projects ./packages/* + ./tooling/*, which alias every
+# @trpc/* import to packages/*/src, so no build) and then the same `www^...` build via topological `pnpm --filter` (turbo hashes .git, which is expected to force a rerun every commit) + `pnpm --filter www test`.
+# MUTE_REACT_ACT_WARNINGS=1 matches CI.
+packages  .        packages/{client,next,openapi,react-query,server,tanstack-react-query,tests}/**/*.{test,spec}.{ts,tsx}  MUTE_REACT_ACT_WARNINGS=1 ./node_modules/.bin/vitest run {file}  ;; cpu=2
+upgrade   .        packages/upgrade/test/*.test.ts                                                           MUTE_REACT_ACT_WARNINGS=1 ./node_modules/.bin/vitest run {file}  ;; cpu=2
+tooling   .        tooling/{oxlint-plugin,release,subtree}/**/*.test.ts                                      ./node_modules/.bin/vitest run {file}

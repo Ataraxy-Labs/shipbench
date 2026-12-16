@@ -1,0 +1,11 @@
+# RealRepoBench .land/tests for pingdotgg/t3code
+# 8 lines covering ~2,100 test files (1,259 test units) across all apps and workspace packages.
+# APP_VERSION=0.0.0 prevents vite.config.ts from shelling out to git (.git/HEAD) for version tagging.
+apps-desktop        apps/desktop             **/*.test.{ts,tsx,js,mjs}  APP_VERSION=0.0.0 VP_HOME=/opt/vp-home PLAYWRIGHT_BROWSERS_PATH=/opt/ms-playwright ../../node_modules/.bin/vp test run --passWithNoTests {files}  ;; cpu=2
+apps-marketing      apps/marketing           **/*.test.{ts,tsx,js,mjs}  APP_VERSION=0.0.0 VP_HOME=/opt/vp-home ../../node_modules/.bin/vp test run {files}
+apps-mobile         apps/mobile              **/*.test.{ts,tsx,js,mjs}  APP_VERSION=0.0.0 VP_HOME=/opt/vp-home ../../node_modules/.bin/vp test run --project unit --project react {files}  ;; cpu=4
+apps-server         apps/server              **/*.test.{ts,tsx,js,mjs}  APP_VERSION=0.0.0 VP_HOME=/opt/vp-home PLAYWRIGHT_BROWSERS_PATH=/opt/ms-playwright ../../node_modules/.bin/vp test run {file}  ;; cpu=2
+apps-web            apps/web                 **/*.test.{ts,tsx,js,mjs}  APP_VERSION=0.0.0 VP_HOME=/opt/vp-home PLAYWRIGHT_BROWSERS_PATH=/opt/ms-playwright ../../node_modules/.bin/vp test run --passWithNoTests --project unit --project browser {file}  ;; cpu=2
+pkg-client-runtime  packages/client-runtime  **/*.test.{ts,tsx,js,mjs}  APP_VERSION=0.0.0 VP_HOME=/opt/vp-home ../../node_modules/.bin/vp test run {files}
+pkg-shared          packages/shared          **/*.test.{ts,tsx,js,mjs}  APP_VERSION=0.0.0 VP_HOME=/opt/vp-home ../../node_modules/.bin/vp test run --config ../../vite.config.ts --dir . {files}
+packages            .                        packages/{contracts,effect-*,issue-tracker-*,provider-*,secret-provider-*,source-control-*,ssh,tailscale}/**/*.test.{ts,tsx,js,mjs}  APP_VERSION=0.0.0 VP_HOME=/opt/vp-home ./node_modules/.bin/vp test run {files}

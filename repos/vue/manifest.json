@@ -1,0 +1,312 @@
+{
+  "name": "vue",
+  "display_name": "vuejs/core",
+  "upstream_url": "https://github.com/vuejs/core.git",
+  "default_branch": "main",
+  "ecosystem": "TypeScript / Vitest monorepo (source-aliased, no build gate)",
+  "upstream_ci_file": ".github/workflows/test.yml",
+  "scope_note": "Runs test.yml `unit-test` scope on Linux (node lts/* pinned to 26.15.0): every spec under packages/*/__tests__ selected by `vitest --project unit*` (unit, unit-gc with --expose-gc, unit-jsdom), 185 files as 185 Land units, with no build step because vitest.config.ts aliases @vue/* to packages/*/src. Excludes the e2e-test job (rollup global build + puppeteer/Playwright Chromium suites in packages/vue/__tests__/e2e, which drive the bundled dist inside a browser and are invisible to NodeV8), verify-treeshaking, the windows leg, eslint/prettier/tsc and test-dts.",
+  "base_sha": "d71d6be4",
+  "commits": [
+    {
+      "index": 1,
+      "sha": "4b1181a2",
+      "full_sha": "4b1181a256e64fbf3fc697d1da62342525e62aa2",
+      "subject": "fix(compiler-ssr): allow keyed children in v-for slots without slot props (#15891)"
+    },
+    {
+      "index": 2,
+      "sha": "1fdc4382",
+      "full_sha": "1fdc4382c27e3180d428264df7b67046594bbe10",
+      "subject": "fix(compiler-core): keep svg, math and foreignObject as blocks in stable v-for (#15894)"
+    },
+    {
+      "index": 3,
+      "sha": "0f8bc941",
+      "full_sha": "0f8bc941937aa1b9c313bc30f5a85ac7ed45999e",
+      "subject": "fix(ssr): align template checkbox model handling (#15973)"
+    },
+    {
+      "index": 4,
+      "sha": "b62a02c2",
+      "full_sha": "b62a02c2e21b93fdc805d6209f8a174f264c1f64",
+      "subject": "fix(watch): apply numeric deep to each of multiple sources (#15959)"
+    },
+    {
+      "index": 5,
+      "sha": "7bccac38",
+      "full_sha": "7bccac3849ebd20ffe2d99f67c5224cdd1d6f4ca",
+      "subject": "fix(hydration): continue from the node after a static vnode mismatch (#15958)"
+    },
+    {
+      "index": 6,
+      "sha": "6c916f4f",
+      "full_sha": "6c916f4faea707ed80fe655e587115c51ebc69ea",
+      "subject": "fix(teleport): mount missing hydration children within target anchors (#15987)"
+    },
+    {
+      "index": 7,
+      "sha": "a8024ad2",
+      "full_sha": "a8024ad2b15c7aa43d64ad070f39c5ce6def7e8d",
+      "subject": "fix(compiler-ssr): preserve SVG attribute casing (#15986)"
+    },
+    {
+      "index": 8,
+      "sha": "43adb163",
+      "full_sha": "43adb1633aa7584488b3709c17bca3c3cb9bff39",
+      "subject": "fix(transition): clean up in-out delayLeave hooks (#16056)"
+    },
+    {
+      "index": 9,
+      "sha": "c8a9af5f",
+      "full_sha": "c8a9af5ff7cca1908ccaa19ad31f4779750b4405",
+      "subject": "fix(compiler-sfc): preserve full base URLs in srcset (#16063)"
+    },
+    {
+      "index": 10,
+      "sha": "9e36d737",
+      "full_sha": "9e36d73760459d54bb318042cd8d6d059865bdad",
+      "subject": "fix(compiler-sfc): respect named expression scopes in props destructure (#16195)"
+    },
+    {
+      "index": 11,
+      "sha": "554ddf17",
+      "full_sha": "554ddf17896af5f4c339131e6ca584b86a235235",
+      "subject": "perf(reactivity): track reactive arrays once in traverse (#16397)"
+    },
+    {
+      "index": 12,
+      "sha": "0350e1da",
+      "full_sha": "0350e1da2a848ebdb9b2136ecb824aa1ec325efb",
+      "subject": "fix(runtime-core): release the unmounted owner of a watcher in a longer-lived scope (#16436)"
+    },
+    {
+      "index": 13,
+      "sha": "426ec6f3",
+      "full_sha": "426ec6f3ecebe1ddcab69940342fab3482f7a8b2",
+      "subject": "fix(suspense): invalidate the discarded pending cycle on toggle back (#16416)"
+    },
+    {
+      "index": 14,
+      "sha": "1fb9abe2",
+      "full_sha": "1fb9abe23830e11180886ed287cbc3c0defa34d9",
+      "subject": "fix(compiler-sfc): keep defineModel type for custom elements in prod (#16452)"
+    },
+    {
+      "index": 15,
+      "sha": "2f2872cf",
+      "full_sha": "2f2872cfa69c582d31d518e10bbe36b26c070b86",
+      "subject": "fix(ssr): render attributes with bigint values (#16185)"
+    },
+    {
+      "index": 16,
+      "sha": "e573941c",
+      "full_sha": "e573941c34cfe073b27ea24a9a427f44279d5e3f",
+      "subject": "fix(ssr): treat webkitdirectory as a boolean attribute (#16079)"
+    },
+    {
+      "index": 17,
+      "sha": "345b7df1",
+      "full_sha": "345b7df145632f30c8d83c4b129b40f0a781cbf2",
+      "subject": "perf(reactivity): read array flags once per instrumented method call (#16400)"
+    },
+    {
+      "index": 18,
+      "sha": "64accc75",
+      "full_sha": "64accc752febe08295efabf061fa1a92a8279109",
+      "subject": "fix(compiler-ssr): support v-model on custom elements"
+    },
+    {
+      "index": 19,
+      "sha": "7824fe4a",
+      "full_sha": "7824fe4af3b44f5942968ef771fb19ffd80547ac",
+      "subject": "fix(compiler-ssr): keep directive content fallback with v-model on custom elements"
+    },
+    {
+      "index": 20,
+      "sha": "c136584b",
+      "full_sha": "c136584b555e95494eb180cc6865c44fc83a40e3",
+      "subject": "test(compiler-ssr): update custom element v-model assertions"
+    },
+    {
+      "index": 21,
+      "sha": "b26f2a10",
+      "full_sha": "b26f2a109beb7d7a683656c2dcca012124e583b5",
+      "subject": "fix(runtime-dom): support .left/.right modifiers on dynamic event names (#16183)"
+    },
+    {
+      "index": 22,
+      "sha": "1f38f8c6",
+      "full_sha": "1f38f8c620f51c0f275f08dee1c8c13f92a4bb47",
+      "subject": "fix(compiler-core): reset pre and v-pre state when parsing starts (#16165)"
+    },
+    {
+      "index": 23,
+      "sha": "afa671c4",
+      "full_sha": "afa671c4a9d512c3afbd3401ce48e1a624dbadf7",
+      "subject": "fix(KeepAlive): only reset the current child's flags when pruning its own key (#15983)"
+    },
+    {
+      "index": 24,
+      "sha": "3b4f1e07",
+      "full_sha": "3b4f1e07ab0257e1d8125ff345a8181059487f2e",
+      "subject": "fix(compiler-sfc): skip factory for destructured function defaults of union-typed props (#16104)"
+    },
+    {
+      "index": 25,
+      "sha": "e5cb600a",
+      "full_sha": "e5cb600a7b91f5343dd0cc88a4f2922e752e965c",
+      "subject": "chore(deps): update all non-major dependencies (#16408)"
+    },
+    {
+      "index": 26,
+      "sha": "d8cbbf61",
+      "full_sha": "d8cbbf612069d4587a42f7896661b21b3f93096a",
+      "subject": "chore(deps): update lint (#16496)"
+    },
+    {
+      "index": 27,
+      "sha": "abb2049a",
+      "full_sha": "abb2049a7759d34ecc3bb5a58db67fb833198cb5",
+      "subject": "chore(deps): bump glob from 14.0.3 to 14.0.7 (#16516)"
+    },
+    {
+      "index": 28,
+      "sha": "1240d214",
+      "full_sha": "1240d214bc75c028e0e019985718a7f5096fe75e",
+      "subject": "chore(deps): update build (#16406)"
+    },
+    {
+      "index": 29,
+      "sha": "7b43655c",
+      "full_sha": "7b43655c99b9b6ba654d599b08b7743dc15442db",
+      "subject": "chore(deps): update playground (#16407)"
+    },
+    {
+      "index": 30,
+      "sha": "4924d9e9",
+      "full_sha": "4924d9e97b8145223224fc31d35a65554129a69d",
+      "subject": "chore(deps): update test (#15684)"
+    },
+    {
+      "index": 31,
+      "sha": "573b1d0e",
+      "full_sha": "573b1d0e130d80749af48d2e563326ee9defd605",
+      "subject": "chore(deps): bump immutable from 5.1.5 to 5.2.1 (#16543)"
+    },
+    {
+      "index": 32,
+      "sha": "f26ce724",
+      "full_sha": "f26ce724ea942298d1cabef73b128e51ed494f7c",
+      "subject": "chore(deps): bump cross-spawn from 7.0.6 to 7.1.2 (#16542)"
+    },
+    {
+      "index": 33,
+      "sha": "4d464dc8",
+      "full_sha": "4d464dc86a2861b6bc2aff36c3a5850ccb2d3f7c",
+      "subject": "release: v3.5.47"
+    },
+    {
+      "index": 34,
+      "sha": "ce70d74e",
+      "full_sha": "ce70d74e973e9a0e48af3d828955d592a0dfb979",
+      "subject": "fix(runtime-dom): restore v-show display after hydration (#16548)"
+    },
+    {
+      "index": 35,
+      "sha": "ad81e549",
+      "full_sha": "ad81e5497830228a152df858a5b0516a2e7fc42b",
+      "subject": "perf(compiler-core): hoist lowercase tag name out of close-tag stack scan (#16562)"
+    },
+    {
+      "index": 36,
+      "sha": "9d46f013",
+      "full_sha": "9d46f01312586067436db4344279d54e02fc1356",
+      "subject": "fix(suspense): don't warn when the default slot is a null dynamic component (#16580)"
+    },
+    {
+      "index": 37,
+      "sha": "f9f13b18",
+      "full_sha": "f9f13b188a27ba43b73ae4d19d64d7ad37bed8b0",
+      "subject": "chore(ci): close pull requests from automated accounts (#16579)"
+    },
+    {
+      "index": 38,
+      "sha": "5cef53d1",
+      "full_sha": "5cef53d1a8de26cde91e4d2ee0ac26104875679e",
+      "subject": "chore(ci): rescan pull requests labeled agentscan (#16585)"
+    },
+    {
+      "index": 39,
+      "sha": "836af0e5",
+      "full_sha": "836af0e536da43b1ba093a99c99c54674830e970",
+      "subject": "fix(hydration): skip re-assigning unchanged innerHTML / textContent (#16584)"
+    },
+    {
+      "index": 40,
+      "sha": "178dad18",
+      "full_sha": "178dad18ca0e66655f1b10892d6d210db346c5eb",
+      "subject": "test(e2e): wait for the end state in the out-in KeepAlive include test (#16622)"
+    },
+    {
+      "index": 41,
+      "sha": "13c67bd8",
+      "full_sha": "13c67bd85bc1c8205a7c03ac4f2d25d226326596",
+      "subject": "fix(suspense): release the dep of an async child unmounted by a timeout fallback (#16621)"
+    },
+    {
+      "index": 42,
+      "sha": "a077f3af",
+      "full_sha": "a077f3af44400f1146085215011c2bf2a2bc6c7e",
+      "subject": "fix(compat): avoid caching parent and propsData in optionsCache (fix #16628) (#16629)"
+    },
+    {
+      "index": 43,
+      "sha": "d2a06f56",
+      "full_sha": "d2a06f56356326e10171d6b8cd7aba4b08a2fbce",
+      "subject": "fix(types): guard any RawBindings on public instance (#16627)"
+    },
+    {
+      "index": 44,
+      "sha": "fc6940a2",
+      "full_sha": "fc6940a2c4ec009d686bc8757fa6829915d02a31",
+      "subject": "fix(runtime-core): scope the scheduler flush during hydration (#16567)"
+    },
+    {
+      "index": 45,
+      "sha": "597cc546",
+      "full_sha": "597cc5461a1fe6156e97a5ec178d8419246516d4",
+      "subject": "fix(compiler-core): mark cached single space text vnodes as cached (#16640)"
+    },
+    {
+      "index": 46,
+      "sha": "bfec01b9",
+      "full_sha": "bfec01b9a410cddb25ad02d61b26b6c1364edd4f",
+      "subject": "fix(runtime-core): move stringified static content with its keyed fragment (#16641)"
+    },
+    {
+      "index": 47,
+      "sha": "a403872b",
+      "full_sha": "a403872bf2ca80e0ba82bc61f48f6289118b841f",
+      "subject": "fix(hydration): clone cached vnodes when hydrating optimized children (#16642)"
+    },
+    {
+      "index": 48,
+      "sha": "2fec7d53",
+      "full_sha": "2fec7d53e6075b00df500c54a60373a27c11cab9",
+      "subject": "fix(compat): don't leak listeners into $props in PROPS updates (fix #16202) (#16351)"
+    },
+    {
+      "index": 49,
+      "sha": "374a046f",
+      "full_sha": "374a046fd4445af9ab3a7d573f951344c5b84ac9",
+      "subject": "fix(runtime-core): track cloned component vnodes whose source is outside the current block (#15970)"
+    },
+    {
+      "index": 50,
+      "sha": "c38f697f",
+      "full_sha": "c38f697f17840716c2ce6cdaba26ed7853b1c1e3",
+      "subject": "fix(compiler-core): keep the colon before a directive argument in v-pre (#16503)"
+    }
+  ]
+}

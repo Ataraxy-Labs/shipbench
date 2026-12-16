@@ -1,0 +1,7 @@
+# RealRepoBench .land/tests for vuejs/core
+# Mirrors test.yml `unit-test` (`pnpm run test-unit` = `vitest --project unit*`: projects unit, unit-gc (forks, --expose-gc)
+# and unit-jsdom). Vitest resolves every @vue/* import to packages/*/src via scripts/aliases.js, so there is no build gate:
+# one Land unit per spec file, each run from the root with the same project filter CI uses.
+# packages/vue/__tests__/e2e (e2e / e2e-browser projects) is deliberately not matched.
+unit      .  packages/{compiler-core,compiler-dom,compiler-sfc,compiler-ssr,reactivity,runtime-core,runtime-dom,runtime-test,server-renderer,shared,vue-compat}/__tests__/**/*.spec.{ts,tsx}  ./node_modules/.bin/vitest run --project 'unit*' {file}
+vue-unit  .  packages/vue/__tests__/*.spec.ts  ./node_modules/.bin/vitest run --project 'unit*' {file}

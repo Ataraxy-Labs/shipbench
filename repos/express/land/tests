@@ -1,0 +1,4 @@
+# RealRepoBench .land/tests for expressjs/express
+# Mirrors ci.yml mocha suite directly against lib/ with zero build step.
+unit        .  test/*.js             ./node_modules/.bin/mocha --require test/support/env --reporter spec --check-leaks {file}
+acceptance  .  test/acceptance/*.js  ./node_modules/.bin/mocha --require test/support/env --reporter spec --check-leaks {file}
