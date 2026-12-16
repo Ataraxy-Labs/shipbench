@@ -16,6 +16,22 @@ Every repository in this benchmark is public, every commit SHA links straight to
 
 > Measured on [Land Cloud](https://useland.dev) across 50 consecutive real upstream commits per repository. Every run executes real unmodified test suites inside disposable Linux microVMs with kernel eBPF read tracing and native coverage witnesses (V8 / LCOV / LLVM). No synthetic test splitting, no manual dependency graphs, no skipped failures.
 
+## Pareto Frontier — Speed vs. 50-PR Cost
+
+<p align="center">
+  <a href="https://ataraxy-labs.github.io/shipbench/web/">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="assets/pareto-dark.svg" />
+      <source media="(prefers-color-scheme: light)" srcset="assets/pareto-light.svg" />
+      <img alt="ShipBench Pareto Frontier: Speed vs. 50-PR Compute Cost across 50 repositories and 2,500 real PRs" src="assets/pareto-light.svg" width="100%" />
+    </picture>
+  </a>
+</p>
+
+<p align="center">
+  <em>Each arrow moves one repository from its real production CI (GitHub Actions, Blacksmith, Namespace, WarpBuild, or GitHub 32-core) to Land on the exact same 50 commits. Click the chart for the <a href="https://ataraxy-labs.github.io/shipbench/web/">interactive Pareto &amp; commit-by-commit explorer</a>.</em>
+</p>
+
 ---
 
 ## Why Runner Microbenchmarks Measure the Wrong Thing
@@ -183,7 +199,7 @@ Open a pull request with your `submissions/<provider>/` JSON files and reproduci
 
 ## Interactive Leaderboard & Pareto Chart
 
-Preview [`web/index.html`](web/index.html) locally from the repository root (browsers block `fetch()` over `file://`):
+Explore the live interactive leaderboard, toggle log/linear Pareto scales, and inspect every commit online at **[ataraxy-labs.github.io/shipbench/web](https://ataraxy-labs.github.io/shipbench/web/)**, or preview [`web/index.html`](web/index.html) locally from the repository root:
 
 ```bash
 python3 -m http.server 8000
@@ -196,8 +212,11 @@ python3 -m http.server 8000
 
 ```text
 shipbench/
-├── README.md                        # Leaderboard, spot checks, methodology, provider scorecard
+├── README.md                        # Leaderboard, Pareto chart, spot checks, methodology, provider scorecard
 ├── CONTRIBUTING.md                  # 5-minute quickstart and rules for external CI providers
+├── assets/
+│   ├── pareto-light.svg             # Auto-generated light-mode Pareto frontier SVG (README)
+│   └── pareto-dark.svg              # Auto-generated dark-mode Pareto frontier SVG (README)
 ├── repos/<slug>/                    # Pinned manifest.json (base_sha + 50 real commits) & provider configs
 ├── submissions/
 │   ├── land/<slug>.json             # Per-commit verified results for Land
