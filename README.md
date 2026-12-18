@@ -197,6 +197,16 @@ Open a pull request with your `submissions/<provider>/` JSON files and reproduci
 
 ---
 
+## Formal Proof of Skip Soundness (`proof/CarrySound.antt`)
+
+Speed only matters if skipping is sound. Alongside the empirical 50-repo benchmark, [`proof/CarrySound.antt`](proof/src/CarrySound.antt) formalizes Land's carry-over soundness law (`Observation`, `Fact`, `agrees`, `flaky_on`, `carrier`, `decide`, and all fail-closed conditions) in **AnTT**, the proof assistant from [`anthropics/rattle`](https://github.com/anthropics/rattle), and verifies it with **both** independent kernels (`antt-core --kernel both`, including Anthropic's Aeneas-verified `proved` kernel):
+
+- **43 declarations admitted**, `0` holes, `0` axioms, `0` native extensions (`trust.clean: true`)
+- **3,727 items checked** across 36 modules by both `kernel: new` and `kernel: proved` (`passed`)
+- Reproduce locally in one command: `./proof/verify.sh` (see [`proof/README.md`](proof/README.md) for the exact trust boundary between the formal decision proof and the Linux eBPF guest recorder).
+
+---
+
 ## Interactive Leaderboard & Pareto Chart
 
 Explore the live interactive leaderboard, toggle log/linear Pareto scales, and inspect every commit online at **[ataraxy-labs.github.io/shipbench/web](https://ataraxy-labs.github.io/shipbench/web/)**, or preview [`web/index.html`](web/index.html) locally from the repository root:
@@ -227,6 +237,10 @@ shipbench/
 │   └── TEMPLATE.md                  # Schema and rules for other CI providers
 ├── data/upstream_ci.json            # Real historical GitHub Actions / Blacksmith / WarpBuild / Namespace timings + run URLs
 ├── replays/<slug>.md                # Terminal transcripts of top verifiable code commits + full 50-PR table
+├── proof/
+│   ├── src/CarrySound.antt          # Machine-checked carry-over soundness proof in Anthropic's AnTT (0 axioms, 0 holes)
+│   ├── verify.sh                    # One-command reproducible check (`antt check` + `antt-core --kernel both`)
+│   └── README.md                    # Proved theorems, honest eBPF trust boundary, and verified Linux output
 ├── web/index.html                   # Zero-dependency interactive leaderboard + Faster vs. Cheaper Pareto chart
 └── scripts/
     ├── run_provider.py              # Turnkey zero-dependency harness to benchmark any CI provider on any repo

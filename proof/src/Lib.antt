@@ -1,0 +1,3 @@
+-- Formalization of Land CI's carry-over soundness laws in AnTT (Rattle's proof language).
+-- Zero axioms, zero native extensions; independently rechecked by AnTT's Aeneas-verified slow kernel (`antt-core`).
+pub mod CarrySound

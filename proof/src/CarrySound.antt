@@ -1,0 +1,412 @@
+-- Land CI carry-over soundness laws in AnTT (Rattle's proof assistant).
+-- Models `crates/model/src/lib.rs` (`Observation`, `Read`, `Fact`, `trusted`, `agrees`,
+-- `flaky_on`, `carrier`, `decide`) and `crates/land/src/checker/run.rs` (`Checker::finish`).
+--
+-- Axiom-free, native-extension-free, verified by both `antt check` and `antt-core`.
+
+from std.Bool use Bool, false, true, true≢false, ◌&&◌, ◌||◌
+from std.HLevel use Discrete
+from std.List use List, [], ◌∷◌
+from std.Logic use ◌≢◌
+from std.Option use Option, none, some
+from std.Path use refl, subst, sym, ◌∙◌, ◌≡◌
+
+-- ── Core domain types (matching `crates/model/src/lib.rs`) ──────────────────────────
+
+pub data Outcome : Type 0 where
+  pass : Outcome
+  fail : Outcome
+
+abbrev outcome_code : Outcome → Type 0
+outcome_code pass = Unit
+outcome_code fail = ⊥
+
+pub pass≢fail : pass ≢ fail
+pass≢fail e = subst outcome_code e tt
+
+pub fail≢pass : fail ≢ pass
+fail≢pass e = subst outcome_code (sym e) tt
+
+-- Finite list membership as an explicit witness (keeps the kernel closure tiny and auditable).
+pub data In {A : Type 0} (x : A) : List A → Type 0 where
+  here : {xs : List A} → In x (x ∷ xs)
+  there : {y : A} {xs : List A} → In x xs → In x (y ∷ xs)
+
+pub data Decision : Type 0 where
+  carried : Outcome → Decision
+  run : Decision
+
+-- Parameterized over arbitrary path, content-hash, unit-id, and minter types.
+mod _ (Path Hash UnitId Minter : Type 0) where
+  -- A Git tree + overlay snapshot mapping every path (file, dir listing, kind probe, absent)
+  -- to its optional content digest (`Lookup::get(&self, path) -> Option<&Hash>`).
+  abbrev pub View : Type 0
+  View = Path → Option Hash
+
+  pub record Read : Type 0 where
+    pub path : Path
+    pub seen : Option Hash
+
+  pub record UnitSpec : Type 0 where
+    pub id : UnitId
+    pub root : Bool
+    pub has_secrets : Bool
+
+  -- Raw kernel observation from executing a unit inside a microVM (`Observation` + `pool::Ran`).
+  pub record Observation : Type 0 where
+    pub outcome : Outcome
+    pub reads : List Path
+    pub complete : Bool
+    pub network : Bool
+    pub foreign : Bool
+    pub read_git : Bool
+    pub running : Bool
+    pub escapes_empty : Bool
+
+  -- Recorded unit fact (`model::Fact`).
+  pub record Fact : Type 0 where
+    pub unit : UnitId
+    pub reads : List Read
+    pub outcome : Outcome
+    pub uncacheable : Bool
+    pub running : Bool
+    pub minter : Option Minter
+
+  -- `model::trusted(f, trusts)`: `f.minter.is_none_or(|m| trusts.contains(m))`.
+  abbrev pub Trusted : Fact → (Minter → Type 0) → Type 0
+  Trusted f trusts = elim f.minter [ none ↦ Unit | some m ↦ trusts m ]
+
+  -- `model::agrees(f, view)`: every recorded read has the exact same digest in `view`.
+  abbrev pub Agrees : List Read → View → Type 0
+  Agrees [] v = Unit
+  Agrees (r ∷ rs) v = (v r.path ≡ r.seen) × Agrees rs v
+
+  -- `model::fact` read-set valuation: snapshot each observed path against `v`.
+  unfoldable pub record_reads : List Path → View → List Read
+  record_reads [] v = []
+  record_reads (p ∷ ps) v = record { path = p; seen = v p } ∷ record_reads ps v
+
+  -- `Checker::finish` uncacheable aggregation:
+  -- `let network = unit.root || outbound || ran.foreign || git_read.is_some();`
+  abbrev pub is_uncacheable : UnitSpec → Observation → Bool
+  is_uncacheable u obs = u.root || obs.network || obs.foreign || obs.read_git
+
+  -- `model::fact` + `Checker::finish`: returns `none` when incomplete or escaped.
+  unfoldable pub mint_fact : UnitSpec → Observation → View → Option Minter → Option Fact
+  mint_fact u obs v m = elim (obs.complete && obs.escapes_empty) [
+    | false ↦ none
+    | true ↦ some (record {
+      unit = u.id;
+      reads = record_reads obs.reads v;
+      outcome = obs.outcome;
+      uncacheable = is_uncacheable u obs;
+      running = obs.running;
+      minter = m;
+    })
+  ]
+
+  -- A closed observation: every kernel and unit purity predicate holds.
+  abbrev pub Closed : UnitSpec → Observation → Type 0
+  Closed u obs =
+      (obs.complete ≡ true)
+      × (obs.escapes_empty ≡ true)
+      × (obs.network ≡ false)
+      × (obs.foreign ≡ false)
+      × (obs.read_git ≡ false)
+      × (obs.running ≡ false)
+      × (u.root ≡ false)
+      × (u.has_secrets ≡ false)
+
+  -- Clean agreeing fact for `u` on `v` (`f.unit == u.id && !f.uncacheable && !f.running && agrees(f, v)`).
+  abbrev pub CleanAgreeing : UnitSpec → Fact → View → Type 0
+  CleanAgreeing u f v =
+      (f.unit ≡ u.id) × (f.uncacheable ≡ false) × (f.running ≡ false) × Agrees f.reads v
+
+  -- `model::flaky_on(u, facts, v)`: both a clean passing fact and a clean failing fact agree on `v`.
+  abbrev pub FlakyOn : UnitSpec → List Fact → View → Type 0
+  FlakyOn u facts v =
+      (fp : Fact) × In fp facts
+      × CleanAgreeing u fp v
+      × (fp.outcome ≡ pass)
+      × (ff : Fact) × In ff facts
+      × CleanAgreeing u ff v
+      × (ff.outcome ≡ fail)
+
+  -- `model::carrier` + `Checker::carried_from` carry eligibility predicate.
+  abbrev pub CanCarry : UnitSpec → List Fact → (Minter → Type 0) → Fact → View → Type 0
+  CanCarry u facts trusts f v =
+      (u.root ≡ false)
+      × (u.has_secrets ≡ false)
+      × ¬ (FlakyOn u facts v)
+      × In f facts
+      × Trusted f trusts
+      × CleanAgreeing u f v
+
+  -- Two views agree on every path in `ps`.
+  abbrev pub SameOn : List Path → View → View → Type 0
+  SameOn ps v₁ v₂ = (p : Path) → In p ps → v₂ p ≡ v₁ p
+
+  -- ── Lemmas connecting `record_reads`, `Agrees`, and `SameOn` ──────────────────────
+
+  -- Lemma 1: A recorded read-set always agrees with the view it was recorded on.
+  pub record_reads-self : (ps : List Path) (v : View) → Agrees (record_reads ps v) v
+  unfolding record_reads
+  record_reads-self [] v = tt
+  record_reads-self (p ∷ ps) v = (refl, record_reads-self ps v)
+
+  -- Lemma 2: If `Agrees (record_reads ps v₁) v₂`, then `v₂` equals `v₁` on every path in `ps`.
+  pub agrees→same_on :
+      (ps : List Path) (v₁ v₂ : View) → Agrees (record_reads ps v₁) v₂ → SameOn ps v₁ v₂
+  unfolding record_reads
+  agrees→same_on [] v₁ v₂ h p pin = elim pin [ ]
+  agrees→same_on (q ∷ qs) v₁ v₂ (hq, hqs) p here = hq
+  agrees→same_on (q ∷ qs) v₁ v₂ (hq, hqs) p (there pin) = agrees→same_on qs v₁ v₂ hqs p pin
+
+  -- Lemma 3 (converse): If `v₂` equals `v₁` on every path in `ps`, then `Agrees` holds.
+  pub same_on→agrees :
+      (ps : List Path) (v₁ v₂ : View) → SameOn ps v₁ v₂ → Agrees (record_reads ps v₁) v₂
+  unfolding record_reads
+  same_on→agrees [] v₁ v₂ h = tt
+  same_on→agrees (q ∷ qs) v₁ v₂ h = (h q here, same_on→agrees qs v₁ v₂ λ p pin. h p (there pin))
+
+  -- Lemma 4: A closed observation mints a `some` fact with matching outcome, reads, and clean flags.
+  pub mint_fact_closed : (u : UnitSpec) (obs : Observation) (v : View) (m : Option Minter)
+      → Closed u obs
+      → mint_fact u obs v m
+        ≡ some (record {
+          unit = u.id;
+          reads = record_reads obs.reads v;
+          outcome = obs.outcome;
+          uncacheable = false;
+          running = false;
+          minter = m;
+        })
+  unfolding mint_fact
+  mint_fact_closed u obs v m (hc, he, hn, hf, hg, hr, hroot, hsec) =
+      rw (hc, he, hroot, hn, hf, hg, hr) refl
+
+  -- ── Theorem 1 (Law L1): Carry-over soundness ─────────────────────────────────────
+  --
+  -- If:
+  --   (1) `obs` is a closed observation of running `u` on `v₁` (`obs.outcome ≡ exec u v₁`),
+  --   (2) `det` states kernel-trace determination: any closed run of `u` on `v₁` is determined
+  --       by its observed read-set `obs.reads`,
+  --   (3) `f` is the fact minted from `(u, obs, v₁, m)`, and
+  --   (4) `CanCarry u facts trusts f v₂` holds on a new tree `v₂`,
+  -- then the carried verdict `f.outcome` is provably equal to re-running `exec u v₂`.
+
+  pub carry_sound :
+      (exec : UnitSpec → View → Outcome) (u : UnitSpec) (obs : Observation) (v₁ v₂ : View)
+      (m : Option Minter) (facts : List Fact) (trusts : Minter → Type 0) (f : Fact)
+      → (obs.outcome ≡ exec u v₁)
+      → Closed u obs
+      → ((w : View) → SameOn obs.reads v₁ w → exec u w ≡ exec u v₁)
+      → (mint_fact u obs v₁ m ≡ some f)
+      → CanCarry u facts trusts f v₂
+      → f.outcome ≡ exec u v₂
+  carry_sound exec u obs v₁ v₂ m facts trusts f hout hclosed det hmint hcarry =
+      let expected : Fact = record {
+        unit = u.id;
+        reads = record_reads obs.reads v₁;
+        outcome = obs.outcome;
+        uncacheable = false;
+        running = false;
+        minter = m;
+      } in
+      let some_eq : some expected ≡ some f = sym (mint_fact_closed u obs v₁ m hclosed) ∙ hmint in
+      let f_eq : expected ≡ f = some_inj some_eq in
+      let agrees_exp : Agrees (record_reads obs.reads v₁) v₂ =
+        subst (λ x. Agrees x.reads v₂) (sym f_eq) hcarry.5.3 in
+      let same : SameOn obs.reads v₁ v₂ = agrees→same_on obs.reads v₁ v₂ agrees_exp in
+      let out_eq : f.outcome ≡ obs.outcome = subst (λ x. x.outcome ≡ obs.outcome) f_eq refl in
+      out_eq ∙ hout ∙ sym (det v₂ same)
+    where
+      some_inj : {x y : Fact} → some x ≡ some y → x ≡ y
+      some_inj {x} {y} p = subst (λ o. elim o [ none ↦ x | some z ↦ z ] ≡ y) (sym p) refl
+
+  -- Evaluating a `Decision` (`model::decide`): carried returns the cached outcome;
+  -- `run` executes the unit on `v`.
+  abbrev pub verdict_of : (UnitSpec → View → Outcome) → UnitSpec → View → Decision → Outcome
+  verdict_of exec u v (carried o) = o
+  verdict_of exec u v run = exec u v
+
+  -- End-to-end decision soundness: whether Land skips (`carried f.outcome` backed by
+  -- a valid `CanCarry` witness) or runs (`run`), the verdict equals `exec u v₂`.
+  pub decide_sound :
+      (exec : UnitSpec → View → Outcome) (u : UnitSpec) (obs : Observation) (v₁ v₂ : View)
+      (m : Option Minter) (facts : List Fact) (trusts : Minter → Type 0) (f : Fact)
+      → (obs.outcome ≡ exec u v₁)
+      → Closed u obs
+      → ((w : View) → SameOn obs.reads v₁ w → exec u w ≡ exec u v₁)
+      → (mint_fact u obs v₁ m ≡ some f)
+      → (d : Decision)
+      → ((o : Outcome) → d ≡ carried o → (o ≡ f.outcome) × CanCarry u facts trusts f v₂)
+      → verdict_of exec u v₂ d ≡ exec u v₂
+  decide_sound exec u obs v₁ v₂ m facts trusts f hout hclosed det hmint run _ = refl
+  decide_sound exec u obs v₁ v₂ m facts trusts f hout hclosed det hmint (carried o) valid =
+      let pair : (o ≡ f.outcome) × CanCarry u facts trusts f v₂ = valid o refl in
+      pair.0 ∙ carry_sound exec u obs v₁ v₂ m facts trusts f hout hclosed det hmint pair.1
+
+  -- ── Theorem 2 (Law L7): Unrelated-change invariance ──────────────────────────────
+  --
+  -- Updating a single path `q` in `v₁` to a new digest `h` preserves `Agrees` for any
+  -- read-set `ps` that does not contain `q`.
+
+  unfoldable pub update_view : Discrete Path → View → Path → Option Hash → View
+  update_view dec v q h p = elim (dec p q) [ yes _ ↦ h | no _ ↦ v p ]
+
+  pub unrelated_edit_agrees :
+      (dec : Discrete Path) (ps : List Path) (v : View) (q : Path) (h : Option Hash)
+      → ¬ (In q ps)
+      → Agrees (record_reads ps v) (update_view dec v q h)
+  unfolding update_view
+  unrelated_edit_agrees dec ps v q h q_not_in =
+      same_on→agrees ps v (update_view dec v q h) λ p pin. go p pin (dec p q)
+    where
+      go : (p : Path) → In p ps → (d : Dec (p ≡ q)) → elim d [ yes _ ↦ h | no _ ↦ v p ] ≡ v p
+      go p pin (yes pq) = absurd (q_not_in (subst (λ x. In x ps) pq pin))
+      go p pin (no _) = refl
+
+  -- ── Theorem 3: Extensional flakiness soundness & self-healing ────────────────────
+  --
+  -- (3a) If `FlakyOn u facts v` holds and every clean agreeing fact in `facts` records
+  --      `exec u v`, we derive a contradiction (`⊥`). Thus no deterministic unit can be
+  --      flaky on `v`, and any flaky unit proves non-determinism on `v` (must not carry).
+
+  pub flaky_refutes_determinism :
+      (exec : UnitSpec → View → Outcome) (u : UnitSpec) (facts : List Fact) (v : View)
+      → ((f : Fact) → In f facts → CleanAgreeing u f v → f.outcome ≡ exec u v)
+      → FlakyOn u facts v
+      → ⊥
+  flaky_refutes_determinism exec u facts v sound (fp, hpin, hpcl, hpout, ff, hfin, hfcl, hfout) =
+      let p_is_exec : pass ≡ exec u v = sym hpout ∙ sound fp hpin hpcl in
+      let f_is_exec : fail ≡ exec u v = sym hfout ∙ sound ff hfin hfcl in
+      pass≢fail (p_is_exec ∙ sym f_is_exec)
+
+  -- (3b) Self-healing (`crates/model/src/lib.rs:455`):
+  --      If every clean passing fact of `u` read path `p` with hash `h₁`, and on the new
+  --      tree `v₂` path `p` has a different digest (`v₂ p ≢ h₁`), then `u` is no longer
+  --      `FlakyOn` at `v₂` — editing the read file heals the flakiness record.
+
+  pub agrees_at_mem :
+      (rs : List Read) (v : View) (r : Read) → In r rs → Agrees rs v → v r.path ≡ r.seen
+  agrees_at_mem [] v r rin h = elim rin [ ]
+  agrees_at_mem (x ∷ xs) v r here (hx, _) = hx
+  agrees_at_mem (x ∷ xs) v r (there rin) (_, hxs) = agrees_at_mem xs v r rin hxs
+
+  pub flaky_heals_on_read_change :
+      (u : UnitSpec) (facts : List Fact) (v₂ : View) (p : Path) (h₁ : Option Hash)
+      → ((f : Fact)
+          → In f facts
+          → f.unit ≡ u.id
+          → f.uncacheable ≡ false
+          → f.running ≡ false
+          → f.outcome ≡ pass
+          → In (record { path = p; seen = h₁ }) f.reads)
+      → v₂ p ≢ h₁
+      → ¬ (FlakyOn u facts v₂)
+  flaky_heals_on_read_change u facts v₂ p h₁ all_pass_read changed
+        (fp, hpin, (hpuid, hpunc, hprun, hpagrees), hpout, _, _, _, _) =
+      let r : Read = record { path = p; seen = h₁ } in
+      let rin : In r fp.reads = all_pass_read fp hpin hpuid hpunc hprun hpout in
+      let same_h : v₂ p ≡ h₁ = agrees_at_mem fp.reads v₂ r rin hpagrees in changed same_h
+
+  -- ── Theorem 4 (Law L5): Fail-closed boundary ─────────────────────────────────────
+  --
+  -- Every unclosed condition strictly prevents carrying: incomplete trace, escaped trace,
+  -- outbound network, foreign socket/process, `.git` metadata read, background process left
+  -- running, root unit, or secret-holding unit.
+
+  pub fail_closed_incomplete : (u : UnitSpec) (obs : Observation) (v : View) (m : Option Minter)
+      → obs.complete ≡ false
+      → mint_fact u obs v m ≡ none
+  unfolding mint_fact
+  fail_closed_incomplete u obs v m hc = rw hc refl
+
+  pub fail_closed_escaped : (u : UnitSpec) (obs : Observation) (v : View) (m : Option Minter)
+      → obs.escapes_empty ≡ false
+      → mint_fact u obs v m ≡ none
+  unfolding mint_fact
+  fail_closed_escaped u obs v m he = go obs.complete refl
+    where
+      go : (b : Bool)
+          → obs.complete ≡ b
+          → ◌≡◌ {A = Option Fact}
+              (elim (obs.complete && obs.escapes_empty) [
+                | false ↦ none
+                | true ↦ some (record {
+                  unit = u.id;
+                  reads = record_reads obs.reads v;
+                  outcome = obs.outcome;
+                  uncacheable = is_uncacheable u obs;
+                  running = obs.running;
+                  minter = m;
+                })
+              ])
+              none
+      go false hb = rw hb refl
+      go true hb = rw (hb, he) refl
+
+  pub fail_closed_root :
+      (u : UnitSpec) (facts : List Fact) (trusts : Minter → Type 0) (f : Fact) (v : View)
+      → u.root ≡ true
+      → ¬ (CanCarry u facts trusts f v)
+  fail_closed_root u facts trusts f v hroot hcarry = true≢false (sym hroot ∙ hcarry.0)
+
+  pub fail_closed_secrets :
+      (u : UnitSpec) (facts : List Fact) (trusts : Minter → Type 0) (f : Fact) (v : View)
+      → u.has_secrets ≡ true
+      → ¬ (CanCarry u facts trusts f v)
+  fail_closed_secrets u facts trusts f v hsec hcarry = true≢false (sym hsec ∙ hcarry.1)
+
+  pub fail_closed_uncacheable :
+      (u : UnitSpec) (facts : List Fact) (trusts : Minter → Type 0) (f : Fact) (v : View)
+      → f.uncacheable ≡ true
+      → ¬ (CanCarry u facts trusts f v)
+  fail_closed_uncacheable u facts trusts f v hunc hcarry = true≢false (sym hunc ∙ hcarry.5.1)
+
+  pub fail_closed_running :
+      (u : UnitSpec) (facts : List Fact) (trusts : Minter → Type 0) (f : Fact) (v : View)
+      → f.running ≡ true
+      → ¬ (CanCarry u facts trusts f v)
+  fail_closed_running u facts trusts f v hrun hcarry = true≢false (sym hrun ∙ hcarry.5.2)
+
+  pub fail_closed_flaky :
+      (u : UnitSpec) (facts : List Fact) (trusts : Minter → Type 0) (f : Fact) (v : View)
+      → FlakyOn u facts v
+      → ¬ (CanCarry u facts trusts f v)
+  fail_closed_flaky u facts trusts f v hflaky hcarry = hcarry.2 hflaky
+
+  pub network_marks_uncacheable :
+      (u : UnitSpec) (obs : Observation) → obs.network ≡ true → is_uncacheable u obs ≡ true
+  network_marks_uncacheable u obs hn = go u.root refl
+    where
+      go : (r : Bool) → u.root ≡ r → (u.root || obs.network || obs.foreign || obs.read_git) ≡ true
+      go true hr = rw hr refl
+      go false hr = rw (hr, hn) refl
+
+  pub foreign_marks_uncacheable :
+      (u : UnitSpec) (obs : Observation) → obs.foreign ≡ true → is_uncacheable u obs ≡ true
+  foreign_marks_uncacheable u obs hf = go u.root obs.network refl refl
+    where
+      go : (r n : Bool)
+          → u.root ≡ r
+          → obs.network ≡ n
+          → (u.root || obs.network || obs.foreign || obs.read_git) ≡ true
+      go true _ hr _ = rw hr refl
+      go false true hr hn = rw (hr, hn) refl
+      go false false hr hn = rw (hr, hn, hf) refl
+
+  pub read_git_marks_uncacheable :
+      (u : UnitSpec) (obs : Observation) → obs.read_git ≡ true → is_uncacheable u obs ≡ true
+  read_git_marks_uncacheable u obs hg = go u.root obs.network obs.foreign refl refl refl
+    where
+      go : (r n fg : Bool)
+          → u.root ≡ r
+          → obs.network ≡ n
+          → obs.foreign ≡ fg
+          → (u.root || obs.network || obs.foreign || obs.read_git) ≡ true
+      go true _ _ hr _ _ = rw hr refl
+      go false true _ hr hn _ = rw (hr, hn) refl
+      go false false true hr hn hf = rw (hr, hn, hf) refl
+      go false false false hr hn hf = rw (hr, hn, hf, hg) refl
